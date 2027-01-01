@@ -1,0 +1,7 @@
+// node demo/test2.js : the two-ball browser engine against PyTorch
+const fs=require("fs"),{TwoBallModel}=require("./engine.js"),d=__dirname+"/";const MODEL=new Function(fs.readFileSync(d+"weights2.js","utf8")+"return MODEL")();
+const raw=Uint8Array.from(Buffer.from(MODEL.b64,"base64")),half=new Uint16Array(raw.buffer),f=new Float32Array(half.length);for(let i=0;i<half.length;i++){const h=half[i],s=h>>15?-1:1,e=h>>10&31,m=h&1023;f[i]=e?s*2**(e-15)*(1+m/1024):s*2**-14*(m/1024)}
+const net=new TwoBallModel(MODEL.meta,f.buffer),t=JSON.parse(fs.readFileSync(d+"test2.json")),N=32,R=.09,pic=p=>{const o=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)o[y*N+x]=1/(1+Math.exp(-(R-Math.hypot((x+.5)/N-p[0],(y+.5)/N-p[1]))*64));return o};
+const k=[0,1].map(b=>t.pos.map(p=>net.see(pic(p[b])))),zs=[];for(let i=0;i+2<t.pos.length;i++){const z=new Float32Array(8);for(const b of[0,1])z.set(net.state(k[b][i],k[b][i+1],k[b][i+2]),4*b);zs.push(z)}
+const c=net.infer(zs),c2=c.map((v,i)=>v-.0015*MODEL.meta.turn[2][i]);let z=zs[zs.length-1],e=0;const size=Math.max(...t.z.flat().map(Math.abs)),T=Date.now();for(const r of t.z){z=net.step(z,c2);z.forEach((v,i)=>e=Math.max(e,Math.abs(v-r[i])))}
+let p=0;for(const b of[0,1])net.draw(z,b).forEach((v,i)=>p=Math.max(p,Math.abs(v-t.pic[b][i])));console.log(`half-precision weights: largest state error over 12 steps ${e.toExponential(1)} (state size ${size.toFixed(1)}), largest pixel error ${p.toExponential(1)}, ${((Date.now()-T)/12).toFixed(2)} ms per step`);if(!(p<.03))process.exit(1)

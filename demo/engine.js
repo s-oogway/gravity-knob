@@ -26,3 +26,11 @@ class WorldModel{
   decode(z){const x=this.seq("pic",[0,2,4],z.slice(0,2));for(let i=0;i<x.length;i++)x[i]=1/(1+Math.exp(-x[i]));return x}
 }
 if(typeof module!=="undefined")module.exports={WorldModel};
+// two balls: the same eye looks at each ball's colour channel, one physics net moves both (twoballs.py, "slots")
+class TwoBallModel extends WorldModel{
+  constructor(meta,buf){super({...meta,D:8},buf)}
+  state(a,b,c){const D=4,n=this.n,P=this.w.P,mu=this.w.mu,z=new Float32Array(D);[a,b,c].forEach((k,t)=>{for(let j=0;j<n;j++){const v=k[j]-mu[t*n+j];for(let i=0;i<D;i++)z[i]+=v*P[(t*n+j)*D+i]}});return z}
+  parts(z){let f=this.seq("pred",[0,2,4,6],z,relu);const S=this.w.S;if(S){const g=new Float32Array(f.length+S.length);g.set(f);g.set(S,f.length);f=g}for(let i=0;i<f.length;i++)f[i]*=.1;return f}
+  draw(z,ball){return this.decode(z.slice(4*ball,4*ball+2))}
+}
+if(typeof module!=="undefined")module.exports={WorldModel,TwoBallModel};

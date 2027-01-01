@@ -1,0 +1,9 @@
+picture loss from 2 numbers 0.0291
+slots_solve s1 0 loss 0.49996 R2 g -0.005 drag -0.002 0s
+slots_solve s1 500 loss 0.00221 R2 g 0.932 drag 0.891 21s
+slots_solve s1 1000 loss 0.00130 R2 g 0.962 drag 0.932 52s
+slots_solve s1 1500 loss 0.00114 R2 g 0.958 drag 0.940 74s
+slots_solve s1 2000 loss 0.00224 R2 g 0.979 drag 0.955 100s
+slots_solve s1 2499 loss 0.00172 R2 g 0.975 drag 0.959 130s
+picture loss from 2 numbers 0.0291
+slots s1 0 loss 0.29815 R2 g -0.007 drag -0.001 charge -0.005 0s
