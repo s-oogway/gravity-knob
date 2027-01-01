@@ -2,9 +2,12 @@
 import json; from twoballs import *; from evaluate3 import one,lin
 HALF=float(os.environ.get("HALF",.5)); TEST=int(os.environ.get("TEST",10**6)); L=6; TESTS=[("attract",dict(q=-.001)),("weak attract",dict(q=-.0005)),("no charge",dict(q=0.)),("double charge",dict(q=.002)),("upside down",dict(g=-.005)),("thick air",dict(d=.08)),("attract + upside down",dict(q=-.001,g=-.005)),("ordinary",dict(g=.003,d=.02,q=.0006))]
 def second(y): t=torch.arange(y.shape[1]).float(); X=torch.stack([torch.ones_like(t),t,t*t/2],1); return torch.linalg.lstsq(X.expand(len(y),-1,3),y[...,None]).solution[:,2,0]
+def load_any(f):
+    if not any(x.startswith("pair.") for x in torch.load(f,map_location="cpu")["state"]): return load2(f)
+    import twins; return twins.load_twin(f)
 @torch.no_grad()
 def go(f,n=1000):
-    m,k=load2(f); pa,_,ha=throws2(4000,TEST); ca,ha=m.infer(m.see(pa),ha).cpu(),ha.cpu(); sd=ha.std(0); A=(lin((ha-ha.mean(0))/sd,ca)[:3]/sd[:,None]).to(dev); read=lin(ca,ha)
+    m,k=load_any(f); pa,_,ha=throws2(4000,TEST); ca,ha=m.infer(m.see(pa),ha).cpu(),ha.cpu(); sd=ha.std(0); A=(lin((ha-ha.mean(0))/sd,ca)[:3]/sd[:,None]).to(dev); read=lin(ca,ha)
     pos,vs,ph=throws2(n,TEST+1); z=m.see(pos); c=m.infer(z,ph); est=(one(c.cpu())@read).to(dev); y=ph.cpu(); r2=(1-((y-est.cpu())**2).sum(0)/((y-y.mean(0))**2).sum(0)).tolist(); out=dict(kind=k["kind"],seed=k["seed"],r2=r2,tests={})
     def sync(z,c,c2): e=m.step(z,c2)-m.step(z,c); k=torch.tensor([0,0,1,1]*2,device=dev); return z-HALF*e*k     # half-push fix, see Log 00:32
     off=m.where(m.roll(z[:,-1],c,20))
