@@ -1,0 +1,16 @@
+picture loss from 2 numbers 0.0292
+solve s0 0 loss 0.21258 R2 g -0.006 drag -0.007 charge 0.001 1s
+solve s0 1000 loss 0.00338 R2 g 0.955 drag 0.943 charge 0.971 44s
+solve s0 2000 loss 0.00167 R2 g 0.976 drag 0.984 charge 0.990 87s
+solve s0 3000 loss 0.01175 R2 g 0.936 drag 0.804 charge 0.953 131s
+solve s0 3999 loss 0.00370 R2 g 0.969 drag 0.987 charge 0.993 195s
+concat s0 0 loss 0.21085 R2 g 0.013 drag 0.010 charge -0.003 0s
+concat s0 1000 loss 0.00888 R2 g 0.516 drag 0.082 charge 0.226 23s
+concat s0 2000 loss 0.00507 R2 g 0.843 drag 0.094 charge 0.773 47s
+concat s0 3000 loss 0.01882 R2 g 0.871 drag 0.109 charge 0.830 73s
+concat s0 3999 loss 0.01536 R2 g 0.878 drag 0.162 charge 0.850 112s
+push s0 0 loss 0.21232 R2 g 0.005 drag -0.007 charge -0.001 0s
+push s0 1000 loss 0.00716 R2 g 0.963 drag 0.000 charge -0.006 36s
+push s0 2000 loss 0.00536 R2 g 0.977 drag -0.005 charge -0.010 60s
+push s0 3000 loss 0.02588 R2 g 0.977 drag 0.005 charge -0.005 85s
+push s0 3999 loss 0.02669 R2 g 0.980 drag 0.010 charge -0.006 116s

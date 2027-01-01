@@ -17,5 +17,5 @@ if __name__=="__main__":
     eye=Eye("places").to(dev); eye.load_state_dict(torch.load(ep,map_location=dev)); eye.eval().requires_grad_(False)   # same eye as open air: it only ever sees single pictures of a ball
     pos,_,ph=throws(40000,seed+50); base=World("solve",eye).to(dev); k=torch.cat([base.look(render(q)) for q in pos.split(128)]); base.fit_state(k[:10000])
     for kind in sys.argv[3:]:
-        torch.manual_seed(seed); m=World(kind,eye).to(dev); m.mu.copy_(base.mu); m.P.copy_(base.P); m.pic.load_state_dict(base.pic.state_dict()); O.train(m,torch.cat([m.state(q) for q in k.split(5000)]).detach(),seed,steps,ph)
+        torch.manual_seed(seed); m=World(kind,eye,int(os.environ.get("CODE",3))).to(dev); m.mu.copy_(base.mu); m.P.copy_(base.P); m.pic.load_state_dict(base.pic.state_dict()); O.train(m,torch.cat([m.state(q) for q in k.split(5000)]).detach(),seed,steps,ph)
         torch.save(dict(kind=kind,K=m.K,seed=seed,state=m.state_dict(),log=m.log,spec=base.spec),f"{out}/{kind}_{seed}.pt")

@@ -1,0 +1,12 @@
+picture loss from 2 numbers 0.0292
+calm s0 0 loss 0.22392 R2 g -0.006 drag -0.007 charge 0.001 0s
+calm s0 1000 loss 0.00583 R2 g 0.959 drag 0.009 charge -0.008 31s
+calm s0 2000 loss 0.00491 R2 g 0.970 drag 0.101 charge -0.014 63s
+calm s0 3000 loss 0.03454 R2 g 0.947 drag 0.500 charge 0.033 95s
+calm s0 3999 loss 0.01566 R2 g 0.976 drag 0.744 charge 0.113 131s
+picture loss from 2 numbers 0.0292
+calm s0 0 loss 0.24660 R2 g -0.006 drag -0.007 charge 0.001 1s
+calm s0 1000 loss 0.00564 R2 g 0.961 drag -0.006 charge -0.009 46s
+calm s0 2000 loss 0.00480 R2 g 0.976 drag -0.004 charge -0.008 89s
+calm s0 3000 loss 0.02609 R2 g 0.969 drag 0.000 charge -0.009 124s
+calm s0 3999 loss 0.02051 R2 g 0.962 drag 0.466 charge 0.192 160s

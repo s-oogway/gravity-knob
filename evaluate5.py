@@ -1,6 +1,6 @@
 """The fuller test the second audit asked for. python evaluate5.py out.json label=model.pt ...
 The knobs start from the model's own reading of each clip, never from the true value."""
-from evaluate4 import *; import glob
+from evaluate4 import *; HALF=float(os.environ.get("HALF",.5))
 TESTS=[("upside down",-.005,None),("speeding air",None,-.02),("thick air",None,.08),("honey",None,.12),("both: up + thick",-.005,.08),("both: up + speeding",-.005,-.02),("both: heavy + honey",.009,.12),("ordinary",.003,.02)]
 @torch.no_grad()
 def cache():                                     # fixed test clips, shared by every model
@@ -8,11 +8,12 @@ def cache():                                     # fixed test clips, shared by e
 @torch.no_grad()
 def go(f,data):
     m,k=load(f); _,_,pa,_,ca=watch(m,4000,10**6); ca,pa=ca.cpu(),pa.cpu(); sd=pa.std(0); A=(lin((pa-pa.mean(0))/sd,ca)[:2]/sd[:,None]).to(dev); read=lin(ca,pa); out=dict(kind=k["kind"],seed=k["seed"])
+    def sync(z,c,c2): e=m.step(z,c2)-m.step(z,c); return torch.cat([z[:,:2],z[:,2:]-HALF*e[:,2:]],1)      # speed is read from the last two frames, so it lags half a frame when a knob turns
     def turn(pos,g,d,n):
         z=torch.cat([m.encode(render(q)) for q in pos.split(200)]); c=m.infer(z); est=(one(c.cpu())@read).to(dev); tg=est.clone()
         if g is not None: tg[:,0]=g
         if d is not None: tg[:,1]=d
-        return torch.cat([torch.nan_to_num(centre(torch.nan_to_num(torch.sigmoid(m.decode(a)))),nan=.5) for a in m.roll(z[:,-1],c+(tg-est)@A,n).split(100)]),torch.cat([torch.nan_to_num(centre(torch.nan_to_num(torch.sigmoid(m.decode(a)))),nan=.5) for a in m.roll(z[:,-1],c,n).split(100)])
+        return torch.cat([torch.nan_to_num(centre(torch.nan_to_num(torch.sigmoid(m.decode(a)))),nan=.5) for a in m.roll(sync(z[:,-1],c,c+(tg-est)@A),c+(tg-est)@A,n).split(100)]),torch.cat([torch.nan_to_num(centre(torch.nan_to_num(torch.sigmoid(m.decode(a)))),nan=.5) for a in m.roll(z[:,-1],c,n).split(100)])
     (pos,vs,ph),(P,V,H)=data; out["tests"]={}
     for name,g,d in TESTS:
         q=ph.clone()

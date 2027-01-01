@@ -1,6 +1,6 @@
 """Two balls that repel, soft box. python twoballs.py seed steps kind [kind ...]  Writes runs5/."""
 import softbox as SB; from softbox import *
-D2=8; SOFT=.15; RANGE=dict(g=(.001,.005),d=(0.,.04),q=(.0002,.001)); NAMES=list(RANGE)
+SLOT=float(os.environ.get("SLOT",1)); THRIFT=float(os.environ.get("THRIFT",.1)); D2=8; SOFT=.15; RANGE=dict(g=(.001,.005),d=(0.,.04),q=(.0002,.001)); NAMES=list(RANGE)
 def fly2(p,v,ph,n):                                  # p,v: (N,2 balls,2)
     h=1/SUB; out=[p]; vs=[v]; lo,hi=R+CUSH,1-R-CUSH; g,d,q=(ph[:,i,None,None] for i in range(3)); down=torch.tensor([0.,1.],device=p.device)
     for _ in range(n-1):
@@ -12,9 +12,9 @@ def throws2(n,seed,frames=T):
     torch.manual_seed(seed); ph=torch.stack([torch.rand(n,device=dev)*(b-a)+a for a,b in RANGE.values()],1); p=torch.rand(n,2,2,device=dev)*(1-2*R)+R; v=(torch.rand(n,2,2,device=dev)*2-1)*.06
     return (*fly2(p,v,ph,frames),ph)
 class Two(nn.Module):
-    def __init__(s,kind,one,K=4):
-        super().__init__(); s.kind,s.one,s.K=kind,one,K      # one: single-ball World, used only for its eye, state axes and picture drawer
-        s.pred=mlp(D2+K,256,D2,3,nn.ReLU) if kind=="concat" else mlp(D2,256,D2*(1 if kind=="push" else K+1),3,nn.ReLU); s.B=nn.Parameter(torch.randn(K,D2)*.3) if kind=="push" else None; s.code=mlp(2*D2,256,K,2) if kind=="concat" else None
+    def __init__(s,kind,one,K=int(os.environ.get("CODE",4))):
+        super().__init__(); K=5 if kind=="slots" else K; s.kind,s.one,s.K=kind,one,K      # one: single-ball World, used only for its eye, state axes and picture drawer
+        s.pred=mlp(D2+K,256,D2,3,nn.ReLU) if kind=="concat" else mlp(D2,256,D2*(1 if kind=="push" else K-1 if kind=="slots" else K+1),3,nn.ReLU); s.B=nn.Parameter(torch.randn(K,D2)*.3) if kind=="push" else None; s.S=nn.Parameter(torch.randn(2,D2)*.3) if kind=="slots" else None; s.code=mlp(2*D2,256,K,2) if kind=="concat" else None
     fit=World.fit
     def see(s,pos): return torch.cat([torch.cat([s.one.encode(render(q[:,:,b])) for q in pos.split(128)]) for b in (0,1)],-1)
     def where(s,z):                                  # drawn pictures -> centre of each ball
@@ -23,6 +23,7 @@ class Two(nn.Module):
     def parts(s,z):
         f=s.pred(z)*.1
         if s.B is not None: return f,(s.B*.1).expand(*z.shape[:-1],s.K,D2)
+        if s.S is not None: f=f.view(*z.shape[:-1],s.K-1,D2); return f[...,0,:],torch.cat([f[...,1:,:],(s.S*.1).expand(*z.shape[:-1],2,D2)],-2)      # 3 varying slots, then 2 constant ones
         f=f.view(*z.shape[:-1],s.K+1,D2); return f[...,0,:],f[...,1:,:]
     def infer(s,z):
         d=z[:,1:]-z[:,:-1]
@@ -33,13 +34,14 @@ class Two(nn.Module):
         f0,f=s.parts(z); return z+f0+(c[...,None]*f).sum(-2)
     roll=World.roll
 def train2(m,z,seed,steps,ph,B=1024,n=12):
-    torch.manual_seed(seed+1000); P=[*m.pred.parameters()]+([*m.code.parameters()] if m.code else [])+([m.B] if m.B is not None else []); o=torch.optim.AdamW(P,2e-3,weight_decay=1e-5); t=time.time(); m.log=[]
+    torch.manual_seed(seed+1000); P=[*m.pred.parameters()]+([*m.code.parameters()] if m.code else [])+([m.B] if m.B is not None else [])+([m.S] if m.S is not None else []); o=torch.optim.AdamW(P,2e-3,weight_decay=1e-5); t=time.time(); m.log=[]
     for i in range(steps):
         for g in o.param_groups: g["lr"]=2e-3*min(1,i/200)*(.5*(1+torch.cos(torch.tensor(3.14159*i/steps)).item()))+1e-5
         q=z[torch.randint(0,len(z),(B,),device=dev)]; c=m.infer(q); l=F.smooth_l1_loss(m.step(q[:,:-1],c[:,None].expand(-1,q.shape[1]-1,-1)),q[:,1:],beta=.02)
         if m.code is None:
-            _,f=m.parts(q[:,:-1]); l=l+PEN*(c[:,None,:,None]*f).sum(-2).pow(2).mean()
+            _,f=m.parts(q[:,:-1]); l=l+(SLOT*(c[:,None,:3,None]*f[...,:3,:]).sum(-2).pow(2).mean() if m.S is not None else PEN*(c[:,None,:,None]*f).sum(-2).pow(2).mean())
             if m.kind=="calm": pool=f.flatten(0,1); far=pool[torch.randint(0,len(pool),(B,16),device=dev)]; l=l+CALM*(c[:,None,:,None]*far).sum(-2).var(1).mean()
+            if m.kind=="thrift": l=l+THRIFT*((c**2).mean(0)*f.flatten(0,1).var(0).sum(-1)+1e-8).sqrt().sum()      # f: states x K x D2
         if i>=.7*steps: l=l+.3*F.smooth_l1_loss(m.roll(q[:,0],c,n),q[:,1:n+1],beta=.02)
         o.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(P,1.); o.step()
         if i%1000==0 or i==steps-1:

@@ -3,7 +3,7 @@ python openair.py seed steps kind [kind ...]"""
 import sys,os,time,torch,torch.nn as nn,torch.nn.functional as F
 import world,world2
 from world2 import Eye,World,mlp,dev
-R=.09; SUB=8; T=18; TRAIN=dict(g=(.001,.005),d=(0.,.04)); VMAX=.06; PEN=float(os.environ.get("PEN",1)); CALM=float(os.environ.get("CALM",1))
+R=.09; SUB=8; T=18; TRAIN=dict(g=(.001,.005),d=(0.,.04)); VMAX=.06; PEN=float(os.environ.get("PEN",1)); SLOT=float(os.environ.get("SLOT",1)); CALM=float(os.environ.get("CALM",1))
 world.R=R; world2.R=R                      # eye training, drawing and rendering all read this radius
 render=world.render; centre=world.centre
 def fly(p,v,ph,n):                         # exact path and final speed, no walls. y points down
@@ -21,12 +21,12 @@ def throws(n,seed,frames=T):               # random throws that stay in view
         pos,vs=fly(p,v,ph,frames); ok=inside(pos).all(1); P.append(pos[ok]);PH.append(ph[ok]);V.append(vs[ok]); c+=int(ok.sum())
     return torch.cat(P)[:n],torch.cat(V)[:n],torch.cat(PH)[:n]
 def train(m,z,seed,steps,ph,B=1024,n=12):
-    torch.manual_seed(seed+1000); P=[*m.pred.parameters()]+([*m.code.parameters()] if m.code else [])+([m.B] if m.B is not None else []); o=torch.optim.AdamW(P,2e-3,weight_decay=1e-5); t=time.time(); m.log=[]
+    torch.manual_seed(seed+1000); P=[*m.pred.parameters()]+([*m.code.parameters()] if m.code else [])+([m.B] if m.B is not None else [])+([m.S] if m.S is not None else []); o=torch.optim.AdamW(P,2e-3,weight_decay=1e-5); t=time.time(); m.log=[]
     for i in range(steps):
         for g in o.param_groups: g["lr"]=2e-3*min(1,i/200)*(.5*(1+torch.cos(torch.tensor(3.14159*i/steps)).item()))+1e-5
         q=z[torch.randint(0,len(z),(B,),device=dev)]; c=m.infer(q); l=F.smooth_l1_loss(m.step(q[:,:-1],c[:,None].expand(-1,q.shape[1]-1,-1)),q[:,1:],beta=.02)
         if PEN and m.kind=="concat_pen": x=q[:,:-1]; cc=c[:,None].expand(-1,x.shape[1],-1); l=l+PEN*(.1*(m.pred(torch.cat([x,cc],-1))-m.pred(torch.cat([x,cc*0],-1)))).pow(2).mean()   # same penalty for the ordinary design
-        if PEN and not m.kind.startswith("concat"): f0,f=m.parts(q[:,:-1]); l=l+PEN*(c[:,None,:,None]*f).sum(-2).pow(2).mean()   # smallest push that explains the clip: removes the free trade between F0 and the knob
+        if PEN and not m.kind.startswith("concat"): f0,f=m.parts(q[:,:-1]); l=l+(SLOT*(c[:,None,:3,None]*f[...,:3,:]).sum(-2).pow(2).mean() if m.S is not None else PEN*(c[:,None,:,None]*f).sum(-2).pow(2).mean())   # smallest push that explains the clip: removes the free trade between F0 and the knob
         if m.kind.startswith("calm"):          # the push one clip's code would give at other clips' states should stay the same unless it has to change
             _,f=m.parts(q[:,:-1]); pool=f.flatten(0,1); other=pool[torch.randint(0,len(pool),(len(q),16),device=dev)]; l=l+CALM*(c[:,None,:,None]*other).sum(-2).var(1).mean()
         if m.kind=="concat_calm":              # the same rule for the ordinary design

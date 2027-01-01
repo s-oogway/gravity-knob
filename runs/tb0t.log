@@ -1,0 +1,18 @@
+picture loss from 2 numbers 0.0292
+thrift s0 0 loss 0.21856 R2 g -0.006 drag -0.007 charge 0.001 1s
+thrift s0 1000 loss 0.00670 R2 g 0.966 drag -0.007 charge -0.005 30s
+thrift s0 2000 loss 0.00521 R2 g 0.976 drag -0.008 charge -0.009 60s
+thrift s0 3000 loss 0.02549 R2 g 0.974 drag 0.013 charge -0.005 91s
+thrift s0 3999 loss 0.01497 R2 g 0.982 drag 0.343 charge 0.464 131s
+picture loss from 2 numbers 0.0292
+thrift s0 0 loss 0.23251 R2 g -0.006 drag -0.007 charge 0.001 0s
+thrift s0 1000 loss 0.00607 R2 g 0.964 drag -0.006 charge -0.007 51s
+thrift s0 2000 loss 0.00521 R2 g 0.976 drag -0.005 charge -0.008 99s
+thrift s0 3000 loss 0.02562 R2 g 0.971 drag -0.001 charge -0.008 150s
+thrift s0 3999 loss 0.02590 R2 g 0.976 drag 0.003 charge -0.008 216s
+picture loss from 2 numbers 0.0292
+thrift s0 0 loss 0.27239 R2 g -0.006 drag -0.007 charge 0.001 0s
+thrift s0 1000 loss 0.00645 R2 g 0.961 drag -0.009 charge -0.006 48s
+thrift s0 2000 loss 0.00534 R2 g 0.975 drag -0.005 charge -0.010 95s
+thrift s0 3000 loss 0.02559 R2 g 0.974 drag -0.006 charge -0.006 146s
+thrift s0 3999 loss 0.02609 R2 g 0.975 drag -0.001 charge -0.006 213s

@@ -25,7 +25,8 @@ def train_eye(kind,seed,steps=3000):
 class World(nn.Module):
     def __init__(s,kind,eye,K=3):
         super().__init__(); K=2 if kind.startswith("push") else K; s.kind,s.K,s.eye=kind,K,eye; s.register_buffer("mu",torch.zeros(3*eye.n)); s.register_buffer("P",torch.zeros(3*eye.n,D)); s.pic=nn.Sequential(nn.Linear(2,128),nn.SiLU(),nn.Linear(128,256),nn.SiLU(),nn.Linear(256,1024))
-        s.pred=nn.Linear(D,D) if "linear" in kind else mlp(D+K,256,D,3,nn.ReLU) if kind.startswith("concat") else mlp(D,256,D*(1 if kind.startswith("push") else K+1),3,nn.ReLU); s.B=nn.Parameter(torch.randn(K,D)*.3) if kind.startswith("push") else None; s.code=None if kind.endswith("solve") else mlp(2*D,256,K,2)
+        s.S=nn.Parameter(torch.randn(2,D)*.3) if kind=="slots_solve" else None; s.K=K=5 if s.S is not None else K
+        s.pred=nn.Linear(D,D) if "linear" in kind else mlp(D,256,D*(K-1),3,nn.ReLU) if s.S is not None else mlp(D+K,256,D,3,nn.ReLU) if kind.startswith("concat") else mlp(D,256,D*(1 if kind.startswith("push") else K+1),3,nn.ReLU); s.B=nn.Parameter(torch.randn(K,D)*.3) if kind.startswith("push") else None; s.code=None if kind.endswith("solve") else mlp(2*D,256,K,2)
     def look(s,im): return torch.cat([s.eye.see(q) for q in im.flatten(0,1).split(4096)]).view(*im.shape[:2],-1)
     def stack(s,k): return torch.cat([k[:,:-2],k[:,1:-1],k[:,2:]],-1)
     def fit_state(s,k,steps=2500):        # state = the 2 directions in which single looks vary most, and how fast those 2 numbers change. Then learn to draw from the 2 numbers.
@@ -41,6 +42,7 @@ class World(nn.Module):
     def decode(s,z): return s.pic(z[...,:2].reshape(-1,2)).view(*z.shape[:-1],32,32)
     def parts(s,z):
         if s.B is not None: return s.pred(z)*.1,(s.B*.1).expand(*z.shape[:-1],s.K,D)
+        if s.S is not None: f=s.pred(z.reshape(-1,D)).view(*z.shape[:-1],s.K-1,D)*.1; return f[...,0,:],torch.cat([f[...,1:,:],(s.S*.1).expand(*z.shape[:-1],2,D)],-2)
         f=s.pred(z.reshape(-1,D)).view(*z.shape[:-1],s.K+1,D)*.1; return f[...,0,:],f[...,1:,:]
     def infer(s,z):
         d=z[:,1:]-z[:,:-1]
