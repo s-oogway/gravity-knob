@@ -1,0 +1,76 @@
+picture loss from 2 numbers 0.0292
+drawer sharpened, squared picture error 0.0035
+pair 0 picture loss 0.6893 0s
+pair 2000 picture loss 0.0555 46s
+pair 4000 picture loss 0.0553 85s
+pair 5999 picture loss 0.0550 125s
+  places: error median 0.0001, 99th 0.0003 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.0% (without following 78.7%)
+  40,000 clips read in 68s
+solve s0 0 loss 0.21229 R2 g 0.001 drag -0.002 charge -0.002 0s
+solve s0 1000 loss 0.00368 R2 g 0.955 drag 0.903 charge 0.916 47s
+solve s0 2000 loss 0.00198 R2 g 0.978 drag 0.974 charge 0.985 96s
+solve s0 3000 loss 0.00992 R2 g 0.955 drag 0.960 charge 0.981 149s
+solve s0 3999 loss 0.00388 R2 g 0.977 drag 0.979 charge 0.994 217s
+picture loss from 2 numbers 0.0292
+  places: error median 0.0001, 99th 0.0003 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.0% (without following 78.7%)
+  40,000 clips read in 72s
+grow s0 0 loss 0.00342 R2 g 0.978 drag 0.979 charge 0.992 0s
+grow s0 1000 loss 0.00640 R2 g 0.995 drag 0.987 charge 0.992 73s
+grow s0 1999 loss 0.00583 R2 g 0.996 drag 0.989 charge 0.993 145s
+picture loss from 2 numbers 0.0291
+drawer sharpened, squared picture error 0.0037
+pair 0 picture loss 0.7123 0s
+pair 2000 picture loss 0.0554 24s
+pair 4000 picture loss 0.0557 47s
+pair 5999 picture loss 0.0553 70s
+  places: error median 0.0001, 99th 0.0003 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.0% (without following 76.8%)
+  40,000 clips read in 51s
+solve s1 0 loss 0.20434 R2 g -0.002 drag 0.003 charge -0.002 0s
+solve s1 1000 loss 0.00332 R2 g 0.958 drag 0.930 charge 0.965 57s
+solve s1 2000 loss 0.00202 R2 g 0.978 drag 0.973 charge 0.989 105s
+solve s1 3000 loss 0.00653 R2 g 0.975 drag 0.964 charge 0.990 157s
+solve s1 3999 loss 0.00428 R2 g 0.982 drag 0.977 charge 0.993 212s
+picture loss from 2 numbers 0.0291
+  places: error median 0.0001, 99th 0.0003 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.0% (without following 76.8%)
+  40,000 clips read in 67s
+grow s1 0 loss 0.00343 R2 g 0.981 drag 0.977 charge 0.993 0s
+grow s1 1000 loss 0.00649 R2 g 0.993 drag 0.983 charge 0.992 67s
+grow s1 1999 loss 0.00591 R2 g 0.995 drag 0.985 charge 0.993 134s
+picture loss from 2 numbers 0.0291
+drawer sharpened, squared picture error 0.0049
+pair 0 picture loss 0.7494 0s
+pair 2000 picture loss 0.0555 36s
+pair 4000 picture loss 0.0548 71s
+pair 5999 picture loss 0.0550 105s
+  places: error median 0.0001, 99th 0.0003 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.1% (without following 76.6%)
+  40,000 clips read in 66s
+solve s2 0 loss 0.20606 R2 g -0.013 drag -0.005 charge -0.011 0s
+solve s2 1000 loss 0.00470 R2 g 0.937 drag 0.934 charge 0.950 46s
+solve s2 2000 loss 0.00286 R2 g 0.965 drag 0.959 charge 0.979 93s
+solve s2 3000 loss 0.01414 R2 g 0.951 drag 0.076 charge 0.837 143s
+solve s2 3999 loss 0.01311 R2 g 0.959 drag 0.066 charge 0.833 205s
+picture loss from 2 numbers 0.0291
+  places: error median 0.0001, 99th 0.0003 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.1% (without following 76.6%)
+  40,000 clips read in 67s
+grow s2 0 loss 0.01211 R2 g 0.960 drag 0.118 charge 0.835 0s
+grow s2 1000 loss 0.00792 R2 g 0.986 drag 0.973 charge 0.988 66s
+grow s2 1999 loss 0.00713 R2 g 0.988 drag 0.974 charge 0.989 135s
+picture loss from 2 numbers 0.0291
+drawer sharpened, squared picture error 0.0039
+pair 0 picture loss 0.7146 0s
+pair 2000 picture loss 0.0558 30s
+pair 4000 picture loss 0.0551 66s
+pair 5999 picture loss 0.0551 102s
+  places: error median 0.0001, 99th 0.0003 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.0% (without following 78.1%)
+  40,000 clips read in 69s
+solve s3 0 loss 0.20213 R2 g -0.003 drag 0.002 charge -0.010 0s
+solve s3 1000 loss 0.00618 R2 g 0.929 drag 0.627 charge 0.863 49s
+solve s3 2000 loss 0.00216 R2 g 0.968 drag 0.967 charge 0.987 98s
+solve s3 3000 loss 0.00592 R2 g 0.973 drag 0.974 charge 0.990 149s
+solve s3 3999 loss 0.00418 R2 g 0.977 drag 0.985 charge 0.995 211s
+picture loss from 2 numbers 0.0291
+  places: error median 0.0001, 99th 0.0003 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.0% (without following 78.1%)
+  40,000 clips read in 67s
+grow s3 0 loss 0.00362 R2 g 0.976 drag 0.983 charge 0.994 0s
+grow s3 1000 loss 0.00707 R2 g 0.991 drag 0.981 charge 0.992 67s
+grow s3 1999 loss 0.00569 R2 g 0.992 drag 0.982 charge 0.994 133s
