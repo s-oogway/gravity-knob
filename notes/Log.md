@@ -1,0 +1,5 @@
+# Log
+- 16:46 Predictions, simulator and model committed before training.
+- 17:08 **Round 1** (one seed each, 4,000 steps). R^2 for g: linear 0.67, concat 0.77. **P1 failed** (needed 0.9; linear is below the 0.7 failure line). P2 met: in-range slope 0.81 and 0.80. Turned to g = -0.016 the imagined acceleration is upward (-0.0041 linear, -0.0030 concat) but true is -0.0151. At g = -0.010: -0.0016 against -0.0093. Sign right, size far outside 30%, so **P3 failed as written**. Random push of equal size: position error 0.32-0.37, worse than no push.
+- Guess at the cause: the code is a plain average over 10 transitions, and transitions that touch a wall say little about g, so the code is noisy and the predictor learns a shrunken effect. Round 2, all exploratory: (a) gated average, the model weights transitions itself; (b) 14 context transitions; (c) a third predictor, **additive**: z' = z + F0(z) + Bc, where the code's push cannot depend on the state, which forces the encoder to lay velocity out flat.
+- Prior work to credit: linear-in-context dynamics on known states exists (context-informed dynamics, CAMEL-style meta-learning). To check and cite.
