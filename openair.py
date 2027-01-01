@@ -3,7 +3,7 @@ python openair.py seed steps kind [kind ...]"""
 import sys,os,time,torch,torch.nn as nn,torch.nn.functional as F
 import world,world2
 from world2 import Eye,World,mlp,dev
-R=.09; SUB=8; T=18; TRAIN=dict(g=(.001,.005),d=(0.,.04)); VMAX=.06; PEN=float(os.environ.get("PEN",1))
+R=.09; SUB=8; T=18; TRAIN=dict(g=(.001,.005),d=(0.,.04)); VMAX=.06; PEN=float(os.environ.get("PEN",1)); CALM=float(os.environ.get("CALM",1))
 world.R=R; world2.R=R                      # eye training, drawing and rendering all read this radius
 render=world.render; centre=world.centre
 def fly(p,v,ph,n):                         # exact path and final speed, no walls. y points down
@@ -27,6 +27,8 @@ def train(m,z,seed,steps,ph,B=1024,n=12):
         q=z[torch.randint(0,len(z),(B,),device=dev)]; c=m.infer(q); l=F.smooth_l1_loss(m.step(q[:,:-1],c[:,None].expand(-1,q.shape[1]-1,-1)),q[:,1:],beta=.02)
         if PEN and m.kind=="concat_pen": x=q[:,:-1]; cc=c[:,None].expand(-1,x.shape[1],-1); l=l+PEN*(.1*(m.pred(torch.cat([x,cc],-1))-m.pred(torch.cat([x,cc*0],-1)))).pow(2).mean()   # same penalty for the ordinary design
         if PEN and not m.kind.startswith("concat"): f0,f=m.parts(q[:,:-1]); l=l+PEN*(c[:,None,:,None]*f).sum(-2).pow(2).mean()   # smallest push that explains the clip: removes the free trade between F0 and the knob
+        if m.kind.startswith("calm"):          # the push one clip's code would give at other clips' states should stay the same unless it has to change
+            _,f=m.parts(q[:,:-1]); pool=f.flatten(0,1); other=pool[torch.randint(0,len(pool),(len(q),16),device=dev)]; l=l+CALM*(c[:,None,:,None]*other).sum(-2).var(1).mean()
         if i>=.7*steps: l=l+.3*F.smooth_l1_loss(m.roll(q[:,0],c,n),q[:,1:n+1],beta=.02)
         o.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(P,1.); o.step()
         if i%500==0 or i==steps-1:

@@ -77,3 +77,17 @@ concat s3 0 loss 0.24433 R2 g -0.000 drag 0.021 0s
 concat s3 500 loss 0.00545 R2 g -0.001 drag 0.038 7s
 concat s3 1000 loss 0.00572 R2 g 0.157 drag 0.052 13s
 concat s3 1500 loss 0.00308 R2 g 0.703 drag 0.084 20s
+concat s3 2000 loss 0.00823 R2 g 0.787 drag 0.113 31s
+concat s3 2499 loss 0.00712 R2 g 0.798 drag 0.121 44s
+push_solve s3 0 loss 0.24865 R2 g -0.002 drag -0.001 0s
+push_solve s3 500 loss 0.00306 R2 g 0.948 drag 0.004 11s
+push_solve s3 1000 loss 0.00242 R2 g 0.951 drag 0.003 25s
+push_solve s3 1500 loss 0.00244 R2 g 0.951 drag 0.000 42s
+push_solve s3 2000 loss 0.01340 R2 g 0.931 drag 0.001 55s
+push_solve s3 2499 loss 0.01283 R2 g 0.931 drag -0.000 73s
+solve s3 0 loss 0.24596 R2 g -0.001 drag 0.004 0s
+solve s3 500 loss 0.00252 R2 g 0.936 drag 0.886 13s
+solve s3 1000 loss 0.00113 R2 g 0.976 drag 0.969 32s
+solve s3 1500 loss 0.00098 R2 g 0.982 drag 0.969 51s
+solve s3 2000 loss 0.00217 R2 g 0.968 drag 0.952 66s
+solve s3 2499 loss 0.00181 R2 g 0.979 drag 0.963 86s
