@@ -8,3 +8,10 @@
 - C2: R^2 for drag above 0.8.
 - C3: error over 20 frames at 0.003 no more than 1.5x that of `solve`.
 Failure: pull still more than 20% short, or drag R^2 below 0.5, for every weight tried. Weights 0.1, 1 and 10 on seed 0, pick one, then seeds 1 to 3.
+
+# Second knob: air drag (written 22:46, before any drag knob was turned)
+Training drag is 0 to 0.04. Test -0.02 (air that speeds the ball up, which never happens in training), 0.06, 0.08 and 0.12. Frozen calm weight 30, seeds 1 to 3.
+- D1: at drag 0.08, `calm_solve` 20-frame error under half of knob-off.
+- D2: at drag -0.02, the same.
+- D3: turning the drag knob leaves gravity alone: free-flight vertical pull at drag 0.08 within 15% of true.
+Failure: error not smaller than knob-off.
