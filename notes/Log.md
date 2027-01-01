@@ -111,3 +111,14 @@
 - 09:20 **Look-alike balls, development seeds 0 to 3, sharper drawer** (results/twins_dev.txt): grow attract slope 0.99, 0.98, 1.00, 0.96; gravity up 0.97, 0.96, 0.98, 0.98; R^2 0.97 or more; attract error 0.026, 0.018, 0.028, 0.030; mix-ups at most 0.1%. All bars met. One wobble: on seed 2 solve had not learned drag after 4,000 steps (R^2 0.14, attract error 0.098); the 2,000 grow steps recovered it (0.97). So solve alone is less reliable here than with coloured balls.
 - **Frozen.** Fresh seeds 11, 12, 13, test clips TEST=5000000, bars L1 to L6 as written at 08:07. concat given the true forces: ReLU and SiLU, 6,000 steps, both must meet L6. Control, seed 11 only, no bar: solve with the two places left in the order the network gives them (NOFOLLOW=1).
 - 09:24 Look-alike page built (demo/twins.html, export8.py, test3.js): the browser finds and follows both balls from the one grey picture itself. Matches PyTorch to 0.002 over 12 imagined steps on 6 clips, about 32 ms a picture. Still on the seed 0 development model; seed 11 goes in if the fresh runs pass.
+- 10:25 **Look-alike balls, fresh seeds 11, 12, 13, new test clips: all six bars met on all three** (results/twins_fresh.txt).
+  | bar | 11 | 12 | 13 |
+  |---|---|---|---|
+  | L1 mixed up in under 5% of clips | 0.0% | 0.0% | 0.0% |
+  | L2 R^2 above 0.9, lowest of the three | 0.97 | 0.98 | 0.99 |
+  | L3 attract slope above 0.85, right sign above 90% | 0.94, 94% | 0.95, 94% | 0.93, 94% |
+  | L4 gravity-up slope above 0.85 | 0.99 | 0.98 | 0.97 |
+  | L5 attract error below 0.033 | 0.031 | 0.030 | 0.028 |
+  | L6 concat given the true forces, at least twice the error (ReLU, SiLU) | 0.086, 0.084 | 0.074, 0.081 | 0.086, 0.082 |
+  L5 is close: 0.031 against 0.033. solve alone has lower attract error (0.020 to 0.024) but weak gravity up (0.62 to 0.64), the same trade as with coloured balls. concat given the true forces: attract slope 0.24 to 0.40.
+  Control without following (seed 11): nothing is learned (R^2 0.19, 0.00, 0.01; ordinary error 0.261). So following is necessary.

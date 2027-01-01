@@ -1,0 +1,12 @@
+
+nofollow s11 R2 gravity 0.19 drag -0.00 charge 0.01
+   attract                error 0.283 (untouched 0.284)  passing closer than 0.15: 0.282 (93% of clips), others 0.290
+   weak attract           error 0.281 (untouched 0.280)
+   no charge              error 0.274 (untouched 0.273)
+   double charge          error 0.279 (untouched 0.283)
+   upside down            error 0.275 (untouched 0.288)
+   thick air              error 0.262 (untouched 0.262)
+   attract + upside down  error 0.278 (untouched 0.295)
+   ordinary               error 0.261 (untouched 0.261)
+   force test attract     slope 0.65, median -0.0078 true +0.0162, right sign 43%, miss spread 0.1371, n=500
+   force test gravity up  slope 1.28, median -0.0015 true -0.0048, right sign 75%, miss spread 0.0162, n=500
