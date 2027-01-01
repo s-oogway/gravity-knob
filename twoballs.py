@@ -54,7 +54,7 @@ def train2(m,z,seed,steps,ph,B=1024,n=12,lr=2e-3,ramp=0,late=.7):
 @torch.no_grad()
 def share(eye): torch.manual_seed(99); u=torch.linalg.eigvalsh(torch.cov(eye.see(render(torch.rand(4000,2,device=dev)*(1-2*R)+R)).cpu().T)); return (u[-2:].sum()/u.sum()).item()
 def get_eye(n):
-    p=f"runs3/eye_{n}.pt"
+    p=f"runs3/eye_{n}.pt"; os.makedirs("runs3",exist_ok=True)
     if not os.path.exists(p): torch.save(world2.train_eye("places",n,2500).state_dict(),p)
     eye=Eye("places").to(dev); eye.load_state_dict(torch.load(p,map_location=dev)); return eye.eval().requires_grad_(False)
 def single(seed):                                   # eye check (added after seed 5 failed, needs no labels): position must fill the top 2 directions, or train another eye. EYE=n forces an eye.
