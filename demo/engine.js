@@ -34,3 +34,22 @@ class TwoBallModel extends WorldModel{
   draw(z,ball){return this.decode(z.slice(4*ball,4*ball+2))}
 }
 if(typeof module!=="undefined")module.exports={WorldModel,TwoBallModel};
+// two balls that look the same, in one picture (twins.py): find both, follow each, then use the same physics net
+function conv(x,ci,S,W,b,k,st,p){const co=b.length,O=Math.floor((S+2*p-k)/st)+1,y=new Float32Array(co*O*O);for(let c=0;c<co;c++)for(let r=0;r<O;r++)for(let q=0;q<O;q++){let s=b[c];for(let i=0;i<k;i++){const R=r*st+i-p;if(R<0||R>=S)continue;for(let j=0;j<k;j++){const Q=q*st+j-p;if(Q<0||Q>=S)continue;for(let d=0;d<ci;d++)s+=W[((c*ci+d)*k+i)*k+j]*x[(d*S+R)*S+Q]}}y[(c*O+r)*O+q]=s}return y}
+class TwinModel extends TwoBallModel{
+  // first guess: midpoint and gap, the gap with its angle doubled so that swapping the balls changes nothing
+  guess(im){const w=(i,t)=>this.w[`pair.f.${i}.${t}`];let x=im.map(v=>v*2-1);x=silu(conv(x,1,32,w(0,"weight"),w(0,"bias"),5,2,2));x=silu(conv(x,32,16,w(2,"weight"),w(2,"bias"),3,2,1));x=silu(conv(x,64,8,w(4,"weight"),w(4,"bias"),3,2,1));x=linear(silu(linear(x,w(7,"weight"),w(7,"bias"))),w(9,"weight"),w(9,"bias"));
+    const[mx,my,a,b]=x,r=Math.sqrt(a*a+b*b+1e-4),gx=Math.sqrt(Math.max(r+a,0)/2+1e-6),gy=Math.sqrt(Math.max(r-a,0)/2+1e-6)*(b<0?-1:1);return[mx+gx,my+gy,mx-gx,my-gy]}
+  // the drawn ball and how each pixel changes as the place moves
+  slope(y){let v=Float32Array.from(y),d=[Float32Array.of(1,0),Float32Array.of(0,1)];[0,2,4].forEach((i,k)=>{const W=this.w[`pic.${i}.weight`],b=this.w[`pic.${i}.bias`],o=new Float32Array(b.length);v=linear(v,W,b);d=d.map(t=>linear(t,W,o));for(let j=0;j<v.length;j++){const g=1/(1+Math.exp(-v[j])),h=k<2?g+v[j]*g*(1-g):g*(1-g);v[j]=k<2?v[j]*g:g;d[0][j]*=h;d[1][j]*=h}});return[v,d]}
+  miss(y,im){const a=this.decode(y.slice(0,2)),b=this.decode(y.slice(2,4));let s=0;for(let i=0;i<1024;i++){const e=Math.max(a[i],b[i])-im[i];s+=e*e}return s}
+  // then move both places until the redrawn picture matches
+  spot(im){let y=this.guess(im),cur=this.miss(y,im),lam=1e-2;for(let n=0;n<8;n++){const[va,da]=this.slope(y.slice(0,2)),[vb,db]=this.slope(y.slice(2,4)),M=[0,1,2,3].map(()=>new Float64Array(5));for(let i=0;i<1024;i++){const top=va[i]>=vb[i],e=(top?va[i]:vb[i])-im[i],J=top?[da[0][i],da[1][i],0,0]:[0,0,db[0][i],db[1][i]];for(let p=0;p<4;p++)if(J[p]){for(let q=0;q<4;q++)M[p][q]+=J[p]*J[q];M[p][4]+=J[p]*e}}
+      for(let p=0;p<4;p++)M[p][p]+=lam*(M[p][p]+1e-2);for(let i=0;i<4;i++){const p=M[i][i];for(let j=0;j<5;j++)M[i][j]/=p;for(let r=0;r<4;r++)if(r!==i){const e=M[r][i];for(let j=0;j<5;j++)M[r][j]-=e*M[i][j]}}
+      const z=y.map((v,i)=>v-Math.max(-.5,Math.min(.5,M[i][4]))),k=this.miss(z,im);if(k<cur){const e=Math.max(...M.map(r=>Math.abs(r[4])));y=z;cur=k;lam*=.3;if(e<1e-4)break}else lam*=5;lam=Math.max(1e-5,Math.min(1e3,lam))}return y}
+  // which is which: over the whole clip, the order with the smallest total change of speed
+  follow(Y){const sw=(y,o)=>o?[y[2],y[3],y[0],y[1]]:y,c=(a,b,d)=>a.reduce((s,v,i)=>s+(d[i]-2*b[i]+v)**2,0);let best=[[0,0],[1e9,1e9]],back=[];for(let t=2;t<Y.length;t++){const nb=[[],[]],bk=[[],[]];for(const p of[0,1])for(const q of[0,1]){const e=[0,1].map(o=>best[o][p]+c(sw(Y[t-2],o),sw(Y[t-1],p),sw(Y[t],q)));bk[p][q]=e[0]<=e[1]?0:1;nb[p][q]=Math.min(...e)}best=nb;back.push(bk)}
+    let k=[0,0];for(const p of[0,1])for(const q of[0,1])if(best[p][q]<best[k[0]][k[1]])k=[p,q];const o=[k[1],k[0]];for(let i=back.length-1;i>=0;i--)o.push(back[i][o[o.length-1]][o[o.length-2]]);o.reverse();return Y.map((y,t)=>sw(y,o[t]))}
+  states(Y){const P=this.w.P,n=P.length/12,sc=[0,1].map(i=>{let a=0,b=0;for(let j=2*n;j<3*n;j++){a+=P[j*4+2+i]**2;b+=P[j*4+i]**2}return Math.sqrt(a/b)});Y=this.follow(Y);return Y.slice(2).map((y,t)=>Float32Array.from([0,1].flatMap(b=>[y[2*b],y[2*b+1],(y[2*b]-Y[t+1][2*b])*sc[0],(y[2*b+1]-Y[t+1][2*b+1])*sc[1]])))}
+}
+if(typeof module!=="undefined")module.exports={WorldModel,TwoBallModel,TwinModel};

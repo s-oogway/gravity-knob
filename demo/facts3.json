@@ -1,0 +1,6 @@
+[
+ ["What it learned from", "40,000 short clips of two balls in a box with soft, springy walls, drawn at 32 × 32 pixels. The balls always pushed each other apart and always fell down. Each clip had its own hidden gravity, air and push between the balls, and nobody told the network that any of them exist."],
+ ["How the sliders work", "The network sums up each clip in six numbers that explain how things moved. I compared those numbers with the true forces of 4,000 ordinary clips to find which way is “more push”, “more gravity” and “more air”. The sliders move those ways. Attraction is the push it learned, turned past zero until it pulls."],
+ ["How close it gets", "In the last three test runs, trained from scratch, the balls attracted at 96% to 102% of the true strength. A more ordinary design, even when told the exact forces in every clip, reached 23% to 44%. An earlier test run failed because its picture reader came out faulty, so a faulty reader is now caught and replaced."],
+ ["What it can’t do", "This is a made-up world with two balls it can tell apart by colour. When they attract, it is usually about a quarter of a ball width off after 20 imagined frames, and about a whole ball width after 40. After that the exact paths are wrong, though over 600 frames the balls stay about as close together as they should."]
+]

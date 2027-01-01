@@ -1,0 +1,7 @@
+// node demo/test3.js : the look-alike browser engine against PyTorch, from grey picture to imagined states
+const fs=require("fs"),{TwinModel}=require("./engine.js"),d=__dirname+"/";const MODEL=new Function(fs.readFileSync(d+"weights3.js","utf8")+"return MODEL")();
+const raw=Uint8Array.from(Buffer.from(MODEL.b64,"base64")),half=new Uint16Array(raw.buffer),f=new Float32Array(half.length);for(let i=0;i<half.length;i++){const h=half[i],s=h>>15?-1:1,e=h>>10&31,m=h&1023;f[i]=e?s*2**(e-15)*(1+m/1024):s*2**-14*(m/1024)}
+const net=new TwinModel(MODEL.meta,f.buffer),N=32,R=.09,pic=P=>{const o=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)o[y*N+x]=Math.max(...P.map(p=>1/(1+Math.exp(-(R-Math.hypot((x+.5)/N-p[0],(y+.5)/N-p[1]))*64))));return o};
+const dist=(a,b)=>{const g=(x,y)=>Math.max(...x.map((r,i)=>Math.max(...Array.from(r,(v,j)=>Math.abs(v-y[i][j])))));return Math.min(g(a,b),g(a.map(r=>[...r].slice(4).concat([...r].slice(0,4))),b))};let bad=0,ms=0;
+for(const t of JSON.parse(fs.readFileSync(d+"test3.json"))){let T=Date.now();const Y=t.pos.map(p=>net.spot(pic(p)));ms=(Date.now()-T)/t.pos.length;const zs=net.states(Y),c=net.infer(zs).map((v,i)=>v-.0015*MODEL.meta.turn[2][i]);let z=zs[zs.length-1];const w=t.z.map(()=>z=net.step(z,c)),a=dist(zs,t.start),b=dist(w,t.z);bad=Math.max(bad,b);console.log(`largest difference: states read from the pictures ${a.toFixed(4)}, imagined states over 12 steps ${b.toFixed(4)}, ${ms.toFixed(1)} ms per picture`)}
+if(!(bad<.1))process.exit(1)

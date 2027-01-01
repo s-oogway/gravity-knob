@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Opposites attract</title>
+<meta name="claude:search" content="An interactive physics demo with two identical balls. A small neural network only ever watched two balls repel each other, then imagines them attracting when you drag a slider. Sliders for gravity, air and charge. Its imagined balls play beside simulated physics.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--clay:#b9472a;--deep:#7d2a17;--line:#fff6ec;--ball:#dcf04a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--clay);color:var(--line);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+:root{--w:clamp(430px,calc((100svh - 390px)*2),1000px)}main{max-width:calc(var(--w) + 40px);margin:auto;padding:clamp(14px,2vw,24px) 20px}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.05;margin:0 0 8px;text-wrap:balance}p{margin:0;max-width:64ch}
+.pair{align-items:end;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);margin:14px 0 8px}
+figure{margin:0}canvas{touch-action:none;cursor:crosshair;display:block;width:100%;aspect-ratio:1;border:4px solid var(--line);background:var(--deep)}
+figcaption{font-weight:700;font-size:clamp(16px,2.4vw,21px);margin-bottom:6px}
+#say{min-height:1.5em}
+.knobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:0 24px;margin-top:6px}.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+output{font-size:16px;font-weight:700;line-height:1.1}
+.rail{position:relative;height:60px}.zone{position:absolute;top:24px;height:12px;background:var(--line)}
+.all{position:absolute;inset:24px 0 auto;height:12px;background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 8px);border:2px solid var(--line)}
+input[type=range]{appearance:none;-webkit-appearance:none;position:absolute;inset:0;left:-20px;width:calc(100% + 40px);height:60px;margin:0;background:none;cursor:grab}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;border-radius:50%;background:var(--ball);border:4px solid var(--deep)}
+input::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--ball);border:4px solid var(--deep)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.lab{position:relative;height:3.2em;font-size:14px;line-height:1.3}.lab span{position:absolute;transform:translateX(-50%);text-align:center;width:max-content;max-width:30%}
+.lab span:first-child{left:0;transform:none;text-align:left}.lab span:last-child{left:auto!important;right:0;transform:none;text-align:right}
+.btn{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:3px solid var(--line);background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--line);color:var(--deep)}
+section{background:var(--deep)}section>div{max-width:calc(var(--w) + 40px);margin:auto;padding:clamp(24px,4vw,40px) 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 40px}
+h2{font-size:22px;line-height:1.15;margin:0 0 6px}
+</style></head><body><main>
+<h1>It only ever saw them push apart</h1>
+<p>A small neural network watched clips of two identical balls that always repelled each other. It had to find them and tell them apart by itself. Drag the first slider to make them attract inside its imagination. The dots show what comes next.</p>
+<div class="pair"><figure><figcaption>Simulated physics</figcaption><canvas id="real" width="384" height="384"></canvas></figure><figure><figcaption>Imagined by the network</figcaption><canvas id="dream" width="384" height="384"></canvas></figure></div>
+<p id="say" role="status"></p>
+<div class="knobs"><div class="knob"><div class="top"><label for="q">Force between</label><output id="qout" for="q"></output></div><div class="rail"><div class="all"></div><div class="zone" id="qz"></div><input type="range" id="q" min="-0.001" max="0.002" step="5e-05" value="-0.001"></div><div class="lab" id="ql"></div></div><div class="knob"><div class="top"><label for="g">Gravity</label><output id="gout" for="g"></output></div><div class="rail"><div class="all"></div><div class="zone" id="gz"></div><input type="range" id="g" min="-0.005" max="0.009" step="0.0002" value="0"></div><div class="lab" id="gl"></div></div><div class="knob"><div class="top"><label for="d">Air</label><output id="dout" for="d"></output></div><div class="rail"><div class="all"></div><div class="zone" id="dz"></div><input type="range" id="d" min="-0.02" max="0.12" step="0.002" value="0"></div><div class="lab" id="dl"></div></div></div>
+<div class="btn"><button id="next">New throw</button><button id="norm">Ordinary world</button><button id="orbit">Attract</button><button id="up">Attract, upside down</button><button id="honey">Repel in honey</button></div>
+</main><section><div id="facts"></div></section>
+<script src="engine.js"></script><script src="weights3.js"></script><script>{
+const $=i=>document.getElementById(i),meta=MODEL.meta,raw=Uint8Array.from(atob(MODEL.b64),c=>c.charCodeAt(0)),half=new Uint16Array(raw.buffer),f32=new Float32Array(half.length);
+for(let i=0;i<half.length;i++){const h=half[i],s=h>>15?-1:1,e=h>>10&31,f=h&1023;f32[i]=e?s*2**(e-15)*(1+f/1024):s*2**-14*(f/1024)}
+const net=new TwinModel(meta,f32.buffer),R=.09,N=32,SUB=8,CUSH=.2,SPRING=.6,SOFT=.15,LOOK=18,NEXT=14,W=384;
+const K={q:{lo:-.001,hi:.002,a:.0002,b:.001,unit:.0006,j:2},g:{lo:-.005,hi:.009,a:.001,b:.005,unit:.003,j:0},d:{lo:-.02,hi:.12,a:0,b:.04,unit:.02,j:1}},val=k=>+$(k).value;
+const rnd=(a,b)=>a+Math.random()*(b-a),still=matchMedia("(prefers-reduced-motion: reduce)").matches,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+// the simulator, same rules as twoballs.py. The network never sees or calls it once the clip ends. s = two balls
+function move(s,g,d,q){for(let i=0;i<SUB;i++){const r=[0,1].map(k=>s[0].p[k]-s[1].p[k]),f=q/(r[0]**2+r[1]**2+SOFT**2)**1.5;s.forEach((o,b)=>{for(let k=0;k<2;k++){const p=o.p[k],a=SPRING*(Math.max(0,R+CUSH-p)-Math.max(0,p-1+R+CUSH))+(k?g:0)+(b?-1:1)*f*r[k];o.v[k]=o.v[k]*(1-d/SUB)+a/SUB}});s.forEach(o=>{for(let k=0;k<2;k++)o.p[k]+=o.v[k]/SUB})}}
+function pic(p){const o=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)o[y*N+x]=1/(1+Math.exp(-(R-Math.hypot((x+.5)/N-p[0],(y+.5)/N-p[1]))*64));return o}
+function mid(f){let m=1e-6,x=0,y=0;for(let i=0;i<N*N;i++){const w=f[i]*f[i];m+=w;x+=w*(i%N+.5)/N;y+=w*((i/N|0)+.5)/N}return[x/m,y/m]}
+const small=Object.assign(document.createElement("canvas"),{width:N,height:N}),sc=small.getContext("2d"),BG=[125,42,23],COL=[220,240,74];
+function paint(id,fs,paths){const c=$(id).getContext("2d"),im=sc.createImageData(N,N);for(let i=0;i<N*N;i++){const a=clamp(Math.max(fs[0][i],fs[1][i]),0,1);im.data.set([0,1,2].map(k=>BG[k]+a*(COL[k]-BG[k])).concat(255),i*4)}sc.putImageData(im,0,0);c.imageSmoothingEnabled=false;c.drawImage(small,0,0,W,W);paths.forEach((P,b)=>{c.fillStyle="#fbffd6";P.forEach(([x,y],i)=>{c.beginPath();c.arc(x*W,y*W,4.2-i*.19,0,7);c.fill()})})}
+let clip,s,z,c0,est,cur,t,f,gap,seen;
+const one=P=>{const a=pic(P[0]),b=pic(P[1]);return a.map((v,i)=>Math.max(v,b[i]))};     // the single grey picture the network is given
+const fresh=()=>({p:[rnd(R,1-R),rnd(R,1-R)],v:[rnd(-.06,.06),rnd(-.06,.06)]}),places=()=>s.map(o=>[...o.p]),dream=()=>[0,1].map(b=>net.draw(z,b));
+function start(from){const w=[rnd(.001,.005),rnd(0,.04),rnd(.0002,.001)];s=from||[fresh(),fresh()];clip=[places()];for(let i=1;i<LOOK;i++){move(s,...w);clip.push(places())}
+  seen=[];t=0;gap=0;if(still){clip.forEach(p=>seen.push(net.spot(one(p))));think();t=LOOK}}
+// the clip is over: follow the balls through it and solve for its hidden forces
+function think(){const zs=net.states(seen);z=zs[zs.length-1];c0=net.infer(zs);est=[0,1,2].map(j=>c0.reduce((a,v,i)=>a+v*meta.read[i][j],meta.read[c0.length][j]));cur=c0;f=dream();
+  const m=f.map(mid),d=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);if(d(m[0],s[1].p)+d(m[1],s[0].p)<d(m[0],s[0].p)+d(m[1],s[1].p))s.reverse()}      // only so the caption compares each ball with its own partner
+const turned=()=>c0.map((v,i)=>v+["g","d","q"].reduce((a,k,j)=>a+(val(k)-est[j])*meta.turn[j][i],0));
+// when a knob turns, the speed the network read from its last two frames is half a frame out of date: take back half of the change in push
+function sync(){const c=turned();if(c.some((v,i)=>v!==cur[i])){const a=net.step(z,c),b=net.step(z,cur);z=z.map((v,i)=>i%4>1?v-.5*(a[i]-b[i]):v);cur=c}}
+function ahead(){const q=s.map(o=>({p:[...o.p],v:[...o.v]})),A=[[],[]],B=[[],[]];let y=z;for(let i=0;i<NEXT;i++){move(q,val("g"),val("d"),val("q"));y=net.step(y,cur);for(const b of[0,1]){A[b].push([...q[b].p]);B[b].push(mid(net.draw(y,b)))}}return[A,B]}
+function draw(){const[A,B]=ahead();paint("real",s.map(o=>pic(o.p)),A);paint("dream",f,B)}
+function tick(){
+  if(t<LOOK){seen.push(net.spot(one(clip[t])));const q=clip[t].map(pic);paint("real",q,[]);paint("dream",q,[]);if(!t)say("The network watches a short clip. The balls repel, and things fall down.");if(t===LOOK-1)think()}
+  else{sync();move(s,val("g"),val("d"),val("q"));z=net.step(z,cur);f=dream();draw();const n=t-LOOK+1;gap=f.reduce((a,x,b)=>{const m=mid(x);return a+Math.hypot(s[b].p[0]-m[0],s[b].p[1]-m[1])},0)/(4*R);
+    if(n%8===1)say(`The clip is over. ${n} frame${n>1?"s":""} imagined so far, and its balls are ${gap<.1?"less than a tenth of a ball":gap.toFixed(1)+" ball widths"} from the simulated ones on average.`);
+    if(s.some(o=>Math.max(...o.p.map(x=>Math.abs(x-.5)))>.62)||n>600){start();return}}
+  t++}
+const say=x=>{$("say").textContent=x};
+const num=(v,u)=>{const x=(v/u).toFixed(1);return (+x===0?"0":x.replace("-","−"))+"×"},words={q:v=>v<0?"attract":v===0?"no force":v<.0002?"barely repel":v<=.001?"repel, as it saw":"repel harder",g:v=>v<0?"falls up":v===0?"none":v<.001?"very weak":v<=.005?"as it saw":"extra heavy",d:v=>v<0?"speeds up":v===0?"none":v<=.04?"as it saw":"thick"};
+function show(){for(const k in K){const v=Math.abs(val(k))<1e-7?0:val(k),o=`${num(v,K[k].unit)}, ${words[k](v)}`;$(k+"out").textContent=o;$(k).setAttribute("aria-valuetext",o)}}
+const ends={q:["Attract,<br>never seen","Harder,<br>never seen"],g:["Falls up,<br>never seen","Heavy,<br>never seen"],d:["Speeds up,<br>never seen","Honey,<br>never seen"]};
+for(const k in K){const q=K[k],pc=v=>(v-q.lo)/(q.hi-q.lo)*100;$(k+"z").style.left=pc(q.a)+"%";$(k+"z").style.width=pc(q.b)-pc(q.a)+"%";$(k+"l").innerHTML=[[q.lo,ends[k][0]],[q.lo+(q.hi-q.lo)*.52,"White: all<br>it ever saw"],[q.hi,ends[k][1]]].map(([v,w])=>`<span style="left:${pc(v)}%">${w}</span>`).join("");$(k).addEventListener("input",()=>{show();if(t>LOOK){sync();draw()}})}
+const set=(q,g,d)=>()=>{$("q").value=q;$("g").value=g;$("d").value=d;show();if(t>LOOK){sync();draw()}};$("norm").onclick=set(.0006,.003,.02);$("orbit").onclick=set(-.001,0,0);$("up").onclick=set(-.001,-.004,.01);$("honey").onclick=set(.002,.001,.12);$("next").onclick=()=>{start();if(still)tick()};
+// flick inside either picture: the nearer ball is thrown from there
+for(const id of["real","dream"]){let a;const at=e=>{const r=$(id).getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};$(id).addEventListener("pointerdown",e=>{a=at(e);$(id).setPointerCapture(e.pointerId)});$(id).addEventListener("pointerup",e=>{if(!a)return;const b=at(e),v=[0,1].map(k=>clamp((b[k]-a[k])*.2,-.06,.06)),o={p:a.map(x=>clamp(x,R,1-R)),v},near=s.map(o=>Math.hypot(o.p[0]-a[0],o.p[1]-a[1])),i=near[0]<near[1]?0:1,other={p:s[1-i].p.map(x=>clamp(x,R,1-R)),v:s[1-i].v.map(x=>clamp(x,-.06,.06))};start(i?[other,o]:[o,other]);a=null})}
+$("facts").innerHTML=MODEL.facts.map(([h,b])=>`<div><h2>${h}</h2><p>${b}</p></div>`).join("");
+show();start();let last=0;const loop=n=>{if(n-last>62){last=n;tick()}requestAnimationFrame(loop)};if(still)tick();else requestAnimationFrame(loop)
+}</script></body></html>
