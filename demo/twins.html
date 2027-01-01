@@ -31,7 +31,7 @@ h2{font-size:22px;line-height:1.15;margin:0 0 6px}
 <div class="pair"><figure><figcaption>Simulated physics</figcaption><canvas id="real" width="384" height="384"></canvas></figure><figure><figcaption>Imagined by the network</figcaption><canvas id="dream" width="384" height="384"></canvas></figure></div>
 <p id="say" role="status"></p>
 <div class="knobs"><div class="knob"><div class="top"><label for="q">Force between</label><output id="qout" for="q"></output></div><div class="rail"><div class="all"></div><div class="zone" id="qz"></div><input type="range" id="q" min="-0.001" max="0.002" step="5e-05" value="-0.001"></div><div class="lab" id="ql"></div></div><div class="knob"><div class="top"><label for="g">Gravity</label><output id="gout" for="g"></output></div><div class="rail"><div class="all"></div><div class="zone" id="gz"></div><input type="range" id="g" min="-0.005" max="0.009" step="0.0002" value="0"></div><div class="lab" id="gl"></div></div><div class="knob"><div class="top"><label for="d">Air</label><output id="dout" for="d"></output></div><div class="rail"><div class="all"></div><div class="zone" id="dz"></div><input type="range" id="d" min="-0.02" max="0.12" step="0.002" value="0"></div><div class="lab" id="dl"></div></div></div>
-<div class="btn"><button id="next">New throw</button><button id="norm">Ordinary world</button><button id="orbit">Attract</button><button id="up">Attract, upside down</button><button id="honey">Repel in honey</button></div>
+<div class="btn"><button id="next">New throw</button><button id="probe">Make it measure</button><button id="norm">Ordinary world</button><button id="orbit">Attract</button><button id="up">Attract, upside down</button><button id="honey">Repel in honey</button></div>
 </main><section><div id="facts"></div></section>
 <script src="engine.js"></script><script src="weights3.js"></script><script>{
 const $=i=>document.getElementById(i),meta=MODEL.meta,raw=Uint8Array.from(atob(MODEL.b64),c=>c.charCodeAt(0)),half=new Uint16Array(raw.buffer),f32=new Float32Array(half.length);
@@ -45,10 +45,11 @@ function pic(p){const o=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<
 function mid(f){let m=1e-6,x=0,y=0;for(let i=0;i<N*N;i++){const w=f[i]*f[i];m+=w;x+=w*(i%N+.5)/N;y+=w*((i/N|0)+.5)/N}return[x/m,y/m]}
 const small=Object.assign(document.createElement("canvas"),{width:N,height:N}),sc=small.getContext("2d"),BG=[125,42,23],COL=[220,240,74];
 function paint(id,fs,paths){const c=$(id).getContext("2d"),im=sc.createImageData(N,N);for(let i=0;i<N*N;i++){const a=clamp(Math.max(fs[0][i],fs[1][i]),0,1);im.data.set([0,1,2].map(k=>BG[k]+a*(COL[k]-BG[k])).concat(255),i*4)}sc.putImageData(im,0,0);c.imageSmoothingEnabled=false;c.drawImage(small,0,0,W,W);paths.forEach((P,b)=>{c.fillStyle="#fbffd6";P.forEach(([x,y],i)=>{c.beginPath();c.arc(x*W,y*W,4.2-i*.19,0,7);c.fill()})})}
-let clip,s,z,c0,est,cur,t,f,gap,seen;
+let clip,s,z,c0,est,cur,t,f,gap,seen,truth;
 const one=P=>{const a=pic(P[0]),b=pic(P[1]);return a.map((v,i)=>Math.max(v,b[i]))};     // the single grey picture the network is given
 const fresh=()=>({p:[rnd(R,1-R),rnd(R,1-R)],v:[rnd(-.06,.06),rnd(-.06,.06)]}),places=()=>s.map(o=>[...o.p]),dream=()=>[0,1].map(b=>net.draw(z,b));
-function start(from){const w=[rnd(.001,.005),rnd(0,.04),rnd(.0002,.001)];s=from||[fresh(),fresh()];clip=[places()];for(let i=1;i<LOOK;i++){move(s,...w);clip.push(places())}
+// world: [gravity, drag, charge] of the clip. Left out, it is one of the worlds the network trained on
+function start(from,world){truth=world;const w=world||[rnd(.001,.005),rnd(0,.04),rnd(.0002,.001)];s=from||[fresh(),fresh()];clip=[places()];for(let i=1;i<LOOK;i++){move(s,...w);clip.push(places())}
   seen=[];t=0;gap=0;if(still){clip.forEach(p=>seen.push(net.spot(one(p))));think();t=LOOK}}
 // the clip is over: follow the balls through it and solve for its hidden forces
 function think(){const zs=net.states(seen);z=zs[zs.length-1];c0=net.infer(zs);est=[0,1,2].map(j=>c0.reduce((a,v,i)=>a+v*meta.read[i][j],meta.read[c0.length][j]));cur=c0;f=dream();
@@ -59,9 +60,10 @@ function sync(){const c=turned();if(c.some((v,i)=>v!==cur[i])){const a=net.step(
 function ahead(){const q=s.map(o=>({p:[...o.p],v:[...o.v]})),A=[[],[]],B=[[],[]];let y=z;for(let i=0;i<NEXT;i++){move(q,val("g"),val("d"),val("q"));y=net.step(y,cur);for(const b of[0,1]){A[b].push([...q[b].p]);B[b].push(mid(net.draw(y,b)))}}return[A,B]}
 function draw(){const[A,B]=ahead();paint("real",s.map(o=>pic(o.p)),A);paint("dream",f,B)}
 function tick(){
-  if(t<LOOK){seen.push(net.spot(one(clip[t])));const q=clip[t].map(pic);paint("real",q,[]);paint("dream",q,[]);if(!t)say("The network watches a short clip. The balls repel, and things fall down.");if(t===LOOK-1)think()}
+  if(t<LOOK){seen.push(net.spot(one(clip[t])));const q=clip[t].map(pic);paint("real",q,[]);paint("dream",q,[]);if(!t)say(truth?"The network watches a clip with forces picked at random, many of them never seen.":"The network watches a short clip. The balls repel, and things fall down.");if(t===LOOK-1)think()}
   else{sync();move(s,val("g"),val("d"),val("q"));z=net.step(z,cur);f=dream();draw();const n=t-LOOK+1;gap=f.reduce((a,x,b)=>{const m=mid(x);return a+Math.hypot(s[b].p[0]-m[0],s[b].p[1]-m[1])},0)/(4*R);
-    if(n%8===1)say(`The clip is over. ${n} frame${n>1?"s":""} imagined so far, and its balls are ${gap<.1?"less than a tenth of a ball":gap.toFixed(1)+" ball widths"} from the simulated ones on average.`);
+    if(truth&&n<90){if(n===1)say(`It read a force between the balls of ${num(est[2],K.q.unit)} and gravity of ${num(est[0],K.g.unit)}. The truth is ${num(truth[2],K.q.unit)} and ${num(truth[0],K.g.unit)}. Below zero means attract, or fall up.`)}
+    else if(n%8===1)say(`The clip is over. ${n} frame${n>1?"s":""} imagined so far, and its balls are ${gap<.1?"less than a tenth of a ball":gap.toFixed(1)+" ball widths"} from the simulated ones on average.`);
     if(s.some(o=>Math.max(...o.p.map(x=>Math.abs(x-.5)))>.62)||n>600){start();return}}
   t++}
 const say=x=>{$("say").textContent=x};
@@ -70,6 +72,8 @@ function show(){for(const k in K){const v=Math.abs(val(k))<1e-7?0:val(k),o=`${nu
 const ends={q:["Attract,<br>never seen","Harder,<br>never seen"],g:["Falls up,<br>never seen","Heavy,<br>never seen"],d:["Speeds up,<br>never seen","Honey,<br>never seen"]};
 for(const k in K){const q=K[k],pc=v=>(v-q.lo)/(q.hi-q.lo)*100;$(k+"z").style.left=pc(q.a)+"%";$(k+"z").style.width=pc(q.b)-pc(q.a)+"%";$(k+"l").innerHTML=[[q.lo,ends[k][0]],[q.lo+(q.hi-q.lo)*.52,"White: all<br>it ever saw"],[q.hi,ends[k][1]]].map(([v,w])=>`<span style="left:${pc(v)}%">${w}</span>`).join("");$(k).addEventListener("input",()=>{show();if(t>LOOK){sync();draw()}})}
 const set=(q,g,d)=>()=>{$("q").value=q;$("g").value=g;$("d").value=d;show();if(t>LOOK){sync();draw()}};$("norm").onclick=set(.0006,.003,.02);$("orbit").onclick=set(-.001,0,0);$("up").onclick=set(-.001,-.004,.01);$("honey").onclick=set(.002,.001,.12);$("next").onclick=()=>{start();if(still)tick()};
+// a clip from outside its training range as often as not; the sliders are then set to the true forces
+$("probe").onclick=()=>{const w=[rnd(-.005,.005),rnd(0,.04),rnd(-.001,.001)];$("g").value=w[0];$("d").value=w[1];$("q").value=w[2];show();start(null,w);if(still)tick()};
 // flick inside either picture: the nearer ball is thrown from there
 for(const id of["real","dream"]){let a;const at=e=>{const r=$(id).getBoundingClientRect();return[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height]};$(id).addEventListener("pointerdown",e=>{a=at(e);$(id).setPointerCapture(e.pointerId)});$(id).addEventListener("pointerup",e=>{if(!a)return;const b=at(e),v=[0,1].map(k=>clamp((b[k]-a[k])*.2,-.06,.06)),o={p:a.map(x=>clamp(x,R,1-R)),v},near=s.map(o=>Math.hypot(o.p[0]-a[0],o.p[1]-a[1])),i=near[0]<near[1]?0:1,other={p:s[1-i].p.map(x=>clamp(x,R,1-R)),v:s[1-i].v.map(x=>clamp(x,-.06,.06))};start(i?[other,o]:[o,other]);a=null})}
 $("facts").innerHTML=MODEL.facts.map(([h,b])=>`<div><h2>${h}</h2><p>${b}</p></div>`).join("");

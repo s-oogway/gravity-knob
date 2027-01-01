@@ -2,3 +2,29 @@ picture loss from 2 numbers 0.0292
   places: error median 0.0001, 99th 0.0004 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.0% (without following 78.1%)
   40,000 clips read in 121s
 concat s11 0 loss 0.20516 R2 g -0.001 drag 0.058 charge 0.000 0s
+concat s11 1000 loss 0.01086 R2 g 0.539 drag 0.068 charge 0.238 24s
+concat s11 2000 loss 0.00602 R2 g 0.877 drag 0.170 charge 0.808 52s
+concat s11 3000 loss 0.00425 R2 g 0.895 drag 0.434 charge 0.866 76s
+concat s11 4000 loss 0.00332 R2 g 0.905 drag 0.540 charge 0.893 99s
+concat s11 5000 loss 0.01198 R2 g 0.891 drag 0.476 charge 0.894 133s
+concat s11 5999 loss 0.01195 R2 g 0.888 drag 0.463 charge 0.897 169s
+picture loss from 2 numbers 0.0292
+  places: error median 0.0001, 99th 0.0003 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.0% (without following 77.3%)
+  40,000 clips read in 74s
+concat s12 0 loss 0.20522 R2 g 0.011 drag 0.042 charge -0.002 0s
+concat s12 1000 loss 0.00839 R2 g 0.342 drag 0.076 charge 0.498 22s
+concat s12 2000 loss 0.00615 R2 g 0.717 drag 0.135 charge 0.772 44s
+concat s12 3000 loss 0.00380 R2 g 0.888 drag 0.430 charge 0.851 66s
+concat s12 4000 loss 0.00283 R2 g 0.906 drag 0.481 charge 0.881 89s
+concat s12 5000 loss 0.01156 R2 g 0.894 drag 0.449 charge 0.895 122s
+concat s12 5999 loss 0.01150 R2 g 0.895 drag 0.452 charge 0.897 157s
+picture loss from 2 numbers 0.0291
+  places: error median 0.0001, 99th 0.0003 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.0% (without following 80.3%)
+  40,000 clips read in 83s
+concat s13 0 loss 0.20830 R2 g -0.003 drag 0.042 charge -0.009 0s
+concat s13 1000 loss 0.00932 R2 g 0.347 drag 0.064 charge 0.423 24s
+concat s13 2000 loss 0.00674 R2 g 0.812 drag 0.106 charge 0.760 46s
+concat s13 3000 loss 0.00400 R2 g 0.819 drag 0.102 charge 0.841 68s
+concat s13 4000 loss 0.00352 R2 g 0.848 drag 0.103 charge 0.871 90s
+concat s13 5000 loss 0.01524 R2 g 0.854 drag 0.280 charge 0.881 124s
+concat s13 5999 loss 0.01449 R2 g 0.856 drag 0.244 charge 0.886 162s

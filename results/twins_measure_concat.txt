@@ -1,0 +1,33 @@
+
+runs6/concat_11.pt
+  charge inside the range                    true mean +0.00060 read mean +0.00060 median +0.00061 middle 90% +0.00025 to +0.00095 R2 0.894 right sign 100.0%
+  charge -0.001                              true mean -0.00100 read mean +0.00016 median +0.00015 middle 90% -0.00005 to +0.00041 right sign 12.3%
+  charge -0.0005                             true mean -0.00050 read mean +0.00002 median +0.00001 middle 90% -0.00019 to +0.00025 right sign 47.2%
+  charge 0                                   true mean +0.00000 read mean +0.00010 median +0.00010 middle 90% -0.00010 to +0.00031
+  charge anywhere -0.001 to 0.001            true mean -0.00001 read mean +0.00028 median +0.00021 middle 90% -0.00013 to +0.00086 R2 0.330 right sign 66.7%
+  gravity -0.005                             true mean -0.00500 read mean -0.00430 median -0.00427 middle 90% -0.00674 to -0.00221 right sign 99.9%
+  gravity anywhere -0.005 to 0.005           true mean -0.00006 read mean +0.00017 median +0.00027 middle 90% -0.00446 to +0.00428 R2 0.918 right sign 94.3%
+  charge -0.001 and gravity -0.005: charge   true mean -0.00100 read mean +0.00035 median +0.00034 middle 90% +0.00006 to +0.00066 right sign 2.0%
+  charge -0.001 and gravity -0.005: gravity  true mean -0.00500 read mean -0.00340 median -0.00341 middle 90% -0.00655 to -0.00036 right sign 97.3%
+
+runs6/concat_12.pt
+  charge inside the range                    true mean +0.00060 read mean +0.00060 median +0.00062 middle 90% +0.00023 to +0.00094 R2 0.889 right sign 100.0%
+  charge -0.001                              true mean -0.00100 read mean +0.00020 median +0.00019 middle 90% +0.00001 to +0.00041 right sign 3.6%
+  charge -0.0005                             true mean -0.00050 read mean +0.00004 median +0.00003 middle 90% -0.00014 to +0.00025 right sign 40.5%
+  charge 0                                   true mean +0.00000 read mean +0.00009 median +0.00008 middle 90% -0.00013 to +0.00031
+  charge anywhere -0.001 to 0.001            true mean -0.00001 read mean +0.00029 median +0.00022 middle 90% -0.00010 to +0.00086 R2 0.287 right sign 64.6%
+  gravity -0.005                             true mean -0.00500 read mean -0.00303 median -0.00305 middle 90% -0.00485 to -0.00128 right sign 99.8%
+  gravity anywhere -0.005 to 0.005           true mean -0.00006 read mean +0.00049 median +0.00040 middle 90% -0.00336 to +0.00434 R2 0.868 right sign 93.1%
+  charge -0.001 and gravity -0.005: charge   true mean -0.00100 read mean +0.00043 median +0.00042 middle 90% +0.00020 to +0.00071 right sign 0.0%
+  charge -0.001 and gravity -0.005: gravity  true mean -0.00500 read mean -0.00144 median -0.00147 middle 90% -0.00387 to +0.00095 right sign 84.5%
+
+runs6/concat_13.pt
+  charge inside the range                    true mean +0.00060 read mean +0.00060 median +0.00061 middle 90% +0.00025 to +0.00094 R2 0.879 right sign 100.0%
+  charge -0.001                              true mean -0.00100 read mean +0.00020 median +0.00019 middle 90% +0.00000 to +0.00043 right sign 4.7%
+  charge -0.0005                             true mean -0.00050 read mean +0.00005 median +0.00004 middle 90% -0.00014 to +0.00028 right sign 36.1%
+  charge 0                                   true mean +0.00000 read mean +0.00011 median +0.00011 middle 90% -0.00010 to +0.00033
+  charge anywhere -0.001 to 0.001            true mean -0.00001 read mean +0.00030 median +0.00022 middle 90% -0.00010 to +0.00085 R2 0.269 right sign 62.9%
+  gravity -0.005                             true mean -0.00500 read mean -0.00384 median -0.00380 middle 90% -0.00621 to -0.00170 right sign 99.8%
+  gravity anywhere -0.005 to 0.005           true mean -0.00006 read mean +0.00030 median +0.00034 middle 90% -0.00411 to +0.00426 R2 0.894 right sign 94.3%
+  charge -0.001 and gravity -0.005: charge   true mean -0.00100 read mean +0.00038 median +0.00036 middle 90% +0.00014 to +0.00066 right sign 0.3%
+  charge -0.001 and gravity -0.005: gravity  true mean -0.00500 read mean -0.00290 median -0.00290 middle 90% -0.00607 to +0.00021 right sign 93.4%
