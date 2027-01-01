@@ -29,6 +29,8 @@ def train(m,z,seed,steps,ph,B=1024,n=12):
         if PEN and not m.kind.startswith("concat"): f0,f=m.parts(q[:,:-1]); l=l+PEN*(c[:,None,:,None]*f).sum(-2).pow(2).mean()   # smallest push that explains the clip: removes the free trade between F0 and the knob
         if m.kind.startswith("calm"):          # the push one clip's code would give at other clips' states should stay the same unless it has to change
             _,f=m.parts(q[:,:-1]); pool=f.flatten(0,1); other=pool[torch.randint(0,len(pool),(len(q),16),device=dev)]; l=l+CALM*(c[:,None,:,None]*other).sum(-2).var(1).mean()
+        if m.kind=="concat_calm":              # the same rule for the ordinary design
+            x=q[:,:-1].reshape(-1,q.shape[-1]); far=x[torch.randint(0,len(x),(len(q),16),device=dev)]; cc=c[:,None].expand(-1,16,-1); l=l+CALM*(.1*(m.pred(torch.cat([far,cc],-1))-m.pred(torch.cat([far,cc*0],-1)))).var(1).mean()
         if i>=.7*steps: l=l+.3*F.smooth_l1_loss(m.roll(q[:,0],c,n),q[:,1:n+1],beta=.02)
         o.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(P,1.); o.step()
         if i%500==0 or i==steps-1:
