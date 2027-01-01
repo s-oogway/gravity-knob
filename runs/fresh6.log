@@ -1,0 +1,62 @@
+eye places 4: picture loss 0.0291, 63s
+picture loss from 2 numbers 0.0292
+solve s4 0 loss 0.20748 R2 g -0.007 drag 0.003 charge -0.016 0s
+solve s4 1000 loss 0.00398 R2 g 0.960 drag 0.795 charge 0.963 45s
+solve s4 2000 loss 0.00145 R2 g 0.981 drag 0.982 charge 0.992 100s
+solve s4 3000 loss 0.01397 R2 g 0.979 drag 0.938 charge 0.960 158s
+solve s4 3999 loss 0.00318 R2 g 0.984 drag 0.989 charge 0.995 236s
+picture loss from 2 numbers 0.0292
+grow s4 0 loss 0.00274 R2 g 0.984 drag 0.987 charge 0.994 1s
+grow s4 1000 loss 0.00558 R2 g 0.997 drag 0.990 charge 0.996 65s
+grow s4 1999 loss 0.00513 R2 g 0.997 drag 0.990 charge 0.996 136s
+picture loss from 2 numbers 0.0292
+solve s4 0 loss 0.20748 R2 g -0.007 drag 0.003 charge -0.016 0s
+solve s4 1000 loss 0.00335 R2 g 0.954 drag 0.426 charge 0.964 53s
+solve s4 2000 loss 0.00166 R2 g 0.977 drag 0.976 charge 0.988 110s
+solve s4 3000 loss 0.00118 R2 g 0.983 drag 0.989 charge 0.995 167s
+solve s4 4000 loss 0.00102 R2 g 0.987 drag 0.991 charge 0.996 214s
+solve s4 5000 loss 0.00284 R2 g 0.984 drag 0.991 charge 0.996 271s
+solve s4 5999 loss 0.00239 R2 g 0.986 drag 0.992 charge 0.997 327s
+concat s4 0 loss 0.20640 R2 g -0.004 drag 0.068 charge -0.005 0s
+concat s4 1000 loss 0.01186 R2 g 0.164 drag 0.120 charge 0.229 16s
+concat s4 2000 loss 0.00501 R2 g 0.812 drag 0.233 charge 0.836 39s
+concat s4 3000 loss 0.00305 R2 g 0.887 drag 0.542 charge 0.889 63s
+concat s4 4000 loss 0.00250 R2 g 0.900 drag 0.634 charge 0.905 82s
+concat s4 5000 loss 0.01126 R2 g 0.897 drag 0.627 charge 0.911 103s
+concat s4 5999 loss 0.01095 R2 g 0.899 drag 0.631 charge 0.914 133s
+eye places 5: picture loss 0.0325, 55s
+picture loss from 2 numbers 0.0436
+solve s5 0 loss 0.24695 R2 g -0.002 drag -0.007 charge -0.006 0s
+solve s5 1000 loss 0.07063 R2 g 0.623 drag -0.010 charge 0.019 51s
+solve s5 2000 loss 0.06968 R2 g 0.406 drag -0.006 charge 0.279 86s
+solve s5 3000 loss 0.15918 R2 g 0.302 drag -0.003 charge -0.006 129s
+solve s5 3999 loss 0.13713 R2 g 0.217 drag 0.012 charge 0.013 182s
+picture loss from 2 numbers 0.0436
+grow s5 0 loss 0.14004 R2 g 0.222 drag 0.014 charge 0.023 0s
+grow s5 1000 loss 0.13824 R2 g 0.212 drag 0.013 charge 0.059 39s
+grow s5 1999 loss 0.13583 R2 g 0.212 drag 0.008 charge 0.048 78s
+picture loss from 2 numbers 0.0436
+solve s5 0 loss 0.24695 R2 g -0.002 drag -0.007 charge -0.006 0s
+solve s5 1000 loss 0.07037 R2 g 0.643 drag -0.010 charge 0.008 30s
+solve s5 2000 loss 0.06950 R2 g 0.511 drag -0.007 charge 0.163 60s
+solve s5 3000 loss 0.06773 R2 g 0.716 drag -0.019 charge 0.762 90s
+solve s5 4000 loss 0.06228 R2 g 0.746 drag -0.020 charge 0.786 120s
+solve s5 5000 loss 0.14357 R2 g 0.093 drag 0.015 charge 0.116 168s
+solve s5 5999 loss 0.13705 R2 g 0.099 drag 0.016 charge 0.102 222s
+concat s5 0 loss 0.24427 R2 g 0.005 drag 0.026 charge -0.009 0s
+concat s5 1000 loss 0.07213 R2 g 0.017 drag 0.030 charge 0.001 17s
+concat s5 2000 loss 0.06327 R2 g 0.033 drag 0.028 charge 0.062 34s
+concat s5 3000 loss 0.05663 R2 g 0.039 drag 0.027 charge 0.050 48s
+concat s5 4000 loss 0.04998 R2 g 0.039 drag 0.029 charge 0.038 61s
+concat s5 5000 loss 0.11987 R2 g 0.033 drag 0.021 charge 0.030 86s
+concat s5 5999 loss 0.11237 R2 g 0.033 drag 0.021 charge 0.031 128s
+eye places 6: picture loss 0.0293, 51s
+picture loss from 2 numbers 0.0291
+solve s6 0 loss 0.21219 R2 g 0.008 drag -0.007 charge -0.000 0s
+solve s6 1000 loss 0.00350 R2 g 0.961 drag 0.908 charge 0.948 41s
+solve s6 2000 loss 0.00155 R2 g 0.979 drag 0.972 charge 0.981 88s
+solve s6 3000 loss 0.01264 R2 g 0.973 drag 0.929 charge 0.942 134s
+solve s6 3999 loss 0.00353 R2 g 0.982 drag 0.979 charge 0.993 183s
+picture loss from 2 numbers 0.0291
+grow s6 0 loss 0.00299 R2 g 0.982 drag 0.978 charge 0.993 0s
+grow s6 1000 loss 0.00594 R2 g 0.995 drag 0.987 charge 0.994 66s
