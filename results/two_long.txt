@@ -1,0 +1,33 @@
+
+runs5/grow_4.pt
+  attract, no gravity or air           frames   0- 60: distance between balls 0.279 true 0.276 | mean height 0.502 true 0.497 | outside box 0.0% | no ball drawn 0.0%
+  attract, no gravity or air           frames  60-200: distance between balls 0.268 true 0.268 | mean height 0.502 true 0.500 | outside box 0.0% | no ball drawn 0.0%
+  attract, no gravity or air           frames 200-600: distance between balls 0.252 true 0.259 | mean height 0.502 true 0.501 | outside box 0.0% | no ball drawn 0.0%
+  attract, upside down, a little air   frames   0- 60: distance between balls 0.239 true 0.232 | mean height 0.447 true 0.442 | outside box 0.0% | no ball drawn 0.0%
+  attract, upside down, a little air   frames  60-200: distance between balls 0.133 true 0.124 | mean height 0.398 true 0.371 | outside box 0.0% | no ball drawn 0.0%
+  attract, upside down, a little air   frames 200-600: distance between balls 0.027 true 0.028 | mean height 0.341 true 0.296 | outside box 0.0% | no ball drawn 0.0%
+  ordinary                             frames   0- 60: distance between balls 0.348 true 0.351 | mean height 0.557 true 0.555 | outside box 0.0% | no ball drawn 0.0%
+  ordinary                             frames  60-200: distance between balls 0.396 true 0.397 | mean height 0.656 true 0.653 | outside box 0.0% | no ball drawn 0.0%
+  ordinary                             frames 200-600: distance between balls 0.426 true 0.428 | mean height 0.712 true 0.714 | outside box 0.0% | no ball drawn 0.0%
+
+runs5/grow_8.pt
+  attract, no gravity or air           frames   0- 60: distance between balls 0.274 true 0.276 | mean height 0.499 true 0.497 | outside box 0.0% | no ball drawn 0.0%
+  attract, no gravity or air           frames  60-200: distance between balls 0.253 true 0.268 | mean height 0.504 true 0.500 | outside box 0.0% | no ball drawn 0.0%
+  attract, no gravity or air           frames 200-600: distance between balls 0.232 true 0.259 | mean height 0.508 true 0.501 | outside box 0.0% | no ball drawn 0.0%
+  attract, upside down, a little air   frames   0- 60: distance between balls 0.237 true 0.232 | mean height 0.449 true 0.442 | outside box 0.0% | no ball drawn 0.0%
+  attract, upside down, a little air   frames  60-200: distance between balls 0.123 true 0.124 | mean height 0.397 true 0.371 | outside box 0.0% | no ball drawn 0.0%
+  attract, upside down, a little air   frames 200-600: distance between balls 0.031 true 0.028 | mean height 0.322 true 0.296 | outside box 0.0% | no ball drawn 0.0%
+  ordinary                             frames   0- 60: distance between balls 0.350 true 0.351 | mean height 0.557 true 0.555 | outside box 0.0% | no ball drawn 0.0%
+  ordinary                             frames  60-200: distance between balls 0.395 true 0.397 | mean height 0.655 true 0.653 | outside box 0.0% | no ball drawn 0.0%
+  ordinary                             frames 200-600: distance between balls 0.428 true 0.428 | mean height 0.713 true 0.714 | outside box 0.0% | no ball drawn 0.0%
+
+runs5/grow_10.pt
+  attract, no gravity or air           frames   0- 60: distance between balls 0.273 true 0.276 | mean height 0.499 true 0.497 | outside box 0.0% | no ball drawn 0.0%
+  attract, no gravity or air           frames  60-200: distance between balls 0.259 true 0.268 | mean height 0.504 true 0.500 | outside box 0.0% | no ball drawn 0.0%
+  attract, no gravity or air           frames 200-600: distance between balls 0.255 true 0.259 | mean height 0.507 true 0.501 | outside box 0.0% | no ball drawn 0.0%
+  attract, upside down, a little air   frames   0- 60: distance between balls 0.238 true 0.232 | mean height 0.446 true 0.442 | outside box 0.0% | no ball drawn 0.0%
+  attract, upside down, a little air   frames  60-200: distance between balls 0.133 true 0.124 | mean height 0.393 true 0.371 | outside box 0.0% | no ball drawn 0.0%
+  attract, upside down, a little air   frames 200-600: distance between balls 0.050 true 0.028 | mean height 0.369 true 0.296 | outside box 0.0% | no ball drawn 0.0%
+  ordinary                             frames   0- 60: distance between balls 0.350 true 0.351 | mean height 0.556 true 0.555 | outside box 0.0% | no ball drawn 0.0%
+  ordinary                             frames  60-200: distance between balls 0.395 true 0.397 | mean height 0.652 true 0.653 | outside box 0.0% | no ball drawn 0.0%
+  ordinary                             frames 200-600: distance between balls 0.425 true 0.428 | mean height 0.714 true 0.714 | outside box 0.0% | no ball drawn 0.0%

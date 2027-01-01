@@ -50,7 +50,7 @@ Seeds 1, 2, 3, measured with the half-push fix (corrects a half-frame speed lag 
 - **`slots` from scratch**: failed on two-ball seeds 1-3 (attract slope 0.35, 0.35, 0.57; drag R^2 about 0.15) and on seed 4 at 6,000 steps, but worked on seed 6 at 6,000 steps. So training `solve` first makes it reliable; it is not the only way there.
 - **Calm rule**: broke the two-ball charge (charge R^2 0.13 and 0.23, attract error 0.18).
 - **Bar G5**: missed on seeds 4 and 6; `grow` attract error (0.022, 0.023) exceeded 1.25 times `solve` at 6,000 steps (0.016, 0.017).
-- **Limits**: toy simulator; position and speed are built in, and each ball has its own colour channel, so telling them apart is built in too; imagined paths are about a ball width off after 40 frames of attraction; hard walls failed in 13 rounds; no novelty claim.
+- **Limits**: toy simulator; position and speed are built in, and each ball has its own colour channel, so telling them apart is built in too; imagined paths are about a ball width off after 40 frames of attraction; over 600 frames (`results/two_long.txt`, seeds 4, 8, 10) the balls stay in the box and keep close to the true average distance under attraction alone (0.23 to 0.26, true 0.26), but with attraction and upside-down gravity together they settle too low (mean height 0.32 to 0.37 from the top, true 0.30); hard walls failed in 13 rounds; no novelty claim.
 
 ## How to run
 
