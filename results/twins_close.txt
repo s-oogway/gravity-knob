@@ -1,0 +1,5 @@
+runs6/grow_11.pt: gap 0.03 to 0.15, n=500: slope 0.87, correlation 0.99, median -0.0075 true -0.0119, right sign 92%
+runs6/grow_12.pt: gap 0.03 to 0.15, n=500: slope 0.90, correlation 0.99, median -0.0077 true -0.0119, right sign 93%
+runs6/grow_13.pt: gap 0.03 to 0.15, n=500: slope 0.87, correlation 0.99, median -0.0072 true -0.0119, right sign 93%
+runs6/solve_11.pt: gap 0.03 to 0.15, n=500: slope 0.87, correlation 0.99, median -0.0074 true -0.0119, right sign 93%
+runs6/concat_true_11.pt: gap 0.03 to 0.15, n=500: slope 0.14, correlation 0.88, median +0.0007 true -0.0119, right sign 72%

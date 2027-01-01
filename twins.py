@@ -44,12 +44,18 @@ def follow(y):                                       # (N,T,2,2) in any order ->
     k=best.flatten(1).argmin(1); a,b=k//2,k%2; o=[b,a]; j=torch.arange(N,device=y.device)
     for i in reversed(back): o.append(i[j,o[-1],o[-2]])
     o=torch.stack(o[::-1],1); return torch.gather(Y,2,o[:,:,None,None,None].expand(-1,-1,1,2,2))[:,:,0]
+@torch.no_grad()
+def greedy(y,line):                                  # frame by frame: match to the last place (line=0) or to where a straight line would put it (line=1)
+    o=[y[:,0]]
+    for t in range(1,y.shape[1]): g=o[-1]+(o[-1]-o[-2] if line and t>1 else 0); a=y[:,t]; b=a.flip(1); k=(b-g).pow(2).sum((1,2))<(a-g).pow(2).sum((1,2)); o.append(torch.where(k[:,None,None],b,a))
+    return torch.stack(o,1)
+def keep(y): h=os.environ.get("FOLLOW","whole"); return y if os.environ.get("NOFOLLOW") else follow(y) if h=="whole" else greedy(y,h=="line")
 class Twin(Two):
     def __init__(s,kind,one,K=4): super().__init__(kind,one,K); s.pair=Pair(); s.align=False; (setattr(s.old,"pair",None) if s.old is not None else None)
     def spot(s,im): y=torch.cat([refine(s.one.pic,q,s.pair(q))[0] for q in im.flatten(0,1).split(8192)]); return y.view(*im.shape[:2],2,2)
     def to_state(s,y): v=s.one.P[-s.one.eye.n:]; scale=(v[:,2:].norm(dim=0)/v[:,:2].norm(dim=0)); return torch.cat([torch.cat([y[:,2:,b],(y[:,2:,b]-y[:,1:-1,b])*scale],-1) for b in (0,1)],-1)
     def see(s,pos):
-        z=torch.cat([s.to_state((lambda y:y if os.environ.get('NOFOLLOW') else follow(y))(s.spot(both(q)))) for q in pos.split(2000)])
+        z=torch.cat([s.to_state(keep(s.spot(both(q)))) for q in pos.split(2000)])
         if s.align:                                  # scoring only: call the balls by the same names as the simulator, from the last frame
             w=s.where(z[:,-1:])[:,0]; p=pos[:,-1]; swap=(w.flip(1)-p).norm(dim=-1).sum(1)<(w-p).norm(dim=-1).sum(1); z=torch.where(swap[:,None,None],torch.cat([z[...,4:],z[...,:4]],-1),z)
         return z

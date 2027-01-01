@@ -1,0 +1,18 @@
+seed 11
+  repel, as in training              place error median 0.00007, mean when overlapping 0.00015 (16% of frames), otherwise 0.00008 | mixed up: whole clip 0.10%, straight line 0.60%, nearest 17.25%, none 76.40%
+  no force                           place error median 0.00007, mean when overlapping 0.00015 (24% of frames), otherwise 0.00008 | mixed up: whole clip 0.05%, straight line 0.95%, nearest 34.35%, none 89.90%
+  attract                            place error median 0.00008, mean when overlapping 0.00016 (32% of frames), otherwise 0.00008 | mixed up: whole clip 0.55%, straight line 6.05%, nearest 65.25%, none 99.25%
+  repel, overlap drawn another way   place error median 0.00009, mean when overlapping 0.00249 (16% of frames), otherwise 0.00028 | mixed up: whole clip 0.50%, straight line 1.15%, nearest 17.35%, none 76.40%
+  attract, overlap drawn another way place error median 0.00023, mean when overlapping 0.00260 (32% of frames), otherwise 0.00038 | mixed up: whole clip 2.35%, straight line 7.20%, nearest 65.75%, none 99.25%
+seed 12
+  repel, as in training              place error median 0.00006, mean when overlapping 0.00013 (16% of frames), otherwise 0.00008 | mixed up: whole clip 0.10%, straight line 0.65%, nearest 17.55%, none 74.25%
+  no force                           place error median 0.00007, mean when overlapping 0.00014 (24% of frames), otherwise 0.00007 | mixed up: whole clip 0.15%, straight line 1.05%, nearest 34.40%, none 90.90%
+  attract                            place error median 0.00007, mean when overlapping 0.00014 (32% of frames), otherwise 0.00007 | mixed up: whole clip 0.60%, straight line 6.05%, nearest 65.25%, none 99.05%
+  repel, overlap drawn another way   place error median 0.00009, mean when overlapping 0.00248 (16% of frames), otherwise 0.00028 | mixed up: whole clip 0.50%, straight line 1.20%, nearest 17.45%, none 74.30%
+  attract, overlap drawn another way place error median 0.00024, mean when overlapping 0.00259 (32% of frames), otherwise 0.00038 | mixed up: whole clip 2.10%, straight line 6.15%, nearest 65.15%, none 99.05%
+seed 13
+  repel, as in training              place error median 0.00006, mean when overlapping 0.00013 (16% of frames), otherwise 0.00007 | mixed up: whole clip 0.15%, straight line 0.75%, nearest 17.40%, none 75.90%
+  no force                           place error median 0.00007, mean when overlapping 0.00014 (24% of frames), otherwise 0.00007 | mixed up: whole clip 0.10%, straight line 1.10%, nearest 34.30%, none 91.65%
+  attract                            place error median 0.00007, mean when overlapping 0.00014 (32% of frames), otherwise 0.00007 | mixed up: whole clip 0.50%, straight line 5.95%, nearest 65.25%, none 98.95%
+  repel, overlap drawn another way   place error median 0.00009, mean when overlapping 0.00249 (16% of frames), otherwise 0.00028 | mixed up: whole clip 0.50%, straight line 1.15%, nearest 17.65%, none 76.20%
+  attract, overlap drawn another way place error median 0.00024, mean when overlapping 0.00260 (32% of frames), otherwise 0.00038 | mixed up: whole clip 2.75%, straight line 6.80%, nearest 65.50%, none 99.00%

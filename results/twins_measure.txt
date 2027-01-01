@@ -1,0 +1,44 @@
+
+runs6/grow_11.pt
+  charge inside the range                    true mean +0.00060 read mean +0.00060 median +0.00061 middle 90% +0.00024 to +0.00095 R2 0.992 right sign 100.0%
+  charge -0.001                              true mean -0.00100 read mean -0.00099 median -0.00100 middle 90% -0.00107 to -0.00090 right sign 100.0%
+  charge -0.0005                             true mean -0.00050 read mean -0.00050 median -0.00050 middle 90% -0.00055 to -0.00044 right sign 100.0%
+  charge 0                                   true mean +0.00000 read mean +0.00000 median +0.00000 middle 90% -0.00003 to +0.00004
+  charge anywhere -0.001 to 0.001            true mean -0.00001 read mean -0.00001 median +0.00000 middle 90% -0.00091 to +0.00089 R2 0.998 right sign 99.1%
+  gravity -0.005                             true mean -0.00500 read mean -0.00494 median -0.00491 middle 90% -0.00532 to -0.00471 right sign 100.0%
+  gravity anywhere -0.005 to 0.005           true mean -0.00006 read mean -0.00004 median -0.00001 middle 90% -0.00449 to +0.00445 R2 0.997 right sign 99.3%
+  charge -0.001 and gravity -0.005: charge   true mean -0.00100 read mean -0.00099 median -0.00100 middle 90% -0.00107 to -0.00089 right sign 100.0%
+  charge -0.001 and gravity -0.005: gravity  true mean -0.00500 read mean -0.00493 median -0.00493 middle 90% -0.00533 to -0.00460 right sign 100.0%
+
+runs6/grow_12.pt
+  charge inside the range                    true mean +0.00060 read mean +0.00060 median +0.00061 middle 90% +0.00025 to +0.00095 R2 0.993 right sign 100.0%
+  charge -0.001                              true mean -0.00100 read mean -0.00099 median -0.00100 middle 90% -0.00106 to -0.00093 right sign 100.0%
+  charge -0.0005                             true mean -0.00050 read mean -0.00050 median -0.00050 middle 90% -0.00054 to -0.00046 right sign 100.0%
+  charge 0                                   true mean +0.00000 read mean +0.00000 median +0.00000 middle 90% -0.00002 to +0.00003
+  charge anywhere -0.001 to 0.001            true mean -0.00001 read mean -0.00001 median -0.00001 middle 90% -0.00090 to +0.00089 R2 0.998 right sign 99.6%
+  gravity -0.005                             true mean -0.00500 read mean -0.00494 median -0.00495 middle 90% -0.00511 to -0.00473 right sign 100.0%
+  gravity anywhere -0.005 to 0.005           true mean -0.00006 read mean -0.00004 median -0.00002 middle 90% -0.00450 to +0.00445 R2 0.999 right sign 99.7%
+  charge -0.001 and gravity -0.005: charge   true mean -0.00100 read mean -0.00100 median -0.00100 middle 90% -0.00106 to -0.00093 right sign 100.0%
+  charge -0.001 and gravity -0.005: gravity  true mean -0.00500 read mean -0.00490 median -0.00492 middle 90% -0.00518 to -0.00452 right sign 100.0%
+
+runs6/grow_13.pt
+  charge inside the range                    true mean +0.00060 read mean +0.00060 median +0.00061 middle 90% +0.00024 to +0.00095 R2 0.993 right sign 100.0%
+  charge -0.001                              true mean -0.00100 read mean -0.00099 median -0.00100 middle 90% -0.00106 to -0.00089 right sign 100.0%
+  charge -0.0005                             true mean -0.00050 read mean -0.00050 median -0.00050 middle 90% -0.00054 to -0.00044 right sign 100.0%
+  charge 0                                   true mean +0.00000 read mean +0.00000 median -0.00000 middle 90% -0.00002 to +0.00003
+  charge anywhere -0.001 to 0.001            true mean -0.00001 read mean -0.00001 median -0.00001 middle 90% -0.00091 to +0.00089 R2 0.998 right sign 99.5%
+  gravity -0.005                             true mean -0.00500 read mean -0.00489 median -0.00491 middle 90% -0.00508 to -0.00464 right sign 100.0%
+  gravity anywhere -0.005 to 0.005           true mean -0.00006 read mean -0.00003 median +0.00001 middle 90% -0.00442 to +0.00446 R2 0.998 right sign 99.3%
+  charge -0.001 and gravity -0.005: charge   true mean -0.00100 read mean -0.00099 median -0.00100 middle 90% -0.00106 to -0.00090 right sign 100.0%
+  charge -0.001 and gravity -0.005: gravity  true mean -0.00500 read mean -0.00484 median -0.00485 middle 90% -0.00513 to -0.00449 right sign 100.0%
+
+runs6/solve_12.pt
+  charge inside the range                    true mean +0.00060 read mean +0.00060 median +0.00061 middle 90% +0.00024 to +0.00095 R2 0.992 right sign 100.0%
+  charge -0.001                              true mean -0.00100 read mean -0.00099 median -0.00100 middle 90% -0.00106 to -0.00091 right sign 100.0%
+  charge -0.0005                             true mean -0.00050 read mean -0.00050 median -0.00050 middle 90% -0.00054 to -0.00045 right sign 100.0%
+  charge 0                                   true mean +0.00000 read mean +0.00000 median +0.00000 middle 90% -0.00002 to +0.00003
+  charge anywhere -0.001 to 0.001            true mean -0.00001 read mean -0.00001 median -0.00000 middle 90% -0.00090 to +0.00089 R2 0.998 right sign 99.3%
+  gravity -0.005                             true mean -0.00500 read mean -0.00462 median -0.00464 middle 90% -0.00609 to -0.00311 right sign 100.0%
+  gravity anywhere -0.005 to 0.005           true mean -0.00006 read mean +0.00003 median +0.00007 middle 90% -0.00446 to +0.00443 R2 0.968 right sign 97.0%
+  charge -0.001 and gravity -0.005: charge   true mean -0.00100 read mean -0.00098 median -0.00099 middle 90% -0.00105 to -0.00090 right sign 100.0%
+  charge -0.001 and gravity -0.005: gravity  true mean -0.00500 read mean -0.00430 median -0.00430 middle 90% -0.00592 to -0.00275 right sign 100.0%

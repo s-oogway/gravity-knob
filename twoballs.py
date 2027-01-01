@@ -13,7 +13,7 @@ def throws2(n,seed,frames=T):
     return (*fly2(p,v,ph,frames),ph)
 class Two(nn.Module):
     def __init__(s,kind,one,K=int(os.environ.get("CODE",4))):
-        super().__init__(); s.reads=kind.startswith("concat"); s.given=kind.startswith("concat_true"); K=3 if s.given else 5 if kind=="slots" else 6 if kind=="grow" else K; s.kind,s.one,s.K=kind,one,K      # one: single-ball World, used only for its eye, state axes and picture drawer
+        super().__init__(); s.reads=kind.startswith("concat"); s.given=kind.startswith("concat_true") or kind=="true_push"; K=3 if s.given else 5 if kind=="slots" else 6 if kind=="grow" else K; s.kind,s.one,s.K=kind,one,K      # one: single-ball World, used only for its eye, state axes and picture drawer
         s.pred=mlp(D2+K,256,D2,3,nn.SiLU if "silu" in kind else nn.ReLU) if s.reads else mlp(D2,256,D2*(1 if kind=="push" else K-1 if kind in("slots","grow") else K+1),3,nn.ReLU); s.B=nn.Parameter(torch.randn(K,D2)*.3) if kind=="push" else None; s.S=nn.Parameter(torch.randn(2,D2)*.3) if kind in("slots","grow") else None; s.code=mlp(2*D2,256,K,2) if kind=="concat" else None; s.old=Two("solve",one,K) if kind=="concat_solved" else None; s.register_buffer("cm",torch.zeros(K)); s.register_buffer("cs",torch.ones(K))      # concat_true is handed the true (g, drag, charge); concat_solved reads the codes of a frozen solve model
     fit=World.fit
     def see(s,pos): return torch.cat([torch.cat([s.one.encode(render(q[:,:,b])) for q in pos.split(128)]) for b in (0,1)],-1)

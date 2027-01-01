@@ -1,0 +1,6 @@
+picture loss from 2 numbers 0.0292
+  places: error median 0.0001, 99th 0.0004 of frame width; by true gap [0,0.05) 0.0002 (1.1%) [0.05,0.1) 0.0002 (3.3%) [0.1,0.2) 0.0001 (14.2%) [0.2,2) 0.0001 (81.4%); clips with balls mixed up 0.0% (without following 78.1%)
+  40,000 clips read in 137s
+true_push s11 0 loss 0.20575 R2 g 1.000 drag 1.000 charge 1.000 0s
+true_push s11 1000 loss 0.00594 R2 g 1.000 drag 1.000 charge 1.000 56s
+true_push s11 2000 loss 0.00336 R2 g 1.000 drag 1.000 charge 1.000 110s
