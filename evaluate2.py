@@ -1,6 +1,6 @@
 """Knob test. Labels are used here only, to name and calibrate the knob on in-range videos, and to score."""
 import sys,json,torch; from world import *; from world2 import *
-dev="mps"; G=[-.016,-.010,-.005,0.,.004,.007,.010,.013,.016,.022,.028]
+G=[-.016,-.010,-.005,0.,.004,.007,.010,.013,.016,.022,.028]
 def load(f):
     k=torch.load(f,map_location=dev); m=World(k["kind"],Eye(k["eye"]),k["K"]).to(dev); m.load_state_dict(k["state"]); return m.eval(),k
 def lin(x,y):                                   # least squares with intercept

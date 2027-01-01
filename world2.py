@@ -1,10 +1,10 @@
 """Two-stage world model. Stage 1 learns to see (frame <-> where things are). Stage 2 learns how things move, and solves for the hidden physics of each video."""
 import sys,time,json,torch,torch.nn as nn,torch.nn.functional as F
 from world import *
-CTX,ROLL,D=14,12,4; dev="mps"
-def mlp(a,h,b,n):
-    L=[nn.Linear(a,h),nn.SiLU()]
-    for _ in range(n-1): L+=[nn.Linear(h,h),nn.SiLU()]
+CTX,ROLL,D=14,12,4; import os; dev=os.environ.get("DEV","mps")
+def mlp(a,h,b,n,act=nn.SiLU):
+    L=[nn.Linear(a,h),act()]
+    for _ in range(n-1): L+=[nn.Linear(h,h),act()]
     return nn.Sequential(*L,nn.Linear(h,b))
 class Eye(nn.Module):
     def __init__(s,kind="places",M=4):
@@ -24,8 +24,8 @@ def train_eye(kind,seed,steps=3000):
     print(f"eye {kind} {seed}: picture loss {l.item():.4f}, {time.time()-t:.0f}s",flush=True); return e.eval().requires_grad_(False)
 class World(nn.Module):
     def __init__(s,kind,eye,K=3):
-        super().__init__(); s.kind,s.K,s.eye=kind,K,eye; s.register_buffer("mu",torch.zeros(3*eye.n)); s.register_buffer("P",torch.zeros(3*eye.n,D)); s.pic=nn.Sequential(nn.Linear(2,128),nn.SiLU(),nn.Linear(128,256),nn.SiLU(),nn.Linear(256,1024))
-        s.pred=mlp(D+K,256,D,3) if kind=="concat" else mlp(D,256,D*(K+1),3); s.code=None if kind.endswith("solve") else mlp(2*D,256,K,2)
+        super().__init__(); K=2 if kind.startswith("push") else K; s.kind,s.K,s.eye=kind,K,eye; s.register_buffer("mu",torch.zeros(3*eye.n)); s.register_buffer("P",torch.zeros(3*eye.n,D)); s.pic=nn.Sequential(nn.Linear(2,128),nn.SiLU(),nn.Linear(128,256),nn.SiLU(),nn.Linear(256,1024))
+        s.pred=mlp(D+K,256,D,3,nn.ReLU) if kind=="concat" else mlp(D,256,D*(1 if kind.startswith("push") else K+1),3,nn.ReLU); s.B=nn.Parameter(torch.randn(K,D)*.3) if kind.startswith("push") else None; s.code=None if kind.endswith("solve") else mlp(2*D,256,K,2)
     def look(s,im): return torch.cat([s.eye.see(q) for q in im.flatten(0,1).split(4096)]).view(*im.shape[:2],-1)
     def stack(s,k): return torch.cat([k[:,:-2],k[:,1:-1],k[:,2:]],-1)
     def fit_state(s,k,steps=2500):        # state = the 2 directions in which single looks vary most, and how fast those 2 numbers change. Then learn to draw from the 2 numbers.
@@ -39,12 +39,14 @@ class World(nn.Module):
     def state(s,k): return (s.stack(k)-s.mu)@s.P
     def encode(s,im): return s.state(s.look(im))
     def decode(s,z): return s.pic(z[...,:2].reshape(-1,2)).view(*z.shape[:-1],32,32)
-    def parts(s,z): f=s.pred(z.reshape(-1,D)).view(*z.shape[:-1],s.K+1,D)*.1; return f[...,0,:],f[...,1:,:]
+    def parts(s,z):
+        if s.B is not None: return s.pred(z)*.1,(s.B*.1).expand(*z.shape[:-1],s.K,D)
+        f=s.pred(z.reshape(-1,D)).view(*z.shape[:-1],s.K+1,D)*.1; return f[...,0,:],f[...,1:,:]
     def infer(s,z):
         d=z[:,1:]-z[:,:-1]
         if not s.kind.endswith("solve"): return s.code(torch.cat([z[:,:-1],d*10],-1)).mean(1)
         f0,f=s.parts(z[:,:-1]); r=d-f0; w=torch.ones_like(r[...,0])
-        for it in range(4 if s.kind=="rsolve" else 1):
+        for it in range(4 if s.kind.endswith("rsolve") else 1):
             if it:                          # trust a moment less the more it still surprises the model (wall hits); weights carry no gradient
                 e=(r-(c[:,None,:,None]*f).sum(-2)).norm(dim=-1).detach(); w=1/(1+(e/(2*e.median(1,keepdim=True).values+1e-3))**2)**2
             c=s.fit(f,r,w)
@@ -66,8 +68,17 @@ def train_world(m,k,seed,steps,B=1024,ph=None):
     torch.manual_seed(seed+1000); z=torch.cat([m.state(q) for q in k.split(5000)]); P=[*m.pred.parameters()]+([*m.code.parameters()] if m.code else []); o=torch.optim.AdamW(P,2e-3,weight_decay=1e-5); t=time.time(); W=CTX+1+ROLL; log=[]
     for i in range(steps):
         for g in o.param_groups: g["lr"]=2e-3*min(1,i/200)*(.5*(1+torch.cos(torch.tensor(3.14159*i/steps)).item()))+1e-5
-        q=z[torch.randint(0,len(z),(B,),device=dev)]; s=int(torch.randint(0,z.shape[1]-W+1,(1,))); q=q[:,s:s+W]; c=m.infer(q[:,:CTX+1]); n=ROLL if i>steps//5 else 3
-        l=F.smooth_l1_loss(m.roll(q[:,CTX],c,n),q[:,CTX+1:CTX+1+n],beta=.1)+F.smooth_l1_loss(m.step(q[:,:-1].reshape(-1,D),c.repeat_interleave(W-1,0)).view(B,-1,D),q[:,1:],beta=.1)*3
+        long=i>=int(.85*steps); n=ROLL if long else 1; w=CTX+1+n; q=z[torch.randint(0,len(z),(B,),device=dev)]; t0=int(torch.randint(0,z.shape[1]-w+1,(1,))); q=q[:,t0:t0+w]; c=m.infer(q[:,:CTX+1])
+        if m.B is not None:                 # the knob learns only from calm moments; the default guess F0 learns from every moment
+            f0,f=m.parts(q[:,:-1]); push=(c[:,None,:,None]*f).sum(-2); e=(q[:,1:]-q[:,:-1]-f0-push).norm(dim=-1,keepdim=True).detach(); tr=1/(1+(e/(2*e.median(1,keepdim=True).values+1e-3))**2)**2
+            l=F.smooth_l1_loss(q[:,:-1]+f0+tr*push+(1-tr)*push.detach(),q[:,1:],beta=.02)
+            if long:
+                y=q[:,CTX]; ps=push[:,0].detach(); out=[]
+                for _ in range(n): y=y+m.pred(y)*.1+ps; out.append(y)
+                l=l+.3*F.smooth_l1_loss(torch.stack(out,1),q[:,CTX+1:],beta=.02)
+        else:
+            l=F.smooth_l1_loss(m.step(q[:,:-1],c[:,None].expand(-1,w-1,-1)),q[:,1:],beta=.02)
+            if long: l=l+.3*F.smooth_l1_loss(m.roll(q[:,CTX],c,n),q[:,CTX+1:],beta=.02)
         o.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(P,1.); o.step()
         if i%1000==0 or i==steps-1:
             r=dict(step=i,loss=round(l.item(),6),sec=round(time.time()-t))
