@@ -1,0 +1,3 @@
+#!/bin/zsh
+# usage: round.sh seed steps kind...
+s=$1; n=$2; shift 2; for k in $@; do .venv/bin/python train.py $k $s $n > runs/${k}_$s.log 2>&1 & done; wait

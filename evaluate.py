@@ -16,7 +16,7 @@ def run(f):
     m,k=load(f); c,ph=codes(m,4000,10**6); ct,pt=codes(m,2000,10**6+1); c,ph,ct,pt=[x.cpu() for x in (c,ph,ct,pt)]
     res=dict(kind=k["kind"],seed=k["seed"],r2=dict(zip("gde",r2(pt,torch.cat([ct,torch.ones(2000,1)],1)@lin(c,ph)).tolist())))
     sd=ph.std(0); A=lin((ph-ph.mean(0))/sd,c); knob=A[0]/sd[0]                # code change per unit g, drag and bounciness held fixed
-    torch.manual_seed(7); rnd=torch.randn(K); rnd=rnd-(rnd@knob)/(knob@knob)*knob; rnd=rnd/rnd.norm()*knob.norm()
+    torch.manual_seed(7); rnd=torch.randn(len(knob)); rnd=rnd-(rnd@knob)/(knob@knob)*knob; rnd=rnd/rnd.norm()*knob.norm()
     # one shared set of new videos with in-range gravity; then imagine the future after turning the knob
     n=800; torch.manual_seed(10**6+2); ph=sample_phys(n,dev); T=CTX+3+ROLL; pos,_=simulate(*sample_start(n,dev),ph,CTX+3); z=m.encode(render(pos)); c0=m.infer(z); res["sweep"]=[]
     # exact state at last context frame, for the true continuation under the new gravity
