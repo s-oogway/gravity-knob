@@ -1,4 +1,4 @@
-# Two balls: predictions written before any training (1 Jan, 00:05)
+# Two balls: predictions written before any training (31 Dec, 23:59)
 **World.** Two balls (radius 0.09) in the soft box. Hidden per clip: gravity 0.001 to 0.005 (down), drag 0 to 0.04, and a charge 0.0002 to 0.001: the balls always push each other apart, acceleration charge x d / (d^2 + 0.15^2)^1.5 each. They never attract in training. Each ball is drawn in its own colour channel and the same frozen eye looks at each channel, so telling the balls apart is built in.
 
 **Test.** Turn charge to -0.001 (attract), which never happens in training. Also gravity to -0.005.
