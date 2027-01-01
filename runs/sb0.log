@@ -1,0 +1,19 @@
+picture loss from 2 numbers 0.0292
+push_linear_solve s0 0 loss 0.24163 R2 g -0.004 drag -0.003 0s
+push_linear_solve s0 500 loss 0.18463 R2 g -0.008 drag -0.004 1s
+push_linear_solve s0 1000 loss 0.14962 R2 g 0.004 drag 0.001 1s
+push_linear_solve s0 1500 loss 0.12595 R2 g 0.013 drag 0.003 2s
+push_linear_solve s0 2000 loss 0.26802 R2 g 0.017 drag 0.004 3s
+push_linear_solve s0 2499 loss 0.25188 R2 g 0.017 drag 0.004 5s
+push_concat s0 0 loss 0.24682 R2 g -0.003 drag 0.027 0s
+push_concat s0 500 loss 0.00373 R2 g 0.742 drag -0.003 8s
+push_concat s0 1000 loss 0.00246 R2 g 0.891 drag -0.004 15s
+push_concat s0 1500 loss 0.00225 R2 g 0.904 drag -0.007 23s
+push_concat s0 2000 loss 0.01398 R2 g 0.894 drag 0.003 32s
+push_concat s0 2499 loss 0.01360 R2 g 0.884 drag 0.008 42s
+concat s0 0 loss 0.24672 R2 g -0.001 drag 0.031 0s
+concat s0 500 loss 0.00528 R2 g -0.004 drag 0.043 6s
+concat s0 1000 loss 0.00397 R2 g -0.001 drag 0.060 12s
+concat s0 1500 loss 0.00264 R2 g 0.636 drag 0.094 18s
+concat s0 2000 loss 0.00720 R2 g 0.765 drag 0.104 26s
+concat s0 2499 loss 0.00613 R2 g 0.774 drag 0.111 35s
