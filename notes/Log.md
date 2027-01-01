@@ -79,3 +79,19 @@
 - 02:16 **Seed 5 failed, every design, both training lengths** (R^2 near 0 for charge and drag). Cause, from eyecheck.py: its frozen eye is bad. Ball position spills out of the top 2 directions (they hold 90.6% of the variance; 99.7% or more in the other six eyes), and the state keeps only 2. So the fault is in my eye step, before any physics is learned. **It still counts as a failure of the whole pipeline: G1 to G3 fail for seed 5.**
 - Seed 4, new test clips: grow attract slope 0.95, gravity up 0.98, upside-down error 0.011 (solve at 6,000 steps 0.022). **G5 fails on seed 4**: grow's attract error is 0.022, above 1.25 times solve's 0.016. So constant slots buy gravity at a small cost in attraction.
 - Rule added now, after seeing seed 5: accept an eye only if its top 2 directions hold over 99% of the variance. Needs no labels. Written before running: one extra seed, 7, to be reported as extra and never as a replacement for seed 5.
+- 02:27 **Fresh seeds 4 to 6, verdict** (results/two_fresh.txt, new test clips).
+  | bar | seed 4 | seed 5 (bad eye) | seed 6 |
+  |---|---|---|---|
+  | G1 attract slope above 0.85 | 0.95 yes | -0.53 no | 1.00 yes |
+  | G2 gravity-up slope above 0.85 | 0.98 yes | 0.98, but reads gravity at R^2 0.22: no | 0.96 yes |
+  | G3 all R^2 above 0.9 | yes | no | yes |
+  | G4 upside-down error below solve 6,000 | 0.011 v 0.022 yes | 0.156 v 0.195, both useless | 0.012 v 0.024 yes |
+  | G5 attract error within 1.25x of solve 6,000 | 0.022 v 0.016 no | no meaning | 0.023 v 0.017 no |
+  | G6 concat 6,000 at least twice grow's error | yes (4.9x, 4.5x) | no | yes (4.3x, 4.1x) |
+  I asked for all three seeds, so as written G1, G2, G3, G5 and G6 fail. With a good eye (2 of 3), all but G5 hold.
+- Plainly: push = code x F(state) makes the push proportional to the code. So once F is learned from repelling balls, attraction is the same push with a minus sign. The result is that this structure really is learned from pictures with no labels, and that the ordinary design does not find it. It is not evidence of a network reasoning about a new force.
+- 05:59 App closed at about 02:30 and cut off only a page test and a commit; all training had finished by 02:49. **Ablations and extra seed** (results/two_extra.txt, new test clips).
+  - Extra seed 7 (eye passes the check, 99.9% or more): grow attract 0.99, gravity up 0.99, R^2 0.99, 0.98, 0.99; attract error 0.019 (solve at 6,000 steps also 0.019), upside-down error 0.012 (0.030). concat at 6,000: attract 0.12.
+  - grow without the charge on varying push: gravity up 0.73, 0.82 on seeds 4, 6 (with it 0.98, 0.96). The charge does matter.
+  - slots from scratch for 6,000 steps: works on seed 6 (attract 0.94, drag R^2 0.98), fails on seed 4 (drag R^2 0.37, attract error 0.105). So the order makes it reliable; it is not the only way to get there.
+  - Count so far: turning repel into attract works in 7 of 8 seeds with solve or grow. The one failure is the bad eye. For grow, 4 of those 8 were development seeds.

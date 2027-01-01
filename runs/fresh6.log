@@ -60,3 +60,55 @@ solve s6 3999 loss 0.00353 R2 g 0.982 drag 0.979 charge 0.993 183s
 picture loss from 2 numbers 0.0291
 grow s6 0 loss 0.00299 R2 g 0.982 drag 0.978 charge 0.993 0s
 grow s6 1000 loss 0.00594 R2 g 0.995 drag 0.987 charge 0.994 66s
+grow s6 1999 loss 0.00526 R2 g 0.996 drag 0.989 charge 0.995 137s
+picture loss from 2 numbers 0.0291
+solve s6 0 loss 0.21219 R2 g 0.008 drag -0.007 charge -0.000 0s
+solve s6 1000 loss 0.00352 R2 g 0.954 drag 0.901 charge 0.943 63s
+solve s6 2000 loss 0.00216 R2 g 0.974 drag 0.954 charge 0.955 125s
+solve s6 3000 loss 0.00119 R2 g 0.981 drag 0.982 charge 0.988 188s
+solve s6 4000 loss 0.00099 R2 g 0.985 drag 0.987 charge 0.994 249s
+solve s6 5000 loss 0.00277 R2 g 0.982 drag 0.987 charge 0.995 338s
+solve s6 5999 loss 0.00253 R2 g 0.983 drag 0.987 charge 0.996 379s
+concat s6 0 loss 0.21093 R2 g 0.001 drag 0.036 charge 0.000 0s
+concat s6 1000 loss 0.00919 R2 g 0.320 drag 0.080 charge 0.369 14s
+concat s6 2000 loss 0.00455 R2 g 0.834 drag 0.133 charge 0.821 29s
+concat s6 3000 loss 0.00320 R2 g 0.876 drag 0.507 charge 0.879 47s
+concat s6 4000 loss 0.00229 R2 g 0.891 drag 0.617 charge 0.901 61s
+concat s6 5000 loss 0.01099 R2 g 0.886 drag 0.620 charge 0.904 81s
+concat s6 5999 loss 0.01022 R2 g 0.886 drag 0.619 charge 0.909 103s
+picture loss from 2 numbers 0.0292
+grow s4 0 loss 0.00274 R2 g 0.984 drag 0.987 charge 0.994 0s
+grow s4 1000 loss 0.00234 R2 g 0.988 drag 0.988 charge 0.995 63s
+grow s4 1999 loss 0.00196 R2 g 0.990 drag 0.990 charge 0.996 108s
+picture loss from 2 numbers 0.0292
+slots s4 0 loss 0.27123 R2 g -0.009 drag 0.009 charge -0.014 0s
+slots s4 1000 loss 0.00754 R2 g 0.949 drag 0.055 charge 0.017 28s
+slots s4 2000 loss 0.00619 R2 g 0.975 drag 0.170 charge 0.020 57s
+slots s4 3000 loss 0.00536 R2 g 0.973 drag 0.341 charge 0.036 85s
+slots s4 4000 loss 0.00496 R2 g 0.985 drag 0.742 charge 0.009 114s
+slots s4 5000 loss 0.01267 R2 g 0.984 drag 0.216 charge 0.847 148s
+slots s4 5999 loss 0.01223 R2 g 0.985 drag 0.329 charge 0.863 184s
+picture loss from 2 numbers 0.0436
+grow s5 0 loss 0.14004 R2 g 0.222 drag 0.014 charge 0.023 0s
+grow s5 1000 loss 0.10971 R2 g 0.103 drag 0.019 charge 0.008 36s
+grow s5 1999 loss 0.10606 R2 g 0.090 drag 0.021 charge 0.007 73s
+picture loss from 2 numbers 0.0436
+slots s5 0 loss 0.32298 R2 g -0.002 drag 0.001 charge -0.005 0s
+slots s5 1000 loss 0.07306 R2 g 0.263 drag -0.008 charge 0.001 28s
+slots s5 2000 loss 0.07242 R2 g 0.311 drag -0.003 charge 0.020 57s
+slots s5 3000 loss 0.07124 R2 g 0.394 drag -0.008 charge 0.035 86s
+slots s5 4000 loss 0.06570 R2 g 0.367 drag -0.009 charge 0.043 115s
+slots s5 5000 loss 0.15202 R2 g 0.226 drag 0.018 charge 0.022 150s
+slots s5 5999 loss 0.14583 R2 g 0.231 drag 0.022 charge 0.025 187s
+picture loss from 2 numbers 0.0291
+grow s6 0 loss 0.00299 R2 g 0.982 drag 0.978 charge 0.993 0s
+grow s6 1000 loss 0.00288 R2 g 0.989 drag 0.977 charge 0.993 37s
+grow s6 1999 loss 0.00214 R2 g 0.993 drag 0.980 charge 0.994 75s
+picture loss from 2 numbers 0.0291
+slots s6 0 loss 0.25990 R2 g 0.002 drag -0.007 charge 0.001 0s
+slots s6 1000 loss 0.00736 R2 g 0.946 drag 0.001 charge -0.005 28s
+slots s6 2000 loss 0.00568 R2 g 0.957 drag 0.017 charge 0.007 58s
+slots s6 3000 loss 0.00508 R2 g 0.958 drag 0.560 charge 0.052 88s
+slots s6 4000 loss 0.00381 R2 g 0.985 drag 0.939 charge 0.955 117s
+slots s6 5000 loss 0.00574 R2 g 0.995 drag 0.980 charge 0.990 153s
+slots s6 5999 loss 0.00536 R2 g 0.995 drag 0.981 charge 0.991 190s

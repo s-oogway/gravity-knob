@@ -1,0 +1,120 @@
+
+grow_nocharge s4 R2 gravity 0.99 drag 0.99 charge 1.00
+   attract                error 0.017 (untouched 0.189)
+   weak attract           error 0.012 (untouched 0.163)
+   no charge              error 0.009 (untouched 0.108)
+   double charge          error 0.021 (untouched 0.158)
+   upside down            error 0.020 (untouched 0.145)
+   thick air              error 0.008 (untouched 0.107)
+   attract + upside down  error 0.023 (untouched 0.212)
+   ordinary               error 0.008 (untouched 0.058)
+   force test attract     slope 0.99, median +0.0152 true +0.0150, right sign 95%, n=500
+   force test gravity up  slope 0.73, median -0.0034 true -0.0047, right sign 100%, n=500
+
+slots6000 s4 R2 gravity 0.98 drag 0.37 charge 0.88
+   attract                error 0.105 (untouched 0.190)
+   weak attract           error 0.074 (untouched 0.165)
+   no charge              error 0.046 (untouched 0.113)
+   double charge          error 0.080 (untouched 0.159)
+   upside down            error 0.031 (untouched 0.148)
+   thick air              error 0.088 (untouched 0.108)
+   attract + upside down  error 0.107 (untouched 0.212)
+   ordinary               error 0.019 (untouched 0.056)
+   force test attract     slope 0.72, median +0.0127 true +0.0150, right sign 87%, n=500
+   force test gravity up  slope 1.00, median -0.0047 true -0.0047, right sign 100%, n=500
+
+grow_nocharge s5 R2 gravity 0.11 drag 0.05 charge 0.01
+   attract                error 0.215 (untouched 0.222)
+   weak attract           error 0.197 (untouched 0.204)
+   no charge              error 0.170 (untouched 0.173)
+   double charge          error 0.199 (untouched 0.210)
+   upside down            error 0.171 (untouched 0.209)
+   thick air              error 0.175 (untouched 0.181)
+   attract + upside down  error 0.214 (untouched 0.245)
+   ordinary               error 0.153 (untouched 0.155)
+   force test attract     slope -0.43, median -0.0088 true +0.0150, right sign 28%, n=500
+   force test gravity up  slope 0.81, median -0.0030 true -0.0047, right sign 81%, n=500
+
+slots6000 s5 R2 gravity 0.22 drag 0.06 charge 0.01
+   attract                error 0.230 (untouched 0.229)
+   weak attract           error 0.210 (untouched 0.209)
+   no charge              error 0.173 (untouched 0.172)
+   double charge          error 0.202 (untouched 0.207)
+   upside down            error 0.148 (untouched 0.204)
+   thick air              error 0.149 (untouched 0.168)
+   attract + upside down  error 0.225 (untouched 0.253)
+   ordinary               error 0.143 (untouched 0.145)
+   force test attract     slope -0.63, median -0.0131 true +0.0150, right sign 26%, n=500
+   force test gravity up  slope 0.99, median -0.0036 true -0.0047, right sign 85%, n=500
+
+grow_nocharge s6 R2 gravity 0.99 drag 0.98 charge 0.99
+   attract                error 0.018 (untouched 0.189)
+   weak attract           error 0.013 (untouched 0.163)
+   no charge              error 0.010 (untouched 0.108)
+   double charge          error 0.022 (untouched 0.158)
+   upside down            error 0.018 (untouched 0.145)
+   thick air              error 0.008 (untouched 0.108)
+   attract + upside down  error 0.023 (untouched 0.212)
+   ordinary               error 0.009 (untouched 0.058)
+   force test attract     slope 1.00, median +0.0158 true +0.0150, right sign 94%, n=500
+   force test gravity up  slope 0.82, median -0.0038 true -0.0047, right sign 100%, n=500
+
+slots6000 s6 R2 gravity 0.99 drag 0.98 charge 0.99
+   attract                error 0.028 (untouched 0.189)
+   weak attract           error 0.021 (untouched 0.164)
+   no charge              error 0.015 (untouched 0.109)
+   double charge          error 0.033 (untouched 0.157)
+   upside down            error 0.013 (untouched 0.145)
+   thick air              error 0.011 (untouched 0.106)
+   attract + upside down  error 0.028 (untouched 0.212)
+   ordinary               error 0.010 (untouched 0.058)
+   force test attract     slope 0.94, median +0.0147 true +0.0150, right sign 94%, n=500
+   force test gravity up  slope 0.97, median -0.0046 true -0.0047, right sign 100%, n=500
+
+grow s7 R2 gravity 0.99 drag 0.98 charge 0.99
+   attract                error 0.019 (untouched 0.189)
+   weak attract           error 0.014 (untouched 0.164)
+   no charge              error 0.011 (untouched 0.109)
+   double charge          error 0.024 (untouched 0.157)
+   upside down            error 0.012 (untouched 0.145)
+   thick air              error 0.009 (untouched 0.106)
+   attract + upside down  error 0.020 (untouched 0.212)
+   ordinary               error 0.009 (untouched 0.058)
+   force test attract     slope 0.99, median +0.0152 true +0.0150, right sign 95%, n=500
+   force test gravity up  slope 0.99, median -0.0046 true -0.0047, right sign 100%, n=500
+
+solve4000 s7 R2 gravity 0.97 drag 0.98 charge 0.99
+   attract                error 0.021 (untouched 0.189)
+   weak attract           error 0.017 (untouched 0.163)
+   no charge              error 0.013 (untouched 0.109)
+   double charge          error 0.027 (untouched 0.158)
+   upside down            error 0.036 (untouched 0.146)
+   thick air              error 0.015 (untouched 0.107)
+   attract + upside down  error 0.039 (untouched 0.212)
+   ordinary               error 0.010 (untouched 0.058)
+   force test attract     slope 0.99, median +0.0151 true +0.0150, right sign 95%, n=500
+   force test gravity up  slope 0.54, median -0.0025 true -0.0047, right sign 100%, n=500
+
+solve6000 s7 R2 gravity 0.98 drag 0.99 charge 1.00
+   attract                error 0.019 (untouched 0.189)
+   weak attract           error 0.014 (untouched 0.164)
+   no charge              error 0.010 (untouched 0.109)
+   double charge          error 0.023 (untouched 0.157)
+   upside down            error 0.030 (untouched 0.145)
+   thick air              error 0.011 (untouched 0.107)
+   attract + upside down  error 0.034 (untouched 0.212)
+   ordinary               error 0.008 (untouched 0.057)
+   force test attract     slope 1.00, median +0.0153 true +0.0150, right sign 95%, n=500
+   force test gravity up  slope 0.57, median -0.0026 true -0.0047, right sign 100%, n=500
+
+concat6000 s7 R2 gravity 0.90 drag 0.61 charge 0.90
+   attract                error 0.109 (untouched 0.190)
+   weak attract           error 0.084 (untouched 0.164)
+   no charge              error 0.047 (untouched 0.111)
+   double charge          error 0.074 (untouched 0.161)
+   upside down            error 0.045 (untouched 0.148)
+   thick air              error 0.039 (untouched 0.118)
+   attract + upside down  error 0.110 (untouched 0.212)
+   ordinary               error 0.023 (untouched 0.055)
+   force test attract     slope 0.12, median +0.0018 true +0.0150, right sign 78%, n=500
+   force test gravity up  slope 0.70, median -0.0033 true -0.0047, right sign 100%, n=500
