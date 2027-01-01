@@ -1,0 +1,134 @@
+picture loss from 2 numbers 0.0292
+concat_true s4 0 loss 0.20634 R2 g 1.000 drag 1.000 charge 1.000 0s
+concat_true s4 1000 loss 0.00460 R2 g 1.000 drag 1.000 charge 1.000 18s
+concat_true s4 2000 loss 0.00214 R2 g 1.000 drag 1.000 charge 1.000 37s
+concat_true s4 3000 loss 0.00135 R2 g 1.000 drag 1.000 charge 1.000 54s
+concat_true s4 4000 loss 0.00102 R2 g 1.000 drag 1.000 charge 1.000 72s
+concat_true s4 5000 loss 0.00464 R2 g 1.000 drag 1.000 charge 1.000 109s
+concat_true s4 5999 loss 0.00415 R2 g 1.000 drag 1.000 charge 1.000 149s
+concat_true_silu s4 0 loss 0.20616 R2 g 1.000 drag 1.000 charge 1.000 0s
+concat_true_silu s4 1000 loss 0.00209 R2 g 1.000 drag 1.000 charge 1.000 15s
+concat_true_silu s4 2000 loss 0.00117 R2 g 1.000 drag 1.000 charge 1.000 29s
+concat_true_silu s4 3000 loss 0.00083 R2 g 1.000 drag 1.000 charge 1.000 44s
+concat_true_silu s4 4000 loss 0.00073 R2 g 1.000 drag 1.000 charge 1.000 58s
+concat_true_silu s4 5000 loss 0.00266 R2 g 1.000 drag 1.000 charge 1.000 89s
+concat_true_silu s4 5999 loss 0.00240 R2 g 1.000 drag 1.000 charge 1.000 124s
+concat_solved s4 0 loss 0.20641 R2 g 0.984 drag 0.989 charge 0.995 2s
+concat_solved s4 1000 loss 0.00472 R2 g 0.984 drag 0.989 charge 0.995 28s
+concat_solved s4 2000 loss 0.00252 R2 g 0.984 drag 0.989 charge 0.995 54s
+concat_solved s4 3000 loss 0.00165 R2 g 0.984 drag 0.989 charge 0.995 80s
+concat_solved s4 4000 loss 0.00119 R2 g 0.984 drag 0.989 charge 0.995 106s
+concat_solved s4 5000 loss 0.00507 R2 g 0.984 drag 0.989 charge 0.995 131s
+concat_solved s4 5999 loss 0.00485 R2 g 0.984 drag 0.989 charge 0.995 175s
+picture loss from 2 numbers 0.0291
+concat_true s6 0 loss 0.21081 R2 g 1.000 drag 1.000 charge 1.000 0s
+concat_true s6 1000 loss 0.00465 R2 g 1.000 drag 1.000 charge 1.000 19s
+concat_true s6 2000 loss 0.00191 R2 g 1.000 drag 1.000 charge 1.000 37s
+concat_true s6 3000 loss 0.00136 R2 g 1.000 drag 1.000 charge 1.000 56s
+concat_true s6 4000 loss 0.00108 R2 g 1.000 drag 1.000 charge 1.000 75s
+concat_true s6 5000 loss 0.00441 R2 g 1.000 drag 1.000 charge 1.000 115s
+concat_true s6 5999 loss 0.00429 R2 g 1.000 drag 1.000 charge 1.000 133s
+concat_true_silu s6 0 loss 0.21060 R2 g 1.000 drag 1.000 charge 1.000 0s
+concat_true_silu s6 1000 loss 0.00224 R2 g 1.000 drag 1.000 charge 1.000 8s
+concat_true_silu s6 2000 loss 0.00113 R2 g 1.000 drag 1.000 charge 1.000 17s
+concat_true_silu s6 3000 loss 0.00087 R2 g 1.000 drag 1.000 charge 1.000 25s
+concat_true_silu s6 4000 loss 0.00067 R2 g 1.000 drag 1.000 charge 1.000 33s
+concat_true_silu s6 5000 loss 0.00261 R2 g 1.000 drag 1.000 charge 1.000 50s
+concat_true_silu s6 5999 loss 0.00235 R2 g 1.000 drag 1.000 charge 1.000 88s
+concat_solved s6 0 loss 0.21102 R2 g 0.982 drag 0.979 charge 0.993 2s
+concat_solved s6 1000 loss 0.00732 R2 g 0.982 drag 0.979 charge 0.993 30s
+concat_solved s6 2000 loss 0.00281 R2 g 0.982 drag 0.979 charge 0.993 58s
+concat_solved s6 3000 loss 0.00152 R2 g 0.982 drag 0.979 charge 0.993 86s
+concat_solved s6 4000 loss 0.00125 R2 g 0.982 drag 0.979 charge 0.993 114s
+concat_solved s6 5000 loss 0.00541 R2 g 0.982 drag 0.979 charge 0.993 163s
+concat_solved s6 5999 loss 0.00513 R2 g 0.982 drag 0.979 charge 0.993 219s
+picture loss from 2 numbers 0.0292
+concat_true s7 0 loss 0.19489 R2 g 1.000 drag 1.000 charge 1.000 0s
+concat_true s7 1000 loss 0.00718 R2 g 1.000 drag 1.000 charge 1.000 20s
+concat_true s7 2000 loss 0.00366 R2 g 1.000 drag 1.000 charge 1.000 39s
+concat_true s7 3000 loss 0.00273 R2 g 1.000 drag 1.000 charge 1.000 58s
+concat_true s7 4000 loss 0.00204 R2 g 1.000 drag 1.000 charge 1.000 78s
+concat_true s7 5000 loss 0.00644 R2 g 1.000 drag 1.000 charge 1.000 118s
+concat_true s7 5999 loss 0.00635 R2 g 1.000 drag 1.000 charge 1.000 163s
+concat_true_silu s7 0 loss 0.19493 R2 g 1.000 drag 1.000 charge 1.000 0s
+concat_true_silu s7 1000 loss 0.00393 R2 g 1.000 drag 1.000 charge 1.000 17s
+concat_true_silu s7 2000 loss 0.00215 R2 g 1.000 drag 1.000 charge 1.000 32s
+concat_true_silu s7 3000 loss 0.00156 R2 g 1.000 drag 1.000 charge 1.000 48s
+concat_true_silu s7 4000 loss 0.00126 R2 g 1.000 drag 1.000 charge 1.000 65s
+concat_true_silu s7 5000 loss 0.00360 R2 g 1.000 drag 1.000 charge 1.000 99s
+concat_true_silu s7 5999 loss 0.00340 R2 g 1.000 drag 1.000 charge 1.000 124s
+concat_solved s7 0 loss 0.19527 R2 g 0.976 drag 0.979 charge 0.990 0s
+concat_solved s7 1000 loss 0.00713 R2 g 0.976 drag 0.979 charge 0.990 13s
+concat_solved s7 2000 loss 0.00427 R2 g 0.976 drag 0.979 charge 0.990 39s
+concat_solved s7 3000 loss 0.00281 R2 g 0.976 drag 0.979 charge 0.990 66s
+concat_solved s7 4000 loss 0.00225 R2 g 0.976 drag 0.979 charge 0.990 93s
+concat_solved s7 5000 loss 0.00738 R2 g 0.976 drag 0.979 charge 0.990 136s
+concat_solved s7 5999 loss 0.00703 R2 g 0.976 drag 0.979 charge 0.990 184s
+picture loss from 2 numbers 0.0291
+solve s5 0 loss 0.21541 R2 g -0.009 drag 0.000 charge -0.008 0s
+solve s5 1000 loss 0.00344 R2 g 0.953 drag 0.615 charge 0.910 68s
+solve s5 2000 loss 0.00147 R2 g 0.978 drag 0.980 charge 0.986 136s
+solve s5 3000 loss 0.01137 R2 g 0.969 drag 0.836 charge 0.884 202s
+solve s5 3999 loss 0.00342 R2 g 0.981 drag 0.985 charge 0.990 307s
+picture loss from 2 numbers 0.0429
+solve s4 0 loss 0.23907 R2 g -0.005 drag 0.015 charge -0.036 0s
+solve s4 1000 loss 0.06617 R2 g 0.614 drag 0.015 charge 0.079 53s
+solve s4 2000 loss 0.06945 R2 g 0.665 drag 0.002 charge 0.088 81s
+solve s4 3000 loss 0.14409 R2 g 0.238 drag 0.024 charge 0.004 111s
+solve s4 3999 loss 0.13409 R2 g 0.110 drag 0.039 charge 0.006 146s
+eye places 8: picture loss 0.0291, 41s
+picture loss from 2 numbers 0.0292
+solve s8 0 loss 0.20591 R2 g -0.001 drag -0.004 charge 0.002 0s
+solve s8 1000 loss 0.00442 R2 g 0.962 drag 0.940 charge 0.968 27s
+solve s8 2000 loss 0.00209 R2 g 0.977 drag 0.972 charge 0.990 54s
+solve s8 3000 loss 0.01323 R2 g 0.941 drag 0.184 charge 0.910 88s
+solve s8 3999 loss 0.00424 R2 g 0.977 drag 0.981 charge 0.992 125s
+picture loss from 2 numbers 0.0292
+grow s8 0 loss 0.00365 R2 g 0.977 drag 0.979 charge 0.990 0s
+grow s8 1000 loss 0.00674 R2 g 0.994 drag 0.984 charge 0.993 37s
+grow s8 1999 loss 0.00604 R2 g 0.995 drag 0.985 charge 0.993 82s
+eye places 9: picture loss 0.0324, 54s
+eye 9 fails the check (0.893), training another
+eye places 109: picture loss 0.0292, 41s
+picture loss from 2 numbers 0.0292
+solve s9 0 loss 0.21226 R2 g -0.003 drag 0.007 charge -0.005 0s
+solve s9 1000 loss 0.00416 R2 g 0.948 drag -0.007 charge 0.918 58s
+solve s9 2000 loss 0.00252 R2 g 0.966 drag 0.222 charge 0.978 93s
+solve s9 3000 loss 0.01403 R2 g 0.966 drag 0.806 charge 0.917 133s
+solve s9 3999 loss 0.00379 R2 g 0.979 drag 0.984 charge 0.991 180s
+eye 9 fails the check (0.893), training another
+picture loss from 2 numbers 0.0292
+grow s9 0 loss 0.00313 R2 g 0.979 drag 0.984 charge 0.990 0s
+grow s9 1000 loss 0.00598 R2 g 0.995 drag 0.986 charge 0.992 49s
+grow s9 1999 loss 0.00535 R2 g 0.995 drag 0.987 charge 0.993 107s
+eye places 10: picture loss 0.0290, 49s
+picture loss from 2 numbers 0.0292
+solve s10 0 loss 0.20890 R2 g -0.009 drag -0.006 charge -0.005 0s
+solve s10 1000 loss 0.00388 R2 g 0.959 drag 0.860 charge 0.955 36s
+solve s10 2000 loss 0.00152 R2 g 0.980 drag 0.980 charge 0.991 72s
+solve s10 3000 loss 0.00959 R2 g 0.976 drag 0.965 charge 0.982 109s
+solve s10 3999 loss 0.00356 R2 g 0.982 drag 0.986 charge 0.995 149s
+picture loss from 2 numbers 0.0292
+grow s10 0 loss 0.00297 R2 g 0.983 drag 0.985 charge 0.995 0s
+grow s10 1000 loss 0.00594 R2 g 0.995 drag 0.988 charge 0.994 57s
+grow s10 1999 loss 0.00507 R2 g 0.996 drag 0.990 charge 0.995 103s
+eye places 20: picture loss 0.0291, 48s
+eye 20 0.9999
+eye places 21: picture loss 0.0290, 47s
+eye 21 0.9951
+eye places 22: picture loss 0.0363, 51s
+eye 22 0.9526
+eye places 23: picture loss 0.0291, 47s
+eye 23 0.9977
+eye places 24: picture loss 0.0291, 47s
+eye 24 0.9996
+eye places 25: picture loss 0.0292, 50s
+eye 25 0.9995
+eye places 26: picture loss 0.0290, 47s
+eye 26 0.9965
+eye places 27: picture loss 0.0292, 61s
+eye 27 0.9979
+eye places 28: picture loss 0.0294, 47s
+eye 28 0.9709
+eye places 29: picture loss 0.0290, 44s
+eye 29 0.9971

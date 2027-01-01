@@ -1,0 +1,204 @@
+
+concat_true s4 R2 gravity 1.00 drag 1.00 charge 1.00
+   attract                error 0.107 (untouched 0.189)  passing closer than 0.15: 0.109 (93% of clips), others 0.090
+   weak attract           error 0.061 (untouched 0.164)
+   no charge              error 0.019 (untouched 0.110)
+   double charge          error 0.079 (untouched 0.157)
+   upside down            error 0.015 (untouched 0.146)
+   thick air              error 0.041 (untouched 0.106)
+   attract + upside down  error 0.102 (untouched 0.213)
+   ordinary               error 0.009 (untouched 0.059)
+   force test attract     slope 0.23, median +0.0027 true +0.0150, right sign 71%, miss spread 0.0109, n=500
+   force test gravity up  slope 1.00, median -0.0047 true -0.0047, right sign 100%, miss spread 0.0006, n=500
+
+concat_true_silu s4 R2 gravity 1.00 drag 1.00 charge 1.00
+   attract                error 0.084 (untouched 0.189)  passing closer than 0.15: 0.085 (93% of clips), others 0.073
+   weak attract           error 0.035 (untouched 0.164)
+   no charge              error 0.010 (untouched 0.109)
+   double charge          error 0.052 (untouched 0.157)
+   upside down            error 0.021 (untouched 0.145)
+   thick air              error 0.016 (untouched 0.106)
+   attract + upside down  error 0.096 (untouched 0.212)
+   ordinary               error 0.006 (untouched 0.058)
+   force test attract     slope 0.38, median +0.0060 true +0.0150, right sign 88%, miss spread 0.0094, n=500
+   force test gravity up  slope 1.02, median -0.0048 true -0.0047, right sign 100%, miss spread 0.0006, n=500
+
+concat_solved s4 R2 gravity 0.98 drag 0.99 charge 0.99
+   attract                error 0.097 (untouched 0.189)  passing closer than 0.15: 0.098 (93% of clips), others 0.080
+   weak attract           error 0.061 (untouched 0.164)
+   no charge              error 0.021 (untouched 0.109)
+   double charge          error 0.095 (untouched 0.158)
+   upside down            error 0.027 (untouched 0.146)
+   thick air              error 0.030 (untouched 0.107)
+   attract + upside down  error 0.097 (untouched 0.212)
+   ordinary               error 0.009 (untouched 0.058)
+   force test attract     slope 0.25, median +0.0035 true +0.0150, right sign 85%, miss spread 0.0106, n=500
+   force test gravity up  slope 0.82, median -0.0039 true -0.0047, right sign 100%, miss spread 0.0006, n=500
+
+concat_true s6 R2 gravity 1.00 drag 1.00 charge 1.00
+   attract                error 0.086 (untouched 0.189)  passing closer than 0.15: 0.088 (93% of clips), others 0.071
+   weak attract           error 0.050 (untouched 0.164)
+   no charge              error 0.020 (untouched 0.109)
+   double charge          error 0.071 (untouched 0.158)
+   upside down            error 0.016 (untouched 0.145)
+   thick air              error 0.036 (untouched 0.107)
+   attract + upside down  error 0.086 (untouched 0.212)
+   ordinary               error 0.009 (untouched 0.059)
+   force test attract     slope 0.35, median +0.0056 true +0.0150, right sign 83%, miss spread 0.0099, n=500
+   force test gravity up  slope 0.96, median -0.0045 true -0.0047, right sign 100%, miss spread 0.0006, n=500
+
+concat_true_silu s6 R2 gravity 1.00 drag 1.00 charge 1.00
+   attract                error 0.076 (untouched 0.189)  passing closer than 0.15: 0.077 (93% of clips), others 0.061
+   weak attract           error 0.036 (untouched 0.163)
+   no charge              error 0.010 (untouched 0.109)
+   double charge          error 0.048 (untouched 0.157)
+   upside down            error 0.019 (untouched 0.145)
+   thick air              error 0.015 (untouched 0.107)
+   attract + upside down  error 0.088 (untouched 0.212)
+   ordinary               error 0.006 (untouched 0.058)
+   force test attract     slope 0.44, median +0.0068 true +0.0150, right sign 87%, miss spread 0.0088, n=500
+   force test gravity up  slope 1.04, median -0.0049 true -0.0047, right sign 100%, miss spread 0.0006, n=500
+
+concat_solved s6 R2 gravity 0.98 drag 0.98 charge 0.99
+   attract                error 0.088 (untouched 0.189)  passing closer than 0.15: 0.089 (93% of clips), others 0.073
+   weak attract           error 0.056 (untouched 0.163)
+   no charge              error 0.021 (untouched 0.109)
+   double charge          error 0.072 (untouched 0.158)
+   upside down            error 0.030 (untouched 0.145)
+   thick air              error 0.031 (untouched 0.108)
+   attract + upside down  error 0.088 (untouched 0.212)
+   ordinary               error 0.011 (untouched 0.058)
+   force test attract     slope 0.28, median +0.0040 true +0.0150, right sign 87%, miss spread 0.0100, n=500
+   force test gravity up  slope 0.76, median -0.0036 true -0.0047, right sign 100%, miss spread 0.0006, n=500
+
+concat_true s7 R2 gravity 1.00 drag 1.00 charge 1.00
+   attract                error 0.073 (untouched 0.189)  passing closer than 0.15: 0.074 (93% of clips), others 0.065
+   weak attract           error 0.046 (untouched 0.164)
+   no charge              error 0.018 (untouched 0.110)
+   double charge          error 0.087 (untouched 0.157)
+   upside down            error 0.015 (untouched 0.146)
+   thick air              error 0.035 (untouched 0.106)
+   attract + upside down  error 0.071 (untouched 0.213)
+   ordinary               error 0.010 (untouched 0.059)
+   force test attract     slope 0.40, median +0.0060 true +0.0150, right sign 89%, miss spread 0.0090, n=500
+   force test gravity up  slope 0.99, median -0.0047 true -0.0047, right sign 100%, miss spread 0.0005, n=500
+
+concat_true_silu s7 R2 gravity 1.00 drag 1.00 charge 1.00
+   attract                error 0.098 (untouched 0.189)  passing closer than 0.15: 0.100 (93% of clips), others 0.073
+   weak attract           error 0.047 (untouched 0.164)
+   no charge              error 0.012 (untouched 0.109)
+   double charge          error 0.046 (untouched 0.157)
+   upside down            error 0.018 (untouched 0.145)
+   thick air              error 0.013 (untouched 0.107)
+   attract + upside down  error 0.098 (untouched 0.212)
+   ordinary               error 0.007 (untouched 0.058)
+   force test attract     slope 0.24, median +0.0032 true +0.0150, right sign 84%, miss spread 0.0101, n=500
+   force test gravity up  slope 0.95, median -0.0045 true -0.0047, right sign 100%, miss spread 0.0006, n=500
+
+concat_solved s7 R2 gravity 0.97 drag 0.98 charge 0.99
+   attract                error 0.113 (untouched 0.189)  passing closer than 0.15: 0.115 (93% of clips), others 0.085
+   weak attract           error 0.072 (untouched 0.164)
+   no charge              error 0.025 (untouched 0.109)
+   double charge          error 0.085 (untouched 0.158)
+   upside down            error 0.026 (untouched 0.146)
+   thick air              error 0.030 (untouched 0.107)
+   attract + upside down  error 0.106 (untouched 0.213)
+   ordinary               error 0.011 (untouched 0.057)
+   force test attract     slope 0.14, median +0.0015 true +0.0150, right sign 73%, miss spread 0.0112, n=500
+   force test gravity up  slope 0.99, median -0.0046 true -0.0047, right sign 100%, miss spread 0.0006, n=500
+
+data5_eye4 s5 R2 gravity 0.98 drag 0.99 charge 0.99
+   attract                error 0.020 (untouched 0.188)  passing closer than 0.15: 0.020 (93% of clips), others 0.022
+   weak attract           error 0.015 (untouched 0.163)
+   no charge              error 0.011 (untouched 0.108)
+   double charge          error 0.026 (untouched 0.158)
+   upside down            error 0.026 (untouched 0.145)
+   thick air              error 0.014 (untouched 0.107)
+   attract + upside down  error 0.028 (untouched 0.212)
+   ordinary               error 0.010 (untouched 0.058)
+   force test attract     slope 1.00, median +0.0157 true +0.0150, right sign 95%, miss spread 0.0026, n=500
+   force test gravity up  slope 0.64, median -0.0029 true -0.0047, right sign 100%, miss spread 0.0006, n=500
+
+data4_eye5 s4 R2 gravity 0.13 drag 0.03 charge 0.00
+   attract                error 0.223 (untouched 0.227)  passing closer than 0.15: 0.224 (93% of clips), others 0.202
+   weak attract           error 0.204 (untouched 0.208)
+   no charge              error 0.168 (untouched 0.170)
+   double charge          error 0.198 (untouched 0.202)
+   upside down            error 0.176 (untouched 0.206)
+   thick air              error 0.162 (untouched 0.164)
+   attract + upside down  error 0.243 (untouched 0.253)
+   ordinary               error 0.138 (untouched 0.140)
+   force test attract     slope -0.57, median -0.0124 true +0.0150, right sign 26%, miss spread 0.0222, n=500
+   force test gravity up  slope 1.02, median -0.0036 true -0.0047, right sign 80%, miss spread 0.0091, n=500
+
+grow s8 R2 gravity 0.99 drag 0.99 charge 0.99
+   attract                error 0.022 (untouched 0.189)  passing closer than 0.15: 0.022 (93% of clips), others 0.027
+   weak attract           error 0.018 (untouched 0.163)
+   no charge              error 0.013 (untouched 0.109)
+   double charge          error 0.027 (untouched 0.158)
+   upside down            error 0.013 (untouched 0.146)
+   thick air              error 0.009 (untouched 0.107)
+   attract + upside down  error 0.023 (untouched 0.212)
+   ordinary               error 0.010 (untouched 0.059)
+   force test attract     slope 0.98, median +0.0140 true +0.0150, right sign 96%, miss spread 0.0022, n=500
+   force test gravity up  slope 0.97, median -0.0045 true -0.0047, right sign 100%, miss spread 0.0004, n=500
+
+solve4000 s8 R2 gravity 0.98 drag 0.98 charge 0.99
+   attract                error 0.020 (untouched 0.188)  passing closer than 0.15: 0.020 (93% of clips), others 0.021
+   weak attract           error 0.016 (untouched 0.163)
+   no charge              error 0.011 (untouched 0.108)
+   double charge          error 0.026 (untouched 0.159)
+   upside down            error 0.030 (untouched 0.146)
+   thick air              error 0.011 (untouched 0.108)
+   attract + upside down  error 0.031 (untouched 0.212)
+   ordinary               error 0.010 (untouched 0.058)
+   force test attract     slope 0.99, median +0.0151 true +0.0150, right sign 95%, miss spread 0.0023, n=500
+   force test gravity up  slope 0.56, median -0.0026 true -0.0047, right sign 100%, miss spread 0.0005, n=500
+
+grow s9 R2 gravity 0.99 drag 0.99 charge 0.99
+   attract                error 0.021 (untouched 0.189)  passing closer than 0.15: 0.021 (93% of clips), others 0.021
+   weak attract           error 0.015 (untouched 0.163)
+   no charge              error 0.011 (untouched 0.109)
+   double charge          error 0.025 (untouched 0.158)
+   upside down            error 0.011 (untouched 0.146)
+   thick air              error 0.009 (untouched 0.106)
+   attract + upside down  error 0.022 (untouched 0.213)
+   ordinary               error 0.010 (untouched 0.058)
+   force test attract     slope 1.02, median +0.0161 true +0.0150, right sign 95%, miss spread 0.0025, n=500
+   force test gravity up  slope 0.95, median -0.0045 true -0.0047, right sign 100%, miss spread 0.0005, n=500
+
+solve4000 s9 R2 gravity 0.98 drag 0.99 charge 0.99
+   attract                error 0.020 (untouched 0.189)  passing closer than 0.15: 0.020 (93% of clips), others 0.020
+   weak attract           error 0.015 (untouched 0.163)
+   no charge              error 0.011 (untouched 0.109)
+   double charge          error 0.027 (untouched 0.158)
+   upside down            error 0.026 (untouched 0.145)
+   thick air              error 0.011 (untouched 0.107)
+   attract + upside down  error 0.028 (untouched 0.212)
+   ordinary               error 0.010 (untouched 0.058)
+   force test attract     slope 1.01, median +0.0159 true +0.0150, right sign 95%, miss spread 0.0024, n=500
+   force test gravity up  slope 0.64, median -0.0030 true -0.0047, right sign 100%, miss spread 0.0006, n=500
+
+grow s10 R2 gravity 1.00 drag 0.99 charge 1.00
+   attract                error 0.022 (untouched 0.189)  passing closer than 0.15: 0.022 (93% of clips), others 0.024
+   weak attract           error 0.017 (untouched 0.163)
+   no charge              error 0.012 (untouched 0.109)
+   double charge          error 0.028 (untouched 0.158)
+   upside down            error 0.012 (untouched 0.146)
+   thick air              error 0.009 (untouched 0.107)
+   attract + upside down  error 0.023 (untouched 0.212)
+   ordinary               error 0.010 (untouched 0.058)
+   force test attract     slope 0.96, median +0.0147 true +0.0150, right sign 97%, miss spread 0.0023, n=500
+   force test gravity up  slope 0.97, median -0.0046 true -0.0047, right sign 100%, miss spread 0.0005, n=500
+
+solve4000 s10 R2 gravity 0.98 drag 0.99 charge 1.00
+   attract                error 0.019 (untouched 0.189)  passing closer than 0.15: 0.019 (93% of clips), others 0.019
+   weak attract           error 0.014 (untouched 0.163)
+   no charge              error 0.010 (untouched 0.108)
+   double charge          error 0.025 (untouched 0.158)
+   upside down            error 0.025 (untouched 0.145)
+   thick air              error 0.011 (untouched 0.107)
+   attract + upside down  error 0.028 (untouched 0.212)
+   ordinary               error 0.009 (untouched 0.058)
+   force test attract     slope 0.98, median +0.0153 true +0.0150, right sign 95%, miss spread 0.0023, n=500
+   force test gravity up  slope 0.65, median -0.0030 true -0.0047, right sign 100%, miss spread 0.0006, n=500
