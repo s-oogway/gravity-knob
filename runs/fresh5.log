@@ -7,3 +7,81 @@ slots_solve s1 2000 loss 0.00224 R2 g 0.979 drag 0.955 100s
 slots_solve s1 2499 loss 0.00172 R2 g 0.975 drag 0.959 130s
 picture loss from 2 numbers 0.0291
 slots s1 0 loss 0.29815 R2 g -0.007 drag -0.001 charge -0.005 0s
+slots s1 1000 loss 0.00842 R2 g 0.941 drag -0.021 charge 0.011 45s
+slots s1 2000 loss 0.00585 R2 g 0.950 drag -0.013 charge 0.058 85s
+slots s1 3000 loss 0.02101 R2 g 0.976 drag 0.351 charge 0.348 120s
+slots s1 3999 loss 0.01527 R2 g 0.977 drag 0.109 charge 0.782 176s
+picture loss from 2 numbers 0.0292
+slots_solve s2 0 loss 0.40581 R2 g -0.019 drag -0.018 0s
+slots_solve s2 500 loss 0.00367 R2 g 0.934 drag 0.875 20s
+slots_solve s2 1000 loss 0.00227 R2 g 0.867 drag 0.936 40s
+slots_solve s2 1500 loss 0.00207 R2 g 0.891 drag 0.948 61s
+slots_solve s2 2000 loss 0.00304 R2 g 0.936 drag 0.957 85s
+slots_solve s2 2499 loss 0.00285 R2 g 0.938 drag 0.961 113s
+picture loss from 2 numbers 0.0291
+slots s2 0 loss 0.25430 R2 g -0.019 drag -0.016 charge -0.009 0s
+slots s2 1000 loss 0.00884 R2 g 0.877 drag -0.010 charge -0.012 46s
+slots s2 2000 loss 0.00662 R2 g 0.920 drag 0.006 charge -0.013 93s
+slots s2 3000 loss 0.02756 R2 g 0.956 drag 0.381 charge 0.020 142s
+slots s2 3999 loss 0.01655 R2 g 0.966 drag 0.100 charge 0.744 189s
+picture loss from 2 numbers 0.0292
+slots_solve s3 0 loss 0.80856 R2 g 0.009 drag 0.002 0s
+slots_solve s3 500 loss 0.00330 R2 g 0.958 drag 0.896 21s
+slots_solve s3 1000 loss 0.00193 R2 g 0.971 drag 0.943 41s
+slots_solve s3 1500 loss 0.00174 R2 g 0.965 drag 0.944 62s
+slots_solve s3 2000 loss 0.00285 R2 g 0.981 drag 0.953 86s
+slots_solve s3 2499 loss 0.00247 R2 g 0.984 drag 0.960 111s
+picture loss from 2 numbers 0.0291
+slots s3 0 loss 0.28270 R2 g 0.005 drag 0.003 charge 0.004 0s
+slots s3 1000 loss 0.00867 R2 g 0.897 drag 0.004 charge 0.015 49s
+slots s3 2000 loss 0.00624 R2 g 0.935 drag 0.053 charge 0.573 92s
+slots s3 3000 loss 0.01799 R2 g 0.964 drag 0.166 charge 0.645 141s
+slots s3 3999 loss 0.01431 R2 g 0.969 drag 0.067 charge 0.843 204s
+picture loss from 2 numbers 0.0291
+solve s1 0 loss 0.20469 R2 g 0.001 drag -0.002 charge -0.006 0s
+solve s1 1000 loss 0.00404 R2 g 0.953 drag 0.454 charge 0.959 45s
+solve s1 2000 loss 0.00179 R2 g 0.974 drag 0.973 charge 0.984 89s
+solve s1 3000 loss 0.00957 R2 g 0.966 drag 0.956 charge 0.978 140s
+solve s1 3999 loss 0.00390 R2 g 0.979 drag 0.983 charge 0.992 197s
+concat s1 0 loss 0.20511 R2 g -0.009 drag 0.026 charge -0.005 0s
+concat s1 1000 loss 0.00952 R2 g 0.400 drag 0.049 charge 0.237 20s
+concat s1 2000 loss 0.00493 R2 g 0.834 drag 0.071 charge 0.780 40s
+concat s1 3000 loss 0.01950 R2 g 0.848 drag 0.133 charge 0.825 62s
+concat s1 3999 loss 0.01718 R2 g 0.853 drag 0.197 charge 0.835 95s
+push s1 0 loss 0.20396 R2 g -0.009 drag -0.011 charge -0.004 0s
+push s1 1000 loss 0.00691 R2 g 0.960 drag -0.005 charge -0.014 33s
+push s1 2000 loss 0.00538 R2 g 0.976 drag -0.012 charge -0.012 69s
+push s1 3000 loss 0.02675 R2 g 0.977 drag 0.001 charge -0.018 108s
+push s1 3999 loss 0.02570 R2 g 0.977 drag 0.004 charge -0.019 155s
+picture loss from 2 numbers 0.0291
+solve s2 0 loss 0.20580 R2 g -0.020 drag -0.006 charge -0.014 0s
+solve s2 1000 loss 0.00523 R2 g 0.940 drag 0.909 charge 0.942 44s
+solve s2 2000 loss 0.00294 R2 g 0.966 drag 0.948 charge 0.972 89s
+solve s2 3000 loss 0.01460 R2 g 0.965 drag 0.922 charge 0.962 132s
+solve s2 3999 loss 0.00581 R2 g 0.976 drag 0.977 charge 0.990 192s
+concat s2 0 loss 0.20431 R2 g -0.023 drag 0.034 charge -0.009 0s
+concat s2 1000 loss 0.01122 R2 g 0.551 drag 0.107 charge 0.480 19s
+concat s2 2000 loss 0.00595 R2 g 0.825 drag 0.157 charge 0.763 39s
+concat s2 3000 loss 0.02051 R2 g 0.842 drag 0.240 charge 0.821 61s
+concat s2 3999 loss 0.01765 R2 g 0.858 drag 0.259 charge 0.838 90s
+push s2 0 loss 0.20536 R2 g -0.015 drag -0.019 charge -0.016 0s
+push s2 1000 loss 0.00826 R2 g 0.956 drag -0.019 charge -0.009 37s
+push s2 2000 loss 0.00600 R2 g 0.970 drag -0.015 charge -0.013 72s
+push s2 3000 loss 0.02703 R2 g 0.965 drag -0.017 charge -0.019 111s
+push s2 3999 loss 0.02654 R2 g 0.971 drag -0.013 charge -0.018 157s
+picture loss from 2 numbers 0.0291
+solve s3 0 loss 0.20177 R2 g 0.002 drag 0.007 charge -0.005 0s
+solve s3 1000 loss 0.00442 R2 g 0.947 drag 0.708 charge 0.946 44s
+solve s3 2000 loss 0.00240 R2 g 0.971 drag 0.965 charge 0.985 87s
+solve s3 3000 loss 0.01365 R2 g 0.958 drag 0.525 charge 0.944 134s
+solve s3 3999 loss 0.00428 R2 g 0.978 drag 0.984 charge 0.993 194s
+concat s3 0 loss 0.19990 R2 g 0.001 drag 0.065 charge -0.007 0s
+concat s3 1000 loss 0.01078 R2 g 0.505 drag 0.081 charge 0.341 19s
+concat s3 2000 loss 0.00512 R2 g 0.832 drag 0.136 charge 0.816 38s
+concat s3 3000 loss 0.01773 R2 g 0.865 drag 0.206 charge 0.853 54s
+concat s3 3999 loss 0.01492 R2 g 0.865 drag 0.306 charge 0.864 76s
+push s3 0 loss 0.20024 R2 g -0.004 drag 0.002 charge -0.002 0s
+push s3 1000 loss 0.00799 R2 g 0.957 drag -0.002 charge 0.002 45s
+push s3 2000 loss 0.00583 R2 g 0.970 drag -0.001 charge 0.002 88s
+push s3 3000 loss 0.02707 R2 g 0.971 drag 0.004 charge 0.001 130s
+push s3 3999 loss 0.02529 R2 g 0.970 drag 0.002 charge 0.002 188s
