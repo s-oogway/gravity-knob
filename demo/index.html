@@ -1,0 +1,65 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Upside-down gravity</title>
+<meta name="claude:search" content="An interactive physics demo. A small neural network watches a bouncing ball, then imagines what happens next while you drag gravity from heavy to upside-down. Its imagined ball plays beside real simulated physics on a clay-court coloured page. Also called a world model playground or gravity knob.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--clay:#b9472a;--deep:#7d2a17;--line:#fff6ec;--ball:#dcf04a}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--clay);color:var(--line);font:17px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:auto;padding:clamp(18px,3vw,40px) max(4vw,16px)}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:0 0 8px;text-wrap:balance}p{margin:0;max-width:64ch}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(10px,2vw,22px);margin:22px 0 14px}
+figure{margin:0}canvas{display:block;width:100%;aspect-ratio:1;border:4px solid var(--line);background:var(--deep)}
+figcaption{font-weight:700;font-size:clamp(16px,2.4vw,21px);margin-bottom:6px}
+#say{min-height:3em}
+.knob{margin-top:14px}.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+output{font-size:clamp(24px,4vw,34px);font-weight:700;line-height:1.1}
+.rail{position:relative;height:60px}.zone{position:absolute;top:24px;height:12px;background:var(--line)}
+.all{position:absolute;inset:24px 0 auto;height:12px;background:repeating-linear-gradient(135deg,var(--line) 0 2px,transparent 2px 8px);border:2px solid var(--line)}
+input[type=range]{appearance:none;-webkit-appearance:none;position:absolute;inset:0;left:-20px;width:calc(100% + 40px);height:60px;margin:0;background:none;cursor:grab}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:40px;height:40px;border-radius:50%;background:var(--ball);border:4px solid var(--deep)}
+input::-moz-range-thumb{width:34px;height:34px;border-radius:50%;background:var(--ball);border:4px solid var(--deep)}
+input:focus-visible,button:focus-visible{outline:3px solid var(--ball);outline-offset:2px}
+.lab{position:relative;height:3.2em;font-size:14px;line-height:1.3}.lab span{position:absolute;transform:translateX(-50%);text-align:center;width:max-content;max-width:30%}
+.lab span:first-child{left:0;transform:none;text-align:left}.lab span:last-child{left:auto!important;right:0;transform:none;text-align:right}
+.btn{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}button{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border:3px solid var(--line);background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--line);color:var(--deep)}
+section{background:var(--deep)}section>div{max-width:1000px;margin:auto;padding:clamp(24px,4vw,48px) max(4vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px 40px}
+h2{font-size:22px;line-height:1.15;margin:0 0 6px}
+</style></head><body><main>
+<h1>It never saw a ball fall up</h1>
+<p>A small neural network learned how balls move by watching clips where gravity always pulled down. Drag the ball below to change gravity inside its imagination.</p>
+<div class="pair"><figure><figcaption>Real physics</figcaption><canvas id="real" width="384" height="384"></canvas></figure><figure><figcaption>What the network imagines</figcaption><canvas id="dream" width="384" height="384"></canvas></figure></div>
+<p id="say" role="status"></p>
+<div class="knob"><div class="top"><label for="g">Gravity</label><output id="out" for="g"></output></div>
+<div class="rail"><div class="all"></div><div class="zone" id="zone"></div><input type="range" id="g" min="-0.016" max="0.028" step="0.0005" value="-0.012"></div>
+<div class="lab" id="lab"></div>
+<div class="btn"><button id="up">Upside down</button><button id="none">No gravity</button><button id="norm">Normal</button><button id="next">New throw</button></div></div>
+</main><section><div id="facts"></div></section>
+<script src="engine.js"></script><script src="weights.js"></script><script>{
+const $=i=>document.getElementById(i),meta=MODEL.meta,raw=Uint8Array.from(atob(MODEL.b64),c=>c.charCodeAt(0)),half=new Uint16Array(raw.buffer),f32=new Float32Array(half.length);
+for(let i=0;i<half.length;i++){const h=half[i],s=h>>15?-1:1,e=h>>10&31,f=h&1023;f32[i]=e?s*2**(e-15)*(1+f/1024):s*2**-14*(f/1024)}
+const net=new WorldModel(meta,f32.buffer),R=.11,N=32,SUB=8,LOOK=17,DREAM=MODEL.dream,lo=-.016,hi=.028,pct=g=>(g-lo)/(hi-lo)*100;
+const rnd=(a,b)=>a+Math.random()*(b-a),gs=()=>+$("g").value;
+// the real simulator, same rules as world.py
+function move(s,g){for(let i=0;i<SUB;i++){for(const k of[0,1]){s.v[k]*=1-s.d/SUB;if(k)s.v[1]+=g/SUB;s.p[k]+=s.v[k]/SUB;if(s.p[k]<R){s.p[k]=2*R-s.p[k];s.v[k]*=-s.e}else if(s.p[k]>1-R){s.p[k]=2*(1-R)-s.p[k];s.v[k]*=-s.e}}}}
+function pic(p){const o=new Float32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)o[y*N+x]=1/(1+Math.exp(-(R-Math.hypot((x+.5)/N-p[0],(y+.5)/N-p[1]))*64));return o}
+function mid(f){let m=0,x=0,y=0;for(let i=0;i<N*N;i++){const w=f[i]*f[i];m+=w;x+=w*(i%N+.5)/N;y+=w*((i/N|0)+.5)/N}return[x/m,y/m]}
+const small=Object.assign(document.createElement("canvas"),{width:N,height:N}),sc=small.getContext("2d");
+function paint(id,f,trail){const c=$(id).getContext("2d"),im=sc.createImageData(N,N);for(let i=0;i<N*N;i++){const a=Math.max(0,Math.min(1,f[i]));im.data.set([125+a*95,42+a*198,23+a*51,255],i*4)}sc.putImageData(im,0,0);c.imageSmoothingEnabled=false;c.drawImage(small,0,0,384,384);c.fillStyle="#fff6ec";trail.forEach(([x,y])=>{c.beginPath();c.arc(x*384,y*384,3.5,0,7);c.fill()})}
+let s,t,frames,z,c0,g0,A,B,gap=[];
+function start(){s={p:[rnd(.25,.75),rnd(.25,.75)],v:[rnd(-.05,.05),rnd(-.05,.05)],d:rnd(0,.04),e:rnd(.6,1)};g0=rnd(.004,.016);t=0;frames=[];A=[];B=[]}
+function tick(){
+  if(t<LOOK){if(t)move(s,g0);const f=pic(s.p);frames.push(f);paint("real",f,[]);paint("dream",f,[]);if(!t)say("The network is watching a clip with ordinary gravity.");
+    if(t===LOOK-1){const k=frames.map(f=>net.see(f)),zs=[];for(let i=0;i+2<k.length;i++)zs.push(net.state(k[i],k[i+1],k[i+2]));z=zs[zs.length-1];c0=net.infer(zs);A.push([...s.p]);B.push([...s.p])}}
+  else if(t<LOOK+DREAM){const g=gs(),ref=MODEL.ref==="read"?c0.reduce((a,v,i)=>a+v*meta.read[i][0],meta.read[c0.length][0]):g0;move(s,g);z=net.step(z,c0.map((v,i)=>v+(g-ref)*meta.knob[i]));const f=net.decode(z),r=pic(s.p),m=mid(f);A.push([...s.p]);B.push(m);paint("real",r,A);paint("dream",f,B);
+    if(t===LOOK)say("The clip has stopped. From here the right-hand ball is imagined, at the gravity you set.")}
+  else if(t===LOOK+DREAM){const d=Math.hypot(A[A.length-1][0]-B[B.length-1][0],A[A.length-1][1]-B[B.length-1][1])/(2*R);say(`After ${DREAM} imagined frames the two balls are ${d<.1?"less than a tenth of a ball":d.toFixed(1)+" ball widths"} apart.`)}
+  if(++t>LOOK+DREAM+14)start()}
+const say=x=>{$("say").textContent=x},word=g=>g<0?"falls up":g===0?"no gravity":g<.004?"weaker than it ever saw":g<=.016?"inside what it saw":"stronger than it ever saw";
+function show(){const g=gs(),x=(g/.01).toFixed(1).replace("-","−").replace("−0.0","0.0");$("out").textContent=`${x}×, ${word(g)}`}
+$("zone").style.left=pct(.004)+"%";$("zone").style.width=pct(.016)-pct(.004)+"%";
+$("lab").innerHTML=[[lo,"Upside down,<br>never seen"],[.010,"All the gravity<br>it ever saw"],[hi,"Extra heavy,<br>never seen"]].map(([g,w])=>`<span style="left:${pct(g)}%">${w}</span>`).join("");
+$("g").addEventListener("input",show);for(const[i,v]of[["up",-.012],["none",0],["norm",.01]])$(i).onclick=()=>{$("g").value=v;show()};$("next").onclick=start;
+$("facts").innerHTML=MODEL.facts.map(([h,b])=>`<div><h2>${h}</h2><p>${b}</p></div>`).join("");
+show();start();let last=0;const loop=n=>{const w=t<LOOK?70:110;if(n-last>w){last=n;tick()}requestAnimationFrame(loop)};requestAnimationFrame(loop)
+}</script></body></html>
