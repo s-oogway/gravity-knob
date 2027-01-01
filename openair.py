@@ -25,7 +25,8 @@ def train(m,z,seed,steps,ph,B=1024,n=12):
     for i in range(steps):
         for g in o.param_groups: g["lr"]=2e-3*min(1,i/200)*(.5*(1+torch.cos(torch.tensor(3.14159*i/steps)).item()))+1e-5
         q=z[torch.randint(0,len(z),(B,),device=dev)]; c=m.infer(q); l=F.smooth_l1_loss(m.step(q[:,:-1],c[:,None].expand(-1,q.shape[1]-1,-1)),q[:,1:],beta=.02)
-        if PEN and m.kind!="concat": f0,f=m.parts(q[:,:-1]); l=l+PEN*(c[:,None,:,None]*f).sum(-2).pow(2).mean()   # smallest push that explains the clip: removes the free trade between F0 and the knob
+        if PEN and m.kind=="concat_pen": x=q[:,:-1]; cc=c[:,None].expand(-1,x.shape[1],-1); l=l+PEN*(.1*(m.pred(torch.cat([x,cc],-1))-m.pred(torch.cat([x,cc*0],-1)))).pow(2).mean()   # same penalty for the ordinary design
+        if PEN and not m.kind.startswith("concat"): f0,f=m.parts(q[:,:-1]); l=l+PEN*(c[:,None,:,None]*f).sum(-2).pow(2).mean()   # smallest push that explains the clip: removes the free trade between F0 and the knob
         if i>=.7*steps: l=l+.3*F.smooth_l1_loss(m.roll(q[:,0],c,n),q[:,1:n+1],beta=.02)
         o.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(P,1.); o.step()
         if i%500==0 or i==steps-1:

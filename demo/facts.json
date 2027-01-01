@@ -1,0 +1,18 @@
+[
+ [
+  "What it learned from",
+  "40,000 short clips of a thrown ball, drawn at 32 × 32 pixels. Each clip had its own hidden gravity and air drag. Nobody told the network that gravity exists, and it always pulled down."
+ ],
+ [
+  "How the knob was found",
+  "The network sums up each clip in two numbers that explain what surprised it. I compared those numbers with the true gravity of 4,000 ordinary clips to find which way means “more gravity”. The slider pushes that way, or past zero the other way."
+ ],
+ [
+  "How close it gets",
+  "I trained this design three more times from scratch after settling the recipe. Each time, its upside-down gravity matched the true pull to about 2% for a typical clip. A more ordinary design, tested the same way, reached only 45% to 70%. This page runs the first of the three."
+ ],
+ [
+  "What it can’t do",
+  "This is a made-up world with one ball and no walls. An earlier version with walls failed, because bounces drowned out gravity. This network never learned to notice air drag. Without walls the motion is so simple that a plain linear model does just as well."
+ ]
+]

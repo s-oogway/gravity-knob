@@ -25,7 +25,7 @@ def train_eye(kind,seed,steps=3000):
 class World(nn.Module):
     def __init__(s,kind,eye,K=3):
         super().__init__(); K=2 if kind.startswith("push") else K; s.kind,s.K,s.eye=kind,K,eye; s.register_buffer("mu",torch.zeros(3*eye.n)); s.register_buffer("P",torch.zeros(3*eye.n,D)); s.pic=nn.Sequential(nn.Linear(2,128),nn.SiLU(),nn.Linear(128,256),nn.SiLU(),nn.Linear(256,1024))
-        s.pred=mlp(D+K,256,D,3,nn.ReLU) if kind=="concat" else mlp(D,256,D*(1 if kind.startswith("push") else K+1),3,nn.ReLU); s.B=nn.Parameter(torch.randn(K,D)*.3) if kind.startswith("push") else None; s.code=None if kind.endswith("solve") else mlp(2*D,256,K,2)
+        s.pred=nn.Linear(D,D) if "linear" in kind else mlp(D+K,256,D,3,nn.ReLU) if kind.startswith("concat") else mlp(D,256,D*(1 if kind.startswith("push") else K+1),3,nn.ReLU); s.B=nn.Parameter(torch.randn(K,D)*.3) if kind.startswith("push") else None; s.code=None if kind.endswith("solve") else mlp(2*D,256,K,2)
     def look(s,im): return torch.cat([s.eye.see(q) for q in im.flatten(0,1).split(4096)]).view(*im.shape[:2],-1)
     def stack(s,k): return torch.cat([k[:,:-2],k[:,1:-1],k[:,2:]],-1)
     def fit_state(s,k,steps=2500):        # state = the 2 directions in which single looks vary most, and how fast those 2 numbers change. Then learn to draw from the 2 numbers.
@@ -56,7 +56,7 @@ class World(nn.Module):
         for i in range(s.K): p=M[:,i:i+1]/M[:,i:i+1,i:i+1]; e=M[:,:,i:i+1].clone(); e[:,i]=0; M=M-e*p; M=torch.cat([M[:,:i],p,M[:,i+1:]],1)
         return M[:,:,-1]
     def step(s,z,c):
-        if s.kind=="concat": return z+.1*s.pred(torch.cat([z,c],-1))
+        if s.kind.startswith("concat"): return z+.1*s.pred(torch.cat([z,c],-1))
         f0,f=s.parts(z); return z+f0+(c[...,None]*f).sum(-2)
     def roll(s,z,c,n):
         o=[]

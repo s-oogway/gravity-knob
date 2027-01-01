@@ -20,7 +20,7 @@ def run(f):
         q=ph.clone(); q[:,0]=g; true=fly(pos[:,-1],vs[:,-1],q,N+1)[0][:,1:]; vis=inside(true).cumprod(1).bool(); r=dict(g=g,clips=int(vis[:,:L].all(1).sum()))
         for name,d,ref in (("knob",knob,gh),("labelled",knob,ph[:,:1]),("random",rnd,gh),("off",knob*0,gh)):
             im=torch.cat([torch.sigmoid(m.decode(a)) for a in m.roll(z[:,-1],c+(g-ref)*d.to(dev),N).split(200)]); im=torch.nan_to_num(im); yy=centre(im); e=(yy-true).norm(dim=-1); ok=vis[:,:L].all(1); a=accel(yy[ok,:L,1].cpu()); b=accel(true[ok,:L,1].cpu())
-            size=(im.sum((-1,-2))/render(true).sum((-1,-2)))[vis].mean().item(); r[name]=dict(err=e[vis].mean().item(),acc=a.median().item(),q=a.quantile(torch.tensor([.1,.9])).tolist(),true=b.median().item(),size=size)
+            size=(im.sum((-1,-2))/render(true).sum((-1,-2)))[vis].mean().item(); r[name]=dict(err=e[vis].mean().item(),err8=e[ok,:L].mean().item(),miss=(a-b).abs().mean().item(),frames=vis.sum(1).float().mean().item(),acc=a.median().item(),q=a.quantile(torch.tensor([.1,.9])).tolist(),true=b.median().item(),size=size)
         rows.append(r)
     ins=[r for r in rows if .001<=r["g"]<=.005]; s=lin(torch.tensor([[r["g"]] for r in ins]),torch.tensor([[r["knob"]["acc"]] for r in ins]))[0].item()
     return dict(kind=k["kind"],seed=k["seed"],r2_g=r2[0],r2_drag=r2[1],slope_in=s,rows=rows)

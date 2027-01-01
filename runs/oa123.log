@@ -1,0 +1,51 @@
+eye places 1: picture loss 0.0294, 80s
+picture loss from 2 numbers 0.0293
+solve s1 0 loss 0.03916 R2 g 0.394 drag 0.001 0s
+solve s1 500 loss 0.00280 R2 g 0.884 drag 0.702 17s
+solve s1 1000 loss 0.00258 R2 g 0.819 drag 0.270 36s
+solve s1 1500 loss 0.00422 R2 g 0.729 drag 0.053 58s
+solve s1 1999 loss 0.00352 R2 g 0.741 drag 0.558 85s
+concat s1 0 loss 0.07040 R2 g 0.429 drag -0.005 1s
+concat s1 500 loss 0.00252 R2 g 0.922 drag -0.000 11s
+concat s1 1000 loss 0.00213 R2 g 0.884 drag -0.001 24s
+concat s1 1500 loss 0.00370 R2 g 0.884 drag 0.002 34s
+concat s1 1999 loss 0.00327 R2 g 0.877 drag 0.001 48s
+push_solve s1 0 loss 0.05154 R2 g 0.779 drag -0.001 0s
+push_solve s1 500 loss 0.00308 R2 g 0.911 drag -0.000 14s
+push_solve s1 1000 loss 0.00293 R2 g 0.910 drag -0.001 30s
+push_solve s1 1500 loss 0.00473 R2 g 0.750 drag -0.001 45s
+push_solve s1 1999 loss 0.00470 R2 g 0.726 drag -0.001 64s
+eye places 2: picture loss 0.0291, 68s
+picture loss from 2 numbers 0.0292
+solve s2 0 loss 0.04690 R2 g 0.465 drag -0.001 0s
+solve s2 500 loss 0.00250 R2 g 0.952 drag 0.727 17s
+solve s2 1000 loss 0.00170 R2 g 0.933 drag 0.706 35s
+solve s2 1500 loss 0.00339 R2 g 0.785 drag 0.358 55s
+solve s2 1999 loss 0.00233 R2 g 0.867 drag 0.795 82s
+concat s2 0 loss 0.07266 R2 g 0.362 drag 0.003 0s
+concat s2 500 loss 0.00278 R2 g 0.905 drag 0.008 10s
+concat s2 1000 loss 0.00186 R2 g 0.870 drag 0.005 20s
+concat s2 1500 loss 0.00397 R2 g 0.879 drag 0.005 31s
+concat s2 1999 loss 0.00325 R2 g 0.869 drag 0.004 48s
+push_solve s2 0 loss 0.04911 R2 g 0.860 drag 0.015 0s
+push_solve s2 500 loss 0.00322 R2 g 0.899 drag 0.011 14s
+push_solve s2 1000 loss 0.00222 R2 g 0.905 drag 0.010 29s
+push_solve s2 1500 loss 0.00462 R2 g 0.758 drag 0.011 46s
+push_solve s2 1999 loss 0.00416 R2 g 0.734 drag 0.011 69s
+eye places 3: picture loss 0.0291, 84s
+picture loss from 2 numbers 0.0291
+solve s3 0 loss 0.04012 R2 g 0.348 drag -0.009 1s
+solve s3 500 loss 0.00299 R2 g 0.946 drag 0.810 20s
+solve s3 1000 loss 0.00218 R2 g 0.914 drag 0.506 40s
+solve s3 1500 loss 0.00335 R2 g 0.818 drag 0.581 61s
+solve s3 1999 loss 0.00247 R2 g 0.940 drag 0.764 88s
+concat s3 0 loss 0.07110 R2 g 0.152 drag -0.012 1s
+concat s3 500 loss 0.00282 R2 g 0.927 drag -0.009 11s
+concat s3 1000 loss 0.00239 R2 g 0.928 drag -0.008 21s
+concat s3 1500 loss 0.00385 R2 g 0.913 drag -0.005 32s
+concat s3 1999 loss 0.00364 R2 g 0.916 drag -0.006 48s
+push_solve s3 0 loss 0.05247 R2 g 0.841 drag -0.021 0s
+push_solve s3 500 loss 0.00348 R2 g 0.929 drag -0.009 17s
+push_solve s3 1000 loss 0.00266 R2 g 0.930 drag -0.013 34s
+push_solve s3 1500 loss 0.00442 R2 g 0.761 drag -0.009 55s
+push_solve s3 1999 loss 0.00432 R2 g 0.735 drag -0.010 78s
