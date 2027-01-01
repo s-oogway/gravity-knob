@@ -95,3 +95,8 @@
   - grow without the charge on varying push: gravity up 0.73, 0.82 on seeds 4, 6 (with it 0.98, 0.96). The charge does matter.
   - slots from scratch for 6,000 steps: works on seed 6 (attract 0.94, drag R^2 0.98), fails on seed 4 (drag R^2 0.37, attract error 0.105). So the order makes it reliable; it is not the only way to get there.
   - Count so far: turning repel into attract works in 7 of 8 seeds with solve or grow. The one failure is the bad eye. For grow, 4 of those 8 were development seeds.
+- 06:02 **Neon audit of two balls: PASS WITH FIXES** (Neon-audit-two-balls.md). Its main point is right: concat also infers the code with a weaker reader, so claim 2 is confounded. Running all its checks. Written before running:
+  - N1 concat given the exact true (g, drag, charge), ReLU and SiLU, and concat given frozen solve codes; 6,000 steps, seeds 4, 6, 7. I expect ordinary error near solve's and attract error still at least twice solve's (0.016 to 0.019). If any of them matches solve, claim 2 is wrong as stated and becomes "the weak reader was the problem".
+  - N2 eye swap: seed 5's data with eye 4 should work, seed 4's data with eye 5 should fail. Ten new eyes (20 to 29) to count how often the 99% check fires.
+  - N3 grow and solve on three more seeds (8, 9, 10) with the eye check on: if an eye fails it, train another (seed + 100). Bars G1 to G4 as before, all three seeds.
+  - N4 HALF=0 against 0.5; attract error split by closest approach (under 0.15 or not); scatter of the force test.
