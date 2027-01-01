@@ -9,10 +9,10 @@
  ],
  [
   "How close it gets",
-  "I trained it three times from scratch with the same recipe. With gravity turned fully upside down, its pull was 92% to 99% of the true one for a typical clip. A more ordinary design, tested the same way, reached 29% to 69%."
+  "I trained it three times from scratch with the same recipe. With gravity turned fully upside down, its pull was 92% to 95% of the true one for a typical clip. A more ordinary design, tested the same way, reached 30% to 62%."
  ],
  [
   "What it can’t do",
-  "This is one ball in a made-up world. After roughly 100 imagined frames it loses the exact path, though the ball still bounces and falls the right way. It learned in a box like this one and knows nothing about any other."
+  "This is one ball in a made-up world. After roughly 60 to 120 imagined frames it loses the exact path, though the ball still bounces and falls the right way. It only knows a box like this one."
  ]
 ]

@@ -1,0 +1,132 @@
+picture loss from 2 numbers 0.0291
+calm_read s1 0 loss 0.24891 R2 g -0.002 drag 0.026 0s
+calm_read s1 500 loss 0.00464 R2 g 0.685 drag 0.497 19s
+calm_read s1 1000 loss 0.00194 R2 g 0.878 drag 0.679 36s
+calm_read s1 1500 loss 0.00165 R2 g 0.904 drag 0.712 50s
+calm_read s1 2000 loss 0.00619 R2 g 0.906 drag 0.748 65s
+calm_read s1 2499 loss 0.00538 R2 g 0.904 drag 0.768 82s
+picture loss from 2 numbers 0.0291
+concat s1 0 loss 0.25002 R2 g 0.001 drag 0.039 0s
+concat s1 500 loss 0.00482 R2 g 0.076 drag 0.049 6s
+concat s1 1000 loss 0.00302 R2 g 0.695 drag 0.049 13s
+concat s1 1500 loss 0.00259 R2 g 0.806 drag 0.259 19s
+concat s1 2000 loss 0.00196 R2 g 0.872 drag 0.508 25s
+concat s1 2500 loss 0.00087 R2 g 0.890 drag 0.617 32s
+concat s1 3000 loss 0.00082 R2 g 0.895 drag 0.694 38s
+concat s1 3500 loss 0.00410 R2 g 0.901 drag 0.648 45s
+concat s1 4000 loss 0.00341 R2 g 0.888 drag 0.349 54s
+concat s1 4500 loss 0.00307 R2 g 0.892 drag 0.354 64s
+concat s1 4999 loss 0.00297 R2 g 0.893 drag 0.356 74s
+concat_calm s1 0 loss 0.25002 R2 g 0.001 drag 0.039 0s
+concat_calm s1 500 loss 0.00452 R2 g 0.743 drag 0.512 15s
+concat_calm s1 1000 loss 0.00251 R2 g 0.876 drag 0.691 30s
+concat_calm s1 1500 loss 0.00183 R2 g 0.897 drag 0.696 44s
+concat_calm s1 2000 loss 0.00164 R2 g 0.885 drag 0.755 61s
+concat_calm s1 2500 loss 0.00158 R2 g 0.874 drag 0.742 76s
+concat_calm s1 3000 loss 0.00140 R2 g 0.871 drag 0.760 99s
+concat_calm s1 3500 loss 0.00714 R2 g 0.858 drag 0.706 126s
+concat_calm s1 4000 loss 0.00433 R2 g 0.904 drag 0.805 159s
+concat_calm s1 4500 loss 0.00399 R2 g 0.886 drag 0.814 178s
+concat_calm s1 4999 loss 0.00392 R2 g 0.884 drag 0.815 197s
+picture loss from 2 numbers 0.0291
+concat_calm s1 0 loss 0.25002 R2 g 0.001 drag 0.039 0s
+concat_calm s1 500 loss 0.00458 R2 g 0.769 drag 0.402 16s
+concat_calm s1 1000 loss 0.00242 R2 g 0.877 drag 0.631 31s
+concat_calm s1 1500 loss 0.00206 R2 g 0.889 drag 0.604 47s
+concat_calm s1 2000 loss 0.00936 R2 g 0.882 drag 0.675 65s
+concat_calm s1 2499 loss 0.00797 R2 g 0.864 drag 0.698 84s
+picture loss from 2 numbers 0.0291
+concat_calm s1 0 loss 0.25003 R2 g 0.001 drag 0.039 0s
+concat_calm s1 500 loss 0.00454 R2 g 0.766 drag 0.033 16s
+concat_calm s1 1000 loss 0.00271 R2 g 0.888 drag 0.545 31s
+concat_calm s1 1500 loss 0.00224 R2 g 0.894 drag 0.568 46s
+concat_calm s1 2000 loss 0.01188 R2 g 0.871 drag 0.623 62s
+concat_calm s1 2499 loss 0.01063 R2 g 0.855 drag 0.650 80s
+picture loss from 2 numbers 0.0292
+calm_read s2 0 loss 0.23070 R2 g -0.024 drag 0.026 0s
+calm_read s2 500 loss 0.00488 R2 g 0.752 drag 0.629 15s
+calm_read s2 1000 loss 0.00343 R2 g 0.866 drag 0.720 29s
+calm_read s2 1500 loss 0.00256 R2 g 0.880 drag 0.747 44s
+calm_read s2 2000 loss 0.00771 R2 g 0.882 drag 0.767 60s
+calm_read s2 2499 loss 0.00684 R2 g 0.880 drag 0.778 78s
+picture loss from 2 numbers 0.0292
+concat s2 0 loss 0.23061 R2 g -0.028 drag 0.049 0s
+concat s2 500 loss 0.00916 R2 g -0.016 drag 0.037 12s
+concat s2 1000 loss 0.00575 R2 g 0.025 drag 0.045 23s
+concat s2 1500 loss 0.00469 R2 g 0.569 drag 0.106 31s
+concat s2 2000 loss 0.00280 R2 g 0.738 drag 0.133 38s
+concat s2 2500 loss 0.00245 R2 g 0.793 drag 0.248 46s
+concat s2 3000 loss 0.00174 R2 g 0.846 drag 0.352 55s
+concat s2 3500 loss 0.00533 R2 g 0.862 drag 0.314 64s
+concat s2 4000 loss 0.00449 R2 g 0.854 drag 0.240 80s
+concat s2 4500 loss 0.00393 R2 g 0.864 drag 0.245 95s
+concat s2 4999 loss 0.00435 R2 g 0.865 drag 0.245 110s
+concat_calm s2 0 loss 0.23061 R2 g -0.028 drag 0.049 0s
+concat_calm s2 500 loss 0.00535 R2 g 0.714 drag 0.493 20s
+concat_calm s2 1000 loss 0.00476 R2 g 0.843 drag 0.692 40s
+concat_calm s2 1500 loss 0.00296 R2 g 0.851 drag 0.736 61s
+concat_calm s2 2000 loss 0.00293 R2 g 0.865 drag 0.747 81s
+concat_calm s2 2500 loss 0.00219 R2 g 0.866 drag 0.758 102s
+concat_calm s2 3000 loss 0.00193 R2 g 0.880 drag 0.752 122s
+concat_calm s2 3500 loss 0.00866 R2 g 0.879 drag 0.741 143s
+concat_calm s2 4000 loss 0.00565 R2 g 0.891 drag 0.799 169s
+concat_calm s2 4500 loss 0.00534 R2 g 0.889 drag 0.804 195s
+concat_calm s2 4999 loss 0.00501 R2 g 0.887 drag 0.804 222s
+picture loss from 2 numbers 0.0292
+concat_calm s2 0 loss 0.23062 R2 g -0.028 drag 0.049 0s
+concat_calm s2 500 loss 0.00509 R2 g 0.738 drag 0.267 20s
+concat_calm s2 1000 loss 0.00408 R2 g 0.858 drag 0.623 41s
+concat_calm s2 1500 loss 0.00308 R2 g 0.853 drag 0.686 61s
+concat_calm s2 2000 loss 0.01047 R2 g 0.860 drag 0.707 84s
+concat_calm s2 2499 loss 0.00910 R2 g 0.839 drag 0.728 111s
+picture loss from 2 numbers 0.0292
+concat_calm s2 0 loss 0.23062 R2 g -0.028 drag 0.049 0s
+concat_calm s2 500 loss 0.00525 R2 g 0.744 drag 0.054 20s
+concat_calm s2 1000 loss 0.00419 R2 g 0.865 drag 0.589 41s
+concat_calm s2 1500 loss 0.00312 R2 g 0.877 drag 0.646 61s
+concat_calm s2 2000 loss 0.01296 R2 g 0.836 drag 0.650 84s
+concat_calm s2 2499 loss 0.01147 R2 g 0.819 drag 0.679 111s
+picture loss from 2 numbers 0.0292
+calm_read s3 0 loss 0.24451 R2 g 0.009 drag 0.010 0s
+calm_read s3 500 loss 0.00408 R2 g 0.722 drag 0.592 19s
+calm_read s3 1000 loss 0.00252 R2 g 0.886 drag 0.696 39s
+calm_read s3 1500 loss 0.00235 R2 g 0.912 drag 0.725 59s
+calm_read s3 2000 loss 0.00675 R2 g 0.913 drag 0.755 82s
+calm_read s3 2499 loss 0.00627 R2 g 0.909 drag 0.770 108s
+picture loss from 2 numbers 0.0292
+concat s3 0 loss 0.24433 R2 g -0.000 drag 0.021 0s
+concat s3 500 loss 0.00725 R2 g -0.001 drag 0.038 9s
+concat s3 1000 loss 0.00457 R2 g 0.189 drag 0.052 18s
+concat s3 1500 loss 0.00358 R2 g 0.748 drag 0.095 27s
+concat s3 2000 loss 0.00246 R2 g 0.804 drag 0.200 36s
+concat s3 2500 loss 0.00175 R2 g 0.840 drag 0.284 45s
+concat s3 3000 loss 0.00139 R2 g 0.853 drag 0.350 54s
+concat s3 3500 loss 0.00483 R2 g 0.857 drag 0.303 63s
+concat s3 4000 loss 0.00435 R2 g 0.861 drag 0.261 76s
+concat s3 4500 loss 0.00401 R2 g 0.864 drag 0.270 85s
+concat s3 4999 loss 0.00383 R2 g 0.866 drag 0.270 95s
+concat_calm s3 0 loss 0.24433 R2 g -0.000 drag 0.021 0s
+concat_calm s3 500 loss 0.00550 R2 g 0.762 drag 0.282 15s
+concat_calm s3 1000 loss 0.00304 R2 g 0.865 drag 0.645 29s
+concat_calm s3 1500 loss 0.00233 R2 g 0.885 drag 0.704 44s
+concat_calm s3 2000 loss 0.00205 R2 g 0.896 drag 0.735 59s
+concat_calm s3 2500 loss 0.00184 R2 g 0.895 drag 0.741 73s
+concat_calm s3 3000 loss 0.00155 R2 g 0.898 drag 0.758 88s
+concat_calm s3 3500 loss 0.00790 R2 g 0.896 drag 0.735 103s
+concat_calm s3 4000 loss 0.00478 R2 g 0.904 drag 0.800 121s
+concat_calm s3 4500 loss 0.00445 R2 g 0.899 drag 0.806 139s
+concat_calm s3 4999 loss 0.00454 R2 g 0.899 drag 0.806 156s
+picture loss from 2 numbers 0.0292
+concat_calm s3 0 loss 0.24434 R2 g -0.000 drag 0.021 0s
+concat_calm s3 500 loss 0.00404 R2 g 0.783 drag 0.148 16s
+concat_calm s3 1000 loss 0.00298 R2 g 0.873 drag 0.595 31s
+concat_calm s3 1500 loss 0.00270 R2 g 0.892 drag 0.652 47s
+concat_calm s3 2000 loss 0.00921 R2 g 0.876 drag 0.707 64s
+concat_calm s3 2499 loss 0.00874 R2 g 0.858 drag 0.724 83s
+picture loss from 2 numbers 0.0292
+concat_calm s3 0 loss 0.24436 R2 g -0.000 drag 0.021 0s
+concat_calm s3 500 loss 0.00451 R2 g 0.763 drag 0.184 15s
+concat_calm s3 1000 loss 0.00376 R2 g 0.883 drag 0.573 34s
+concat_calm s3 1500 loss 0.00291 R2 g 0.902 drag 0.597 52s
+concat_calm s3 2000 loss 0.01201 R2 g 0.885 drag 0.628 74s
+concat_calm s3 2499 loss 0.01166 R2 g 0.872 drag 0.664 95s
