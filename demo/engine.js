@@ -1,10 +1,11 @@
 // Runs the trained world model (world2.py) in the browser. No libraries, no physics formulas.
 // Every picture labelled "imagined" comes from these functions.
 const silu=x=>{for(let i=0;i<x.length;i++)x[i]=x[i]/(1+Math.exp(-x[i]));return x};
+const relu=x=>{for(let i=0;i<x.length;i++)if(x[i]<0)x[i]=0;return x};
 function linear(x,W,b){const o=b.length,n=x.length,y=new Float32Array(o);for(let i=0;i<o;i++){let s=b[i],k=i*n;for(let j=0;j<n;j++)s+=W[k+j]*x[j];y[i]=s}return y}
 class WorldModel{
   constructor(meta,buf){this.m=meta;this.w={};for(const[k,o,n]of meta.tensors)this.w[k]=new Float32Array(buf,o*4,n);this.n=this.w["eye.g"]?2*this.w["eye.f.2.bias"].length:0}
-  seq(p,ids,x){ids.forEach((i,k)=>{x=linear(x,this.w[`${p}.${i}.weight`],this.w[`${p}.${i}.bias`]);if(k<ids.length-1)silu(x)});return x}
+  seq(p,ids,x,act=silu){ids.forEach((i,k)=>{x=linear(x,this.w[`${p}.${i}.weight`],this.w[`${p}.${i}.bias`]);if(k<ids.length-1)act(x)});return x}
   // one 32x32 frame -> where each learned feature is, on average (5x5 conv, 1x1 conv, softmax, mean position)
   see(f){const w=this.w,S=32,W=w["eye.f.0.weight"],b=w["eye.f.0.bias"],C=b.length,h=new Float32Array(C*S*S);
     for(let c=0;c<C;c++)for(let r=0;r<S;r++)for(let q=0;q<S;q++){let s=b[c];for(let i=0;i<5;i++){const R=r+i-2;if(R<0||R>=S)continue;for(let j=0;j<5;j++){const Q=q+j-2;if(Q<0||Q>=S)continue;s+=W[(c*5+i)*5+j]*(f[R*S+Q]*2-1)}}h[(c*S+r)*S+q]=s}
@@ -14,7 +15,7 @@ class WorldModel{
     return o}
   // three consecutive looks -> state
   state(a,b,c){const{D}=this.m,n=this.n,P=this.w.P,mu=this.w.mu,z=new Float32Array(D);[a,b,c].forEach((k,t)=>{for(let j=0;j<n;j++){const v=k[j]-mu[t*n+j];for(let i=0;i<D;i++)z[i]+=v*P[(t*n+j)*D+i]}});return z}
-  parts(z){const f=this.seq("pred",[0,2,4,6],z);for(let i=0;i<f.length;i++)f[i]*=.1;return f}
+  parts(z){let f=this.seq("pred",[0,2,4,6],z,relu);const B=this.w.B;if(B){const g=new Float32Array(f.length+B.length);g.set(f);g.set(B,f.length);f=g}for(let i=0;i<f.length;i++)f[i]*=.1;return f}
   // hidden physics of a clip: the least-squares c that best explains what the model's own default guess got wrong
   infer(zs){const{D,K}=this.m,A=[...Array(K)].map(()=>new Float64Array(K+1)),T=zs.length-1;
     for(let t=0;t<T;t++){const f=this.parts(zs[t]);for(let d=0;d<D;d++){const r=zs[t+1][d]-zs[t][d]-f[d];for(let i=0;i<K;i++){const a=f[(i+1)*D+d];for(let j=0;j<K;j++)A[i][j]+=a*f[(j+1)*D+d]/T;A[i][K]+=a*r/T}}}
@@ -22,7 +23,6 @@ class WorldModel{
     for(let i=0;i<K;i++){const p=A[i][i];for(let j=0;j<=K;j++)A[i][j]/=p;for(let r=0;r<K;r++)if(r!==i){const e=A[r][i];for(let j=0;j<=K;j++)A[r][j]-=e*A[i][j]}}
     return A.map(r=>r[K])}
   step(z,c){const{D,K}=this.m,f=this.parts(z),o=new Float32Array(D);for(let i=0;i<D;i++){let s=z[i]+f[i];for(let k=0;k<K;k++)s+=c[k]*f[(k+1)*D+i];o[i]=s}return o}
-  decode(z){const{D}=this.m,n=this.n,Q=this.w.Q,mu=this.w.mu,k=new Float32Array(n);for(let j=0;j<n;j++){let s=mu[2*n+j];for(let i=0;i<D;i++)s+=z[i]*Q[i*3*n+2*n+j];k[j]=s}
-    const x=this.seq("eye.dec",[0,2,4],k);for(let i=0;i<x.length;i++)x[i]=1/(1+Math.exp(-x[i]));return x}
+  decode(z){const x=this.seq("pic",[0,2,4],z.slice(0,2));for(let i=0;i<x.length;i++)x[i]=1/(1+Math.exp(-x[i]));return x}
 }
 if(typeof module!=="undefined")module.exports={WorldModel};

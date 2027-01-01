@@ -3,7 +3,7 @@ python openair.py seed steps kind [kind ...]"""
 import sys,os,time,torch,torch.nn as nn,torch.nn.functional as F
 import world,world2
 from world2 import Eye,World,mlp,dev
-R=.09; SUB=8; T=18; TRAIN=dict(g=(.001,.005),d=(0.,.04)); VMAX=.06
+R=.09; SUB=8; T=18; TRAIN=dict(g=(.001,.005),d=(0.,.04)); VMAX=.06; PEN=float(os.environ.get("PEN",1))
 world.R=R; world2.R=R                      # eye training, drawing and rendering all read this radius
 render=world.render; centre=world.centre
 def fly(p,v,ph,n):                         # exact path and final speed, no walls. y points down
@@ -25,6 +25,7 @@ def train(m,z,seed,steps,ph,B=1024,n=12):
     for i in range(steps):
         for g in o.param_groups: g["lr"]=2e-3*min(1,i/200)*(.5*(1+torch.cos(torch.tensor(3.14159*i/steps)).item()))+1e-5
         q=z[torch.randint(0,len(z),(B,),device=dev)]; c=m.infer(q); l=F.smooth_l1_loss(m.step(q[:,:-1],c[:,None].expand(-1,q.shape[1]-1,-1)),q[:,1:],beta=.02)
+        if PEN and m.kind!="concat": f0,f=m.parts(q[:,:-1]); l=l+PEN*(c[:,None,:,None]*f).sum(-2).pow(2).mean()   # smallest push that explains the clip: removes the free trade between F0 and the knob
         if i>=.7*steps: l=l+.3*F.smooth_l1_loss(m.roll(q[:,0],c,n),q[:,1:n+1],beta=.02)
         o.zero_grad(); l.backward(); nn.utils.clip_grad_norm_(P,1.); o.step()
         if i%500==0 or i==steps-1:
