@@ -39,6 +39,7 @@ class New:
         for turn in range(3):
             W=sharp_(pic,y); a=[s.search(y,W,noise,iters,c,rough=turn<2,grow=g) for c in (None,old(s.m,y)) for g in (False,True)]+([s.search(y,W,noise,iters,None,rough=turn<2,x0=x)] if turn else [])
             k=torch.stack([q[1] for q in a]).argmin(0); x=torch.stack([q[0] for q in a])[k,torch.arange(len(y),device=dev)]; s.cost=torch.stack([q[1] for q in a]).min(0)[0]
+            s.x,s.W=x,W                                  # kept for errbars.py
             if turn==2: break
             p=s.path(x).view(shape).flatten(0,1).clamp(-2.5,2.5); v=y.flatten(0,1); f=v.flip(1); v=torch.where(((f-p).pow(2).sum((1,2))<(v-p).pow(2).sum((1,2)))[:,None,None],f,v)      # same names as the path
             u,cu=zip(*[refine(pic,q,a_) for q,a_ in zip(im.split(8192),p.split(8192))]); u,cu=torch.cat(u),torch.cat(cu); cv=torch.cat([(torch.sigmoid(drawn(pic,b))-q.flatten(1)).pow(2).sum(1) for q,b in zip(im.split(8192),v.split(8192))]); y=torch.where((cu<cv+max(noise,.02)**2)[:,None,None],u,v).view(shape)
