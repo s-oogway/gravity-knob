@@ -94,7 +94,7 @@ def verdicts(R):                                     # K1 to K6, by the stricter
 if __name__=="__main__":
     import json
     if sys.argv[1]=="read": [read8(f,int(sys.argv[2]),int(sys.argv[3])) for f in sys.argv[4:]]
-    if sys.argv[1]=="ceiling": json.dump(ceiling(int(sys.argv[2]),int(sys.argv[3])),open("results/stress_ceiling.json","w"),indent=1)
+    if sys.argv[1]=="ceiling": json.dump(ceiling(int(sys.argv[2]),int(sys.argv[3])),open(os.environ.get("TO","results/stress_ceiling.json"),"w"),indent=1)
     if sys.argv[1]=="score":                         # python stress.py score out.json seed ...
         D={k:torch.load(f"{OUT}/stress_grow_{k}.pt") for k in sys.argv[3:]}; m={d[("meta",)] for d in D.values()}; assert len(m)==1,m; b="%s/bestfit_%d_%d.pt"%(OUT,*m.pop()); BEST=torch.load(b) if os.path.exists(b) else None; R={k:score8(d,BEST) for k,d in D.items()}; n=len(R)
         sh=lambda v:f"{100*sum(v)/len(v):4.0f}% ({100*min(v):.0f}-{100*max(v):.0f})"; row=lambda c:[R[k][c] for k in R]
