@@ -45,13 +45,13 @@ def one_cond(m,new,R0,i,c,n,seed):
     else: y,_=spots(m,im,True)
     new.seen=seen; e,p,q=spreads(new,im,y,s,R0); return dict(read=e,miss=e-th[:,8:],plain=p.float(),kick=q.float(),cost=new.cost.cpu(),path_miss=new.miss.cpu(),weight=(new.W/s**2).cpu() if s else None)
 def read8(f,seed,n):
-    m,_=load_any(f); m.align=False; cal=worlds(4000,seed+77); c0=old(m,spots(m,film_(cal))[0]); new=Gappy(m,c0); R0=lin(c0.cpu(),cal[:,8:]); os.makedirs(OUT,exist_ok=True); p=f"{OUT}/stress_{os.path.basename(f)[:-3]}.pt"; D=torch.load(p) if os.path.exists(p) else {}; t=time.time()
+    m,_=load_any(f); m.align=False; cal=worlds(4000,seed+77); c0=old(m,spots(m,film_(cal))[0]); new=Gappy(m,c0); R0=lin(c0.cpu(),cal[:,8:]); os.makedirs(OUT,exist_ok=True); p=f"{OUT}/stress_{os.path.basename(f)[:-3]}.pt"; D=torch.load(p) if os.path.exists(p) else {}; META=("meta",); assert not D or D.get(META,(seed,n))==(seed,n),f"{p} holds other clips"; D[META]=(seed,n); t=time.time()
     for i,c in enumerate(CONDS):
         key=(c[0],*c[2:])
         if key in D or os.environ.get("ALARM") and (c[0] not in("alarm","attract","gravity up","power","wind") or c[2]!=.1 or c[3]): continue
         D[key]=one_cond(m,new,R0,i,c,2*n if c[0]=="alarm" else n,seed); torch.save(D,p); print(f"{f} {key} {time.time()-t:.0f}s",flush=True)
-def ceiling(seed,n,s=.1):                            # the best any watcher could do, even one told the true rules and exactly what might be wrong: 1 false alarm in 100
-    from scipy.stats import norm; import numpy as np; r={}
+def ceiling(seed,n,s=.1):                            # the best possible watcher that is allowed 1 false alarm in 100 at EVERY setting of the forces, told the true rules and exactly what might be wrong. (An alarm held to 1 in 100 only on average could beat it by a few points.) Also saves, clip by clip, the forces that the learned rule, done perfectly, fits best
+    from scipy.stats import norm; import numpy as np; r={}; BEST={}
     for i,(name,ch,_,k,power,wind) in enumerate(CONDS):
         if name not in("power","wind"): continue
         L=[]; E=[]
@@ -61,20 +61,45 @@ def ceiling(seed,n,s=.1):                            # the best any watcher coul
                 g=J.transpose(1,2)@(x-y)[...,None]; D=torch.diag_embed(H.diagonal(dim1=1,dim2=2)); st=torch.linalg.solve(H+lam[:,None,None]*D,g)[...,0]*Bd.SCALE; z=q+st; yn,Jn,Hn=Bd.info(Bd.film,z); c=torch.nan_to_num(((x-yn)**2).sum(1),nan=1e30); ok=c<cost
                 q=torch.where(ok[:,None],z,q); y=torch.where(ok[:,None],yn,y); J=torch.where(ok[:,None,None],Jn,J); H=torch.where(ok[:,None,None],Hn,H); cost=torch.where(ok,c,cost); lam=torch.where(ok,lam*.1,lam*10)
             L.append(cost); E.append(q[:,8:]-t[:,8:])
-        L=torch.cat(L).numpy(); e=torch.cat(E); r[f"{name} {power if name=='power' else wind}"]=dict(caught=float(norm.cdf(np.sqrt(L)/s-2.326).mean()),shift=e.median(0)[0].tolist()); print(name,power,wind,f"best possible watcher catches {r[f'{name} {power if name=='power' else wind}']['caught']:.1%}; true-rule fit moves forces by (median) {' '.join(f'{v:+.1e}' for v in e.median(0)[0].tolist())}",flush=True)
+        L=torch.cat(L).numpy(); e=torch.cat(E); BEST[name,s,0,power,wind]=e.float(); os.makedirs(OUT,exist_ok=True); torch.save(BEST,f"{OUT}/bestfit_{seed}_{n}.pt"); r[f"{name} {power if name=='power' else wind}"]=dict(caught=float(norm.cdf(np.sqrt(L)/s-2.326).mean()),shift=e.median(0)[0].tolist()); print(name,power,wind,f"best possible watcher catches {r[f'{name} {power if name=='power' else wind}']['caught']:.1%}; true-rule fit moves forces by (median) {' '.join(f'{v:+.1e}' for v in e.median(0)[0].tolist())}",flush=True)
     return r
-def score8(D):                                       # ranges as in errbars.score; alarm limit from ordinary clips
+def score8(D,BEST):                                  # ranges as in errbars.score; alarm limit from ordinary clips. BEST: what a perfect reader that believes the learned rule would read, minus the matched forces
     far=lambda d:(1+((d["read"]-MID)/SPREAD).pow(2).sum(1,keepdim=True)).sqrt(); u=lambda d:d["kick"]*far(d); get=lambda n: [d for k,d in D.items() if k[0]==n]; a=get("allowance")[0]
-    r=(a["miss"].abs()/u(a).clamp_min(1e-30)).kthvalue(int(.683*len(a["miss"])),0)[0]; sd=lambda d:(d["plain"]**2+(r*u(d))**2).sqrt(); z=torch.cat([d["miss"].abs()/sd(d) for d in get("stretch")]); q=z.kthvalue(int(.9*(len(z)+1)),0)[0]; lim=get("alarm")[0]["cost"].quantile(.99); out=[]
-    for k,d in D.items():
-        if k[0] in("allowance","stretch","alarm"): continue
-        half=q*sd(d); ok=d["miss"].abs()<=half; ring=d["cost"]>lim; true=d["read"]-d["miss"]; out.append(dict(world=k[0],noise=k[1],gone=k[2],power=k[3],wind=k[4],cover=ok.float().mean(0).tolist(),sign=(d["read"].sign()==true.sign()).float().mean(0).tolist(),half=half.median(0)[0].tolist(),miss=d["miss"].abs().median(0)[0].tolist(),bias=d["miss"].median(0)[0].tolist(),rings=ring.float().mean().item(),quiet=int((~ring).sum()),quiet_cover=ok[~ring].float().mean(0).tolist() if (~ring).any() else None))
-    return out
+    r=(a["miss"].abs()/u(a).clamp_min(1e-30)).kthvalue(int(.683*len(a["miss"])),0)[0]; sd=lambda d:(d["plain"]**2+(r*u(d))**2).sqrt(); z=torch.cat([d["miss"].abs()/sd(d) for d in get("stretch")]); q=z.kthvalue(int(.9*(len(z)+1)),0)[0]; c=get("alarm")[0]["cost"]; lim=c.quantile(.99); torch.manual_seed(0); lims=c[torch.randint(0,len(c),(1000,len(c)))].quantile(.99,1).quantile(torch.tensor([.05,.95])).tolist(); out={}
+    for k in CONDS:
+        key=(k[0],*k[2:])
+        if k[0] in("allowance","stretch","alarm") or key not in D: continue
+        d=D[key]; half=q*sd(d); ok=d["miss"].abs()<=half; ring=d["cost"]>lim; true=d["read"]-d["miss"]; full=key[1]==.1 and not key[2]; e=dict(world=key[0],noise=key[1],gone=key[2],power=key[3],wind=key[4],n=len(ok),cover=ok.float().mean(0).tolist(),sign=(d["read"].sign()==true.sign()).float().mean(0).tolist(),half=half.median(0)[0].tolist(),miss=d["miss"].abs().median(0)[0].tolist(),bias=d["miss"].median(0)[0].tolist())
+        if full: e.update(rings=ring.float().mean().item(),quiet=int((~ring).sum()),quiet_ok=ok[~ring].sum(0).tolist())      # the limit was set on full clips at noise 0.1, so it means nothing elsewhere
+        if BEST and key in BEST: w=BEST[key]; assert len(w)==len(ok); e.update(best_cover=((d["miss"]-w).abs()<=half).float().mean(0).tolist(),perfect_cover=(w.abs()<=half).float().mean(0).tolist())
+        out[" ".join(map(str,key))]=e
+    out["_limit"]=dict(limit=lim.item(),resampled=lims); return out
+def verdicts(R):                                     # K1 to K6, by the stricter reading (notes/Predictions-breaking.md)
+    S=list(R); g=lambda s,w,noise=.1,gone=0,p=2.,wind=0.: R[s][f"{w} {noise} {gone} {p} {wind}"]; mean=lambda v:sum(v)/len(v); V={}
+    works=lambda s,noise,gone: g(s,"inside",noise,gone)["cover"][2]>=.8 and g(s,"attract",noise,gone)["cover"][2]>=.8 and g(s,"attract",noise,gone)["sign"][2]>=.95
+    def say(k,ok,t): V[k]=dict(met=bool(ok),text=t); print(f"{k} {'MET' if ok else 'FAILED'}: {t}")
+    f=[(s,x) for s in S for x in (.1,.2) if not works(s,x,0)]; say("K1",not f,f"works at noise 0.1 and 0.2 on every model; fails for (model, noise): {f or 'none'}")
+    f=[s for s in S if not works(s,.1,6)]; say("K2",not f,f"works with 6 of 18 frames missing on every model; fails for: {f or 'none'}")
+    f=[(s,x,k,round(g(s,"inside",x,k)["cover"][2],3)) for s in S for x,k in [(x,0) for x in NOISES]+[(.1,k) for k in GAPS] if g(s,"inside",x,k)["cover"][2]<.8]; say("K3",not f,f"charge ranges cover at least 80% inside the range at every noise and gap level; under it, as (model, noise, missing, cover): {f or 'none'}")
+    a={w:mean([g(s,w)["rings"] for s in S]) for w in ("attract","gravity up")}; say("K4",all(x<=.05 for x in a.values()),f"alarm stays quiet when only the forces are new, 5% at most: {' '.join(f'{k} {v:.1%}' for k,v in a.items())}")
+    a={"power 1":(mean([g(s,"power",p=1.)["rings"] for s in S]),.5),"power 3":(mean([g(s,"power",p=3.)["rings"] for s in S]),.5),"wind 0.001":(mean([g(s,"wind",wind=.001)["rings"] for s in S]),.9)}; say("K5",all(x>=y for x,y in a.values()),f"alarm notices wrong physics: {', '.join(f'{k} {x:.1%} (bar {y:.0%})' for k,(x,y) in a.items())}")
+    T=[]; ok=True
+    for p,w in [(p,0.) for p in POWERS]+[(2.,w) for w in WINDS]:
+        e=[g(s,"wind" if w else "power",p=p,wind=w) for s in S]; e=[x for x in e if x["quiet"]]; n=sum(x["quiet"] for x in e); name=f"wind {w}" if w else f"power {p:g}"
+        if not e: T.append(f"{name}: no quiet clips, not tested"); continue
+        m=mean([x["quiet_ok"][2]/x["quiet"] for x in e]); ok&=m>=.8; T.append(f"{name}: {m:.0%} (pooled {sum(x['quiet_ok'][2] for x in e)/n:.0%}, {n} quiet clips, {len(e)} models)")
+    say("K6",ok,"charge covered when the alarm was quiet, 80% at least in every world: "+"; ".join(T))
+    for what,L,f in (("noise",NOISES,lambda s,x:works(s,x,0)),("missing frames",GAPS,lambda s,x:works(s,.1,x))): print(f"breaking point, {what}: "+", ".join(f"{s}: {next((x for x in L if not f(s,x)),'none up to '+str(L[-1]))}" for s in S)); V["breaks "+what]={s:next((x for x in L if not f(s,x)),None) for s in S}
+    return V
 if __name__=="__main__":
     import json
     if sys.argv[1]=="read": [read8(f,int(sys.argv[2]),int(sys.argv[3])) for f in sys.argv[4:]]
     if sys.argv[1]=="ceiling": json.dump(ceiling(int(sys.argv[2]),int(sys.argv[3])),open("results/stress_ceiling.json","w"),indent=1)
-    if sys.argv[1]=="score":
-        R={s:score8(torch.load(f"{OUT}/stress_grow_{s}.pt")) for s in sys.argv[3:]}; json.dump(R,open(sys.argv[2],"w"),indent=1)
-        for i,k in enumerate(next(iter(R.values()))):
-            f=lambda g:(lambda v:f"{100*sum(v)/len(v):4.0f}% ({100*min(v):.0f}-{100*max(v):.0f})" if v else "   no clips left")([x for x in (g(r[i]) for r in R.values()) if x is not None]); print(f"{k['world']:11s} noise {k['noise']} missing {k['gone']:<2} power {k['power']} wind {k['wind']:<6} | charge covered {f(lambda q:q['cover'][2])} gravity {f(lambda q:q['cover'][0])} drag {f(lambda q:q['cover'][1])} | right sign {f(lambda q:q['sign'][2])} | half width, charge {sum(r[i]['half'][2] for r in R.values())/len(R):.1e} | alarm rings {f(lambda q:q['rings'])} | covered when quiet {f(lambda q:q['quiet_cover'][2] if q['quiet_cover'] else None)}")
+    if sys.argv[1]=="score":                         # python stress.py score out.json seed ...
+        D={k:torch.load(f"{OUT}/stress_grow_{k}.pt") for k in sys.argv[3:]}; m={d[("meta",)] for d in D.values()}; assert len(m)==1,m; b="%s/bestfit_%d_%d.pt"%(OUT,*m.pop()); BEST=torch.load(b) if os.path.exists(b) else None; R={k:score8(d,BEST) for k,d in D.items()}; n=len(R)
+        sh=lambda v:f"{100*sum(v)/len(v):4.0f}% ({100*min(v):.0f}-{100*max(v):.0f})"; row=lambda c:[R[k][c] for k in R]
+        print(f"{n} models. Mean (lowest to highest model). One model's coverage is uncertain by about {100*(.09/next(v['n'] for c,v in R[next(iter(R))].items() if c!='_limit'))**.5:.1f} points from the choice of clips alone")
+        for c in next(iter(R.values())):
+            if c=="_limit": continue
+            v=row(c); print(f"{c:26s} charge covered {sh([x['cover'][2] for x in v])} gravity {sh([x['cover'][0] for x in v])} drag {sh([x['cover'][1] for x in v])} | right sign {sh([x['sign'][2] for x in v])} | half width, charge {sum(x['half'][2] for x in v)/n:.1e}"+(f" | alarm rings {sh([x['rings'] for x in v])}" if "rings" in v[0] else "")+(f" | of the best-fitting charge {sh([x['best_cover'][2] for x in v])}, a perfect reader of the matched charge {sh([x['perfect_cover'][2] for x in v])}" if "best_cover" in v[0] else ""))
+        print("alarm limits:"," ".join(f"{k}: {R[k]['_limit']['limit']:.0f} ({R[k]['_limit']['resampled'][0]:.0f} to {R[k]['_limit']['resampled'][1]:.0f})" for k in R)); V=verdicts(R) if all(len(R[k])==len(CONDS)-4 for k in R) else print("not every condition has run, so no verdicts"); json.dump(dict(verdicts=V,models=R),open(sys.argv[2],"w"),indent=1)

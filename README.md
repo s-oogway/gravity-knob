@@ -18,7 +18,7 @@ Fresh seeds 11, 12, 13 (`grow`):
 
 Attract error is mean position error as a share of frame width after 20 imagined frames (pass mark 0.033, set before the code was written; it was close).
 
-**Measuring unseen forces.** Shown 2,000 clips of attracting balls at -0.00100, `grow` reads -0.00099 on average, right sign in 100%, with 90% of readings between -0.00107 and -0.00089. An ordinary network (`concat`, reading a code fed beside state) says weak repulsion (+0.00016 to +0.00020), right sign in 4 to 12% of clips, and is less accurate inside the training range (R^2 0.88 to 0.89 against 0.99). Only one ordinary design was tried for this.
+**Measuring unseen forces, in videos without noise.** Shown 2,000 clips of attracting balls at -0.00100, `grow` reads -0.00099 on average, right sign in 100%, with 90% of readings between -0.00107 and -0.00089. An ordinary network (`concat`, reading a code fed beside state) says weak repulsion (+0.00016 to +0.00020), right sign in 4 to 12% of clips, and is less accurate inside the training range (R^2 0.88 to 0.89 against 0.99). Only one ordinary design was tried for this.
 
 **Why it works.** `push = force strength x learned push` is built in, so attraction is learned repulsion with a minus sign. It is not reasoning about a new force. A network with this structure given the true forces reaches 98 to 100%; an ordinary one given the true forces reaches 24 to 40%. The structure explains attraction; what the unlabelled model adds is finding the forces itself.
 
@@ -49,6 +49,7 @@ Seeds 0–3 developed `grow`. The fresh test (seeds 4, 5, 6) failed as written b
 
 ## Limits and failures
 
+- **Noise hurts.** With pixel noise of 0.2, the reading above is off by 23 to 27% of the force on attracting balls (root mean square), and at 0.4 by more than the force itself. A slower reader that fits the whole clip does better. Of the bars set in advance, 2 of 5 were met for accuracy under noise and 3 of 5 for error bars (`notes/Log.md`, 2 January).
 - **Close pairs and drift:** Pairs closer than 0.15 pull at 87 to 90% strength. Exact paths are wrong by about a ball width after 40 frames. Over 600 frames (coloured seeds 4, 8, 10), balls stay in the box and keep close to the true average distance under attraction (0.23–0.26, true 0.26), but with attraction and upside-down gravity settle too low (0.32–0.37 from top, true 0.30).
 - **Simulated world only:** Soft cushions only (hard walls failed in 13 rounds). Position and speed are built in, plus ball count, size, and overlap rule (identical) or colour channels (coloured).
 - **Training failures:** 4 of 22 trained eyes failed the 99% check (5, 9, 22, 28). `slots` from scratch failed on two-ball seeds 1–3 and 4 (worked on 6), so `solve` first makes `grow` reliable. Calm rule broke two-ball charge (R^2 0.13, 0.23). `grow` missed bar G5 on coloured seeds 4 and 6 (0.022–0.023 vs. 1.25 times `solve`'s 0.016–0.017); on identical balls `solve` gets 0.020–0.024 attract error but weak upside-down gravity (62–64%).

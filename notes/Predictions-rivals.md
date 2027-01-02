@@ -27,3 +27,11 @@
 All seeds are reported, including any that go wrong. If a rival wins, the README says so.
 
 **Changed before any rival was built or run (2 Jan, 05:30).** Seeds are 14 to 23, not 11 to 20: 11 to 13 have been scored on attraction already, so they aren't fresh. Every bar stays the same. Two details the text above left open: (a) rivals with a knob may keep two settings, the best at measuring attraction and the best at imagining it, each used for its own question, which favours them further; (b) all 8 or more settings run on practice seed 0, and the best 3 per question run again on seeds 1 and 2 to choose.
+
+**Changed after a code review (2 Jan, 12:20), before any fresh model was trained or scored.** Practice seed 0 had been seen. No bar moved. Every change helps the rivals or takes the stricter reading.
+- *memory* was set up too weakly: 7 of its 8 settings barely learned charge even inside the training range, and it alone was not handed the change between frames. It gets 7 more settings, 6 with that input, some with longer training.
+- *told* overfitted its clips. It gets 5 more settings with real weight decay and the two balls' names swapped at random.
+- R3 is about accuracy INSIDE the range, so *told* also keeps the setting that is best there on practice seeds, used for R3 only. R2 uses the one best on attraction.
+- The final run uses clips nobody was tuned on: clip seed 14000000, the same 1,000 clips for all ten models. The code now refuses to score on the tuning clips (3000000).
+- How the open points are read: R3 is met only if the labelled rival is better on all ten models. R4 uses root mean square error for all three forces in all three worlds; imagining was not scored for classical. R5 must hold against ordinary and switchboard separately. `score_rivals.py` decides all six and was written before the final run.
+- Seeds 20 to 23: their single-ball eyes were trained on 1 January in an earlier check. Eye 22 fails the label-free 99% eye check, so the existing rule replaces it with eye 122. Any other swap will be listed.
