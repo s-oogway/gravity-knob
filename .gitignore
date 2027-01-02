@@ -5,3 +5,5 @@ data/*.npy
 .DS_Store
 .claude/
 runs7/
+runs6/
+runs8/
