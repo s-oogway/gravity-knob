@@ -2,7 +2,7 @@
 python stress.py read clipseed clips model.pt ...   saves runs8/stress_<model>.pt      python stress.py score out.json seed ...      DEV=cpu python stress.py ceiling clipseed clips
 Ranges are errbars.py's, unchanged. The alarm is new: how badly the best imagined path still misses the clip. Its limit is set on clips inside the training range only."""
 from errbars import *; import bound as Bd
-OUT="runs8"; AT0=dict(q=-.001); NOISES=(.1,.2,.3,.4,.6); GAPS=(3,6,9,12); POWERS=(1.,1.5,2.5,3.,4.); WINDS=(.0001,.0003,.001,.003)
+OUT=os.environ.get("STRESS","runs8"); AT0=dict(q=-.001); NOISES=(.1,.2,.3,.4,.6); GAPS=(3,6,9,12); POWERS=(1.,1.5,2.5,3.,4.); WINDS=(.0001,.0003,.001,.003)
 # name, forces that are fixed, noise, frames missing, power of distance in the force rule (2 is the one it learned), sideways wind (it has never seen any)
 CONDS=[("allowance",{},0.,0,2.,0.)]+[("stretch",{},s,0,2.,0.) for s in (.05,.1,.2)]+[("alarm",{},.1,0,2.,0.)]
 CONDS+=[(a,b,s,0,2.,0.) for s in NOISES for a,b in (("inside",{}),("attract",AT0))]+[("gravity up",dict(g=-.005),.1,0,2.,0.)]
