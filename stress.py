@@ -28,12 +28,11 @@ def fill(y,t):                                       # places at the seen times 
 class Gappy(New):                                    # limit.New told which frames are missing: they weigh nothing, and are filled in by the path
     seen=None
     def __call__(s,im,y,noise,iters=20):
-        seen=s.seen
-        if seen is None: return super().__call__(im,y,noise,iters)
+        seen=s.seen if s.seen is not None else torch.ones(y.shape[:2]).bool()      # none missing: same answer as limit.New, checked
         im=im.flatten(0,1); pic=s.m.one.pic; shape=y.shape; S=seen.to(dev).float()[:,:,None,None]
         for turn in range(3):
             W=sharp_(pic,y)*S; a=[s.search(y,W,noise,iters,c,rough=turn<2,grow=g) for c in (None,old(s.m,y)) for g in (False,True)]+([s.search(y,W,noise,iters,None,rough=turn<2,x0=x)] if turn else [])
-            k=torch.stack([q[1] for q in a]).argmin(0); x=torch.stack([q[0] for q in a])[k,torch.arange(len(y),device=dev)]; s.cost=torch.stack([q[1] for q in a]).min(0)[0]; s.x,s.W=x,W
+            k=torch.stack([q[1] for q in a]).argmin(0); x=torch.stack([q[0] for q in a])[k,torch.arange(len(y),device=dev)]; s.cost=torch.stack([q[1] for q in a]).min(0)[0]; s.x,s.W,s.miss=x,W,s.path(x)-y.flatten(2)
             if turn==2: break
             P=s.path(x).view(shape).clamp(-2.5,2.5); p=P.flatten(0,1); v=y.flatten(0,1); f=v.flip(1); v=torch.where(((f-p).pow(2).sum((1,2))<(v-p).pow(2).sum((1,2)))[:,None,None],f,v)
             u,cu=zip(*[refine(pic,q,a_) for q,a_ in zip(im.split(8192),p.split(8192))]); u,cu=torch.cat(u),torch.cat(cu); cv=torch.cat([(torch.sigmoid(drawn(pic,b))-q.flatten(1)).pow(2).sum(1) for q,b in zip(im.split(8192),v.split(8192))]); y=torch.where((cu<cv+max(noise,.02)**2)[:,None,None],u,v).view(shape); y=torch.where(S>0,y,P)
@@ -44,12 +43,12 @@ def one_cond(m,new,R0,i,c,n,seed):
     if k:
         seen=gaps(n,k,seed+300+i); t=seen.nonzero()[:,1].view(n,T-k).to(dev); im=torch.where(seen.to(dev)[:,:,None,None],im,torch.zeros_like(im)); im_=torch.gather(im,1,t[:,:,None,None].expand(-1,-1,32,32)); y,_=spots(m,im_,True); y=fill(follow_gaps(y,t),t)
     else: y,_=spots(m,im,True)
-    new.seen=seen; e,p,q=spreads(new,im,y,s,R0); return dict(read=e,miss=e-th[:,8:],plain=p.float(),kick=q.float(),cost=new.cost.cpu())
+    new.seen=seen; e,p,q=spreads(new,im,y,s,R0); return dict(read=e,miss=e-th[:,8:],plain=p.float(),kick=q.float(),cost=new.cost.cpu(),path_miss=new.miss.cpu(),weight=(new.W/s**2).cpu() if s else None)
 def read8(f,seed,n):
     m,_=load_any(f); m.align=False; cal=worlds(4000,seed+77); c0=old(m,spots(m,film_(cal))[0]); new=Gappy(m,c0); R0=lin(c0.cpu(),cal[:,8:]); os.makedirs(OUT,exist_ok=True); p=f"{OUT}/stress_{os.path.basename(f)[:-3]}.pt"; D=torch.load(p) if os.path.exists(p) else {}; t=time.time()
     for i,c in enumerate(CONDS):
         key=(c[0],*c[2:])
-        if key in D: continue
+        if key in D or os.environ.get("ALARM") and (c[0] not in("alarm","attract","gravity up","power","wind") or c[2]!=.1 or c[3]): continue
         D[key]=one_cond(m,new,R0,i,c,2*n if c[0]=="alarm" else n,seed); torch.save(D,p); print(f"{f} {key} {time.time()-t:.0f}s",flush=True)
 def ceiling(seed,n,s=.1):                            # the best any watcher could do, even one told the true rules and exactly what might be wrong: 1 false alarm in 100
     from scipy.stats import norm; import numpy as np; r={}
@@ -78,4 +77,4 @@ if __name__=="__main__":
     if sys.argv[1]=="score":
         R={s:score8(torch.load(f"{OUT}/stress_grow_{s}.pt")) for s in sys.argv[3:]}; json.dump(R,open(sys.argv[2],"w"),indent=1)
         for i,k in enumerate(next(iter(R.values()))):
-            f=lambda g:(lambda v:f"{100*sum(v)/len(v):4.0f}% ({100*min(v):.0f}-{100*max(v):.0f})")([x for x in (g(r[i]) for r in R.values()) if x is not None]); print(f"{k['world']:11s} noise {k['noise']} missing {k['gone']:<2} power {k['power']} wind {k['wind']:<6} | charge covered {f(lambda q:q['cover'][2])} gravity {f(lambda q:q['cover'][0])} drag {f(lambda q:q['cover'][1])} | right sign {f(lambda q:q['sign'][2])} | half width, charge {sum(r[i]['half'][2] for r in R.values())/len(R):.1e} | alarm rings {f(lambda q:q['rings'])} | covered when quiet {f(lambda q:q['quiet_cover'][2] if q['quiet_cover'] else None)}")
+            f=lambda g:(lambda v:f"{100*sum(v)/len(v):4.0f}% ({100*min(v):.0f}-{100*max(v):.0f})" if v else "   no clips left")([x for x in (g(r[i]) for r in R.values()) if x is not None]); print(f"{k['world']:11s} noise {k['noise']} missing {k['gone']:<2} power {k['power']} wind {k['wind']:<6} | charge covered {f(lambda q:q['cover'][2])} gravity {f(lambda q:q['cover'][0])} drag {f(lambda q:q['cover'][1])} | right sign {f(lambda q:q['sign'][2])} | half width, charge {sum(r[i]['half'][2] for r in R.values())/len(R):.1e} | alarm rings {f(lambda q:q['rings'])} | covered when quiet {f(lambda q:q['quiet_cover'][2] if q['quiet_cover'] else None)}")
