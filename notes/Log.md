@@ -154,3 +154,12 @@
   - Change: the allowance now grows with the distance of the reading from the training forces, by the usual straight-line-fit rule, square root of (1 + squared distance in training spreads). It has no setting of its own and uses the reading, never the truth. Practice coverage for the changed force becomes 92 to 100% in unseen worlds, 83 to 93% inside.
   - **Honest note:** the predictions say nothing is set using attraction. No number is, but I chose this rule after seeing attraction fail on practice models, so the choice of rule did use it. Fresh seeds are the real check.
   - I now expect E3 to fail on the cautious side for gravity up (98 to 100% in practice; the bar stops at 97%). Bars stay as written. Frozen: HOW=kickfar. Fresh: seeds 11 to 13, clip seed 8000000, 600 clips per world.
+- 2 Jan, 07:38 **Error bars, fresh test (seeds 11 to 13, 600 new clips per world, clip seed 8000000): 3 of 5 bars met.**
+  - E1 met: plain 90% ranges cover charge only 39, 46, 49% at noise 0.05 inside the range.
+  - **E2 failed, by one of 27 results:** gravity, seed 12, noise 0.2 covers 96% (limit 95). The other 26 are 86 to 94%.
+  - **E3 failed on the cautious side:** gravity up covers 98 to 100% on all three seeds, and charge with both forces changed covers up to 99% (limit 97). Attraction alone passes on every seed and noise: 90 to 96%.
+  - E4 met: typical width at noise 0.2 is 1.2 to 1.5 times the narrowest honest width for gravity, 1.9 to 2.2 times for charge.
+  - E5 met: widest fifth of ranges has 2.6, 2.2, 2.8 times the charge error of the narrowest fifth, inside the range.
+  - Without the distance rule, charge coverage for attraction (-0.001) is 46 to 73%. So the rule is what rescues attraction, and it was chosen after seeing attraction fail on practice models.
+  - Outside the bars, but worth knowing: at noise 0.4 the ranges break. Seed 13 covers only 62 to 71% inside the range. In unseen worlds the width says less about the error (down to 1.2 times).
+- 2 Jan **Rivals, before any scoring that counts.** The first quick check was killed: the classical rival kept gradient history and used up memory. Fixed. Its search also got stuck on a few clips in 1,000, which made its average error worse than ours on practice seed 0 although its middle error was 25 times smaller. That is my weak search, not a win for ours, so it gets more starting guesses, a growing fit and a fit that ignores lost frames.

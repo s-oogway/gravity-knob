@@ -76,17 +76,23 @@ class Bench:                                         # the same clips for everyo
                 if i is not None: q[:,i]=v; t[:,i]=v
                 true=fly2(P[:,-1],V[:,-1],q,21)[0][:,1:]; c2=c+(t-est)@A if i is not None else c; w=s.twin.where(m.roll(sync(z[:,-1],c,c2),c2,20)); r[n if i is not None else "ordinary"]=dict(r.get(n,{}),imagine=(w-true).norm(dim=-1).mean().item())
         return r
-    def classical(s):                                # true equations, unknown start and forces, fitted to the followed places by least squares; best of three starting guesses
-        import bound as Bd; out={}
+    @torch.no_grad()
+    def classical(s):                                # true equations, unknown start and forces, fitted to the followed places. 7 starting guesses, each fitted to the first 4, 7, 11, then all frames; a badly followed frame counts less; the best fit wins
+        out={}
         for n,(z,_,h) in s.w.items():
-            y=s.twin.where(z).cpu().double(); N=len(y); k=y.shape[1]; best=None; f=lambda th: fly2(th[:,:4].view(-1,2,2),th[:,4:8].view(-1,2,2),th[:,8:],k)[0].flatten(1); o=y.flatten(1)
-            for q0 in (.0006,0.,-.0006):
-                th=torch.cat([y[:,0].flatten(1),(y[:,1]-y[:,0]).flatten(1),torch.tensor([[.002,.02,q0]]).double().expand(N,3)],1); lam=torch.full((N,),1e-3).double(); cur=((f(th)-o)**2).sum(1)
-                for _ in range(30):
-                    p,J,H=Bd.info(f,th); g=(J.transpose(1,2)@(o-p)[...,None]); D_=torch.diag_embed(H.diagonal(dim1=1,dim2=2)); st=torch.linalg.solve(H+lam[:,None,None]*D_+1e-14*torch.eye(11).double(),g)[...,0]*Bd.SCALE; c=torch.nan_to_num(((f(th+st)-o)**2).sum(1),nan=1e30); ok=c<cur; th=torch.where(ok[:,None],th+st,th); cur=torch.where(ok,c,cur); lam=torch.where(ok,lam*.2,lam*5)
-                best=(th,cur) if best is None else (torch.where((cur<best[1])[:,None],th,best[0]),torch.minimum(cur,best[1]))
-            e=best[0][:,8:].float(); out[n]=dict(rmse=(e-h).pow(2).mean(0).sqrt().tolist(),read=e.mean(0).tolist(),sign=(e.sign()==h.sign()).float().mean(0).tolist())
+            y=s.twin.where(z).detach().cpu().double(); N,k=y.shape[:2]; o=y.flatten(1); best=None
+            for g0,q0 in ((.002,.0006),(.002,0.),(.002,-.0006),(-.003,.0006),(-.003,-.0006),(.002,.0015),(.002,-.0015)):
+                th=torch.cat([y[:,0].flatten(1),(y[:,1]-y[:,0]).flatten(1),torch.tensor([[g0,.02,q0]]).double().expand(N,3)],1)
+                for m,it in ((4,6),(7,8),(11,10),(k,20)): th,c=fit(o[:,:4*m],th,m,it)
+                best=(th,c) if best is None else (torch.where((c<best[1])[:,None],th,best[0]),torch.minimum(c,best[1]))
+            e=best[0][:,8:].float(); m=(e-h).abs(); out[n]=dict(rmse=(e-h).pow(2).mean(0).sqrt().tolist(),median=m.median(0)[0].tolist(),p99=m.quantile(.99,0).tolist(),read=e.mean(0).tolist(),sign=(e.sign()==h.sign()).float().mean(0).tolist(),leftover_big=((best[1]/k)>.1).float().mean().item())
         return out
+def fit(o,th,k,iters,soft=.003):                     # damped least squares; each place counts log(1 + (miss/soft)^2), so a lost frame can't drag the fit
+    import bound as Bd; f=lambda q: fly2(q[:,:4].view(-1,2,2),q[:,4:8].view(-1,2,2),q[:,8:],k)[0].flatten(1); cost=lambda r: torch.nan_to_num(torch.log1p((r/soft)**2).sum(1),nan=1e30); lam=torch.full((len(th),),1e-3).double(); cur=cost(f(th)-o)
+    for _ in range(iters):
+        p,J=Bd.slopes(f,th); J=torch.nan_to_num(J*Bd.SCALE); r=torch.nan_to_num(o-p); w=1/(1+(r/soft)**2)/soft**2; H=(J*w[...,None]).transpose(1,2)@J; g=J.transpose(1,2)@(w*r)[...,None]
+        st=torch.linalg.solve(H+lam[:,None,None]*torch.diag_embed(H.diagonal(dim1=1,dim2=2)+1e-9)+1e-12*torch.eye(11).double(),g)[...,0]*Bd.SCALE; c=cost(f(th+st)-o); ok=c<cur; th=torch.where(ok[:,None],th+st,th); cur=torch.where(ok,c,cur); lam=torch.where(ok,lam*.2,lam*5).clamp(1e-10,1e8)
+    return th,cur
 def line(tag,r): print(f"{tag:22s} charge error: inside {r['inside']['rmse'][2]:.1e} attract {r['attract']['rmse'][2]:.1e} (reads {r['attract']['read'][2]:+.5f}, right sign {r['attract']['sign'][2]:.1%}) gravity-up error {r['gravity up']['rmse'][0]:.1e}"+(f" | imagine attract {r['attract']['imagine']:.3f} gravity up {r['gravity up']['imagine']:.3f} ordinary {r['ordinary']['imagine']:.3f}" if 'imagine' in r['attract'] else ''),flush=True)
 if __name__=="__main__":
     mode,seeds=sys.argv[1],[int(x) for x in sys.argv[2].split(",")]

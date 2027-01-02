@@ -1,0 +1,66 @@
+
+grow_11 [kickfar] allowance 2.21e-04 4.66e-04 2.99e-04 stretch 1.59 2.04 1.82   columns: gravity drag charge, * = the force that was changed
+  noise 0.05 inside the range  plain covers   45%*   25%*   39%* | corrected covers   86%*   88%*   87%* | half width 2.1e-04 4.1e-03 5.1e-05 | widest/narrowest fifth, charge error 2.1
+  noise 0.05 charge -0.001     plain covers   20%    11%    15%* | corrected covers   94%    93%    96%* | half width 8.2e-04 1.4e-02 1.7e-04 | widest/narrowest fifth, charge error 1.3
+  noise 0.05 charge -0.0005    plain covers   32%    12%    22%* | corrected covers   95%    92%    95%* | half width 5.7e-04 9.1e-03 1.2e-04 | widest/narrowest fifth, charge error 1.3
+  noise 0.05 gravity -0.005    plain covers   40%*   21%    34%  | corrected covers  100%*  100%   100%  | half width 7.2e-04 1.4e-02 1.9e-04 | widest/narrowest fifth, charge error 1.4
+  noise 0.05 both              plain covers   19%*    8%    17%* | corrected covers   95%*   99%    99%* | half width 1.1e-03 1.9e-02 2.4e-04 | widest/narrowest fifth, charge error 1.6
+  noise 0.1  inside the range  plain covers   69%*   49%*   65%* | corrected covers   89%*   90%*   91%* | half width 2.4e-04 4.3e-03 5.7e-05 | widest/narrowest fifth, charge error 2.2
+  noise 0.1  charge -0.001     plain covers   41%    16%    28%* | corrected covers   94%    95%    95%* | half width 8.0e-04 1.4e-02 1.7e-04 | widest/narrowest fifth, charge error 1.7
+  noise 0.1  charge -0.0005    plain covers   52%    26%    42%* | corrected covers   94%    94%    95%* | half width 5.7e-04 9.7e-03 1.1e-04 | widest/narrowest fifth, charge error 1.7
+  noise 0.1  gravity -0.005    plain covers   62%*   40%    56%  | corrected covers  100%*  100%   100%  | half width 7.1e-04 1.5e-02 1.9e-04 | widest/narrowest fifth, charge error 1.9
+  noise 0.1  both              plain covers   40%*   16%    31%* | corrected covers   97%*   98%    99%* | half width 1.2e-03 1.8e-02 2.4e-04 | widest/narrowest fifth, charge error 1.5
+  noise 0.2  inside the range  plain covers   84%*   68%*   78%* | corrected covers   90%*   93%*   93%* | half width 3.4e-04 5.2e-03 7.8e-05 | widest/narrowest fifth, charge error 2.6
+  noise 0.2  charge -0.001     plain covers   59%    33%    53%* | corrected covers   90%    95%    95%* | half width 7.7e-04 1.3e-02 1.7e-04 | widest/narrowest fifth, charge error 1.4
+  noise 0.2  charge -0.0005    plain covers   73%    49%    63%* | corrected covers   94%    96%    95%* | half width 6.1e-04 9.9e-03 1.2e-04 | widest/narrowest fifth, charge error 1.5
+  noise 0.2  gravity -0.005    plain covers   82%*   62%    78%  | corrected covers   99%*  100%   100%  | half width 7.2e-04 1.5e-02 1.8e-04 | widest/narrowest fifth, charge error 2.2
+  noise 0.2  both              plain covers   60%*   30%    46%* | corrected covers   97%*   98%    97%* | half width 1.1e-03 1.8e-02 2.4e-04 | widest/narrowest fifth, charge error 1.2
+  noise 0.4  inside the range  plain covers   61%*   57%*   57%* | corrected covers   65%*   74%*   61%* | half width 6.3e-04 9.0e-03 1.3e-04 | widest/narrowest fifth, charge error 82.9
+  noise 0.4  charge -0.001     plain covers   49%    37%    41%* | corrected covers   61%    68%    56%* | half width 8.9e-04 1.6e-02 1.9e-04 | widest/narrowest fifth, charge error 1.2
+  noise 0.4  charge -0.0005    plain covers   54%    44%    49%* | corrected covers   64%    71%    60%* | half width 7.4e-04 1.3e-02 1.5e-04 | widest/narrowest fifth, charge error 28.8
+  noise 0.4  gravity -0.005    plain covers   54%*   48%    49%  | corrected covers   65%*   76%    58%  | half width 8.6e-04 1.7e-02 2.1e-04 | widest/narrowest fifth, charge error 20.1
+  noise 0.4  both              plain covers   42%*   31%    33%* | corrected covers   56%*   64%    48%* | half width 1.0e-03 2.2e-02 2.4e-04 | widest/narrowest fifth, charge error 1.6
+
+grow_12 [kickfar] allowance 1.53e-04 3.17e-04 2.46e-04 stretch 1.78 1.87 1.82   columns: gravity drag charge, * = the force that was changed
+  noise 0.05 inside the range  plain covers   54%*   36%*   46%* | corrected covers   90%*   89%*   88%* | half width 1.8e-04 2.8e-03 4.3e-05 | widest/narrowest fifth, charge error 2.1
+  noise 0.05 charge -0.001     plain covers   25%     8%    18%* | corrected covers   93%    89%    96%* | half width 6.7e-04 9.5e-03 1.4e-04 | widest/narrowest fifth, charge error 1.1
+  noise 0.05 charge -0.0005    plain covers   35%    16%    25%* | corrected covers   91%    90%    94%* | half width 4.6e-04 6.5e-03 1.0e-04 | widest/narrowest fifth, charge error 1.3
+  noise 0.05 gravity -0.005    plain covers   46%*   29%    34%  | corrected covers   98%*   99%    99%  | half width 6.2e-04 1.1e-02 1.5e-04 | widest/narrowest fifth, charge error 2.6
+  noise 0.05 both              plain covers   19%*    9%    18%* | corrected covers   95%*   93%    98%* | half width 9.2e-04 1.3e-02 2.0e-04 | widest/narrowest fifth, charge error 1.9
+  noise 0.1  inside the range  plain covers   74%*   56%*   68%* | corrected covers   91%*   89%*   90%* | half width 2.3e-04 3.3e-03 5.0e-05 | widest/narrowest fifth, charge error 2.3
+  noise 0.1  charge -0.001     plain covers   46%    20%    34%* | corrected covers   94%    90%    94%* | half width 6.4e-04 9.3e-03 1.4e-04 | widest/narrowest fifth, charge error 1.7
+  noise 0.1  charge -0.0005    plain covers   57%    31%    44%* | corrected covers   94%    93%    94%* | half width 4.8e-04 7.1e-03 9.1e-05 | widest/narrowest fifth, charge error 1.4
+  noise 0.1  gravity -0.005    plain covers   65%*   47%    60%  | corrected covers   98%*   99%   100%  | half width 6.4e-04 9.8e-03 1.5e-04 | widest/narrowest fifth, charge error 2.0
+  noise 0.1  both              plain covers   35%*   17%    33%* | corrected covers   96%*   94%    99%* | half width 9.7e-04 1.2e-02 2.0e-04 | widest/narrowest fifth, charge error 1.5
+  noise 0.2  inside the range  plain covers   90%*   76%*   83%* | corrected covers   96%*   94%*   93%* | half width 3.7e-04 4.0e-03 7.1e-05 | widest/narrowest fifth, charge error 2.2
+  noise 0.2  charge -0.001     plain covers   66%    41%    60%* | corrected covers   94%    89%    95%* | half width 6.7e-04 9.5e-03 1.5e-04 | widest/narrowest fifth, charge error 1.6
+  noise 0.2  charge -0.0005    plain covers   75%    53%    73%* | corrected covers   94%    93%    96%* | half width 5.4e-04 7.3e-03 1.0e-04 | widest/narrowest fifth, charge error 2.1
+  noise 0.2  gravity -0.005    plain covers   82%*   71%    77%  | corrected covers   98%*   99%    99%  | half width 6.5e-04 1.1e-02 1.5e-04 | widest/narrowest fifth, charge error 2.0
+  noise 0.2  both              plain covers   63%*   31%    52%* | corrected covers   96%*   94%    98%* | half width 9.4e-04 1.2e-02 1.9e-04 | widest/narrowest fifth, charge error 1.6
+  noise 0.4  inside the range  plain covers   80%*   74%*   76%* | corrected covers   84%*   82%*   79%* | half width 6.7e-04 6.2e-03 1.2e-04 | widest/narrowest fifth, charge error 3.3
+  noise 0.4  charge -0.001     plain covers   70%    51%    60%* | corrected covers   81%    79%    76%* | half width 8.5e-04 9.8e-03 1.6e-04 | widest/narrowest fifth, charge error 0.1
+  noise 0.4  charge -0.0005    plain covers   75%    64%    66%* | corrected covers   84%    82%    77%* | half width 7.4e-04 8.5e-03 1.2e-04 | widest/narrowest fifth, charge error 2.7
+  noise 0.4  gravity -0.005    plain covers   75%*   72%    72%  | corrected covers   86%*   88%    82%  | half width 8.8e-04 1.1e-02 1.6e-04 | widest/narrowest fifth, charge error 2.8
+  noise 0.4  both              plain covers   66%*   49%    60%* | corrected covers   84%*   83%    76%* | half width 1.0e-03 1.3e-02 1.9e-04 | widest/narrowest fifth, charge error 0.1
+
+grow_13 [kickfar] allowance 1.87e-04 3.45e-04 2.36e-04 stretch 1.76 1.89 1.71   columns: gravity drag charge, * = the force that was changed
+  noise 0.05 inside the range  plain covers   51%*   34%*   49%* | corrected covers   88%*   86%*   89%* | half width 2.1e-04 3.1e-03 4.3e-05 | widest/narrowest fifth, charge error 2.2
+  noise 0.05 charge -0.001     plain covers   23%    11%    17%* | corrected covers   88%    88%    92%* | half width 8.2e-04 1.0e-02 1.2e-04 | widest/narrowest fifth, charge error 1.6
+  noise 0.05 charge -0.0005    plain covers   31%    18%    24%* | corrected covers   89%    90%    90%* | half width 5.7e-04 7.3e-03 8.8e-05 | widest/narrowest fifth, charge error 1.7
+  noise 0.05 gravity -0.005    plain covers   40%*   31%    40%  | corrected covers  100%*   99%   100%  | half width 7.6e-04 1.2e-02 1.5e-04 | widest/narrowest fifth, charge error 2.5
+  noise 0.05 both              plain covers   21%*   10%    18%* | corrected covers   96%*   96%    97%* | half width 1.1e-03 1.5e-02 1.6e-04 | widest/narrowest fifth, charge error 1.3
+  noise 0.1  inside the range  plain covers   69%*   58%*   68%* | corrected covers   90%*   90%*   89%* | half width 2.6e-04 3.4e-03 4.7e-05 | widest/narrowest fifth, charge error 2.1
+  noise 0.1  charge -0.001     plain covers   40%    23%    33%* | corrected covers   92%    91%    93%* | half width 8.0e-04 1.1e-02 1.2e-04 | widest/narrowest fifth, charge error 1.6
+  noise 0.1  charge -0.0005    plain covers   48%    33%    43%* | corrected covers   91%    91%    90%* | half width 5.8e-04 7.8e-03 8.4e-05 | widest/narrowest fifth, charge error 1.2
+  noise 0.1  gravity -0.005    plain covers   65%*   51%    60%  | corrected covers  100%*  100%    99%  | half width 7.9e-04 1.2e-02 1.4e-04 | widest/narrowest fifth, charge error 1.8
+  noise 0.1  both              plain covers   37%*   21%    28%* | corrected covers   96%*   95%    97%* | half width 1.1e-03 1.4e-02 1.7e-04 | widest/narrowest fifth, charge error 1.9
+  noise 0.2  inside the range  plain covers   87%*   80%*   81%* | corrected covers   94%*   93%*   89%* | half width 4.0e-04 4.3e-03 6.8e-05 | widest/narrowest fifth, charge error 2.8
+  noise 0.2  charge -0.001     plain covers   60%    41%    55%* | corrected covers   92%    90%    91%* | half width 7.9e-04 1.0e-02 1.2e-04 | widest/narrowest fifth, charge error 1.3
+  noise 0.2  charge -0.0005    plain covers   71%    55%    67%* | corrected covers   95%    93%    91%* | half width 6.1e-04 7.8e-03 9.2e-05 | widest/narrowest fifth, charge error 1.7
+  noise 0.2  gravity -0.005    plain covers   82%*   70%    79%  | corrected covers   99%*  100%    99%  | half width 8.1e-04 1.1e-02 1.4e-04 | widest/narrowest fifth, charge error 2.3
+  noise 0.2  both              plain covers   60%*   39%    54%* | corrected covers   95%*   96%    95%* | half width 1.1e-03 1.4e-02 1.7e-04 | widest/narrowest fifth, charge error 1.2
+  noise 0.4  inside the range  plain covers   64%*   63%*   59%* | corrected covers   71%*   71%*   62%* | half width 7.3e-04 7.8e-03 1.2e-04 | widest/narrowest fifth, charge error 56.1
+  noise 0.4  charge -0.001     plain covers   54%    50%    48%* | corrected covers   67%    70%    60%* | half width 9.2e-04 1.2e-02 1.5e-04 | widest/narrowest fifth, charge error 4.2
+  noise 0.4  charge -0.0005    plain covers   57%    51%    50%* | corrected covers   66%    71%    58%* | half width 8.3e-04 1.0e-02 1.2e-04 | widest/narrowest fifth, charge error 27.4
+  noise 0.4  gravity -0.005    plain covers   57%*   54%    51%  | corrected covers   69%*   69%    58%  | half width 9.6e-04 1.3e-02 1.7e-04 | widest/narrowest fifth, charge error 50.8
+  noise 0.4  both              plain covers   44%*   38%    41%* | corrected covers   58%*   62%    51%* | half width 1.1e-03 1.5e-02 1.8e-04 | widest/narrowest fifth, charge error 1.0
