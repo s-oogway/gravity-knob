@@ -25,3 +25,5 @@
 | R5 | ours imagines attraction with less than half the error of rivals 1 and 2, on average over seeds | half or more |
 | R6 | ours holds up on every seed: attraction's right sign in over 95% of clips, all 10 | any seed below |
 All seeds are reported, including any that go wrong. If a rival wins, the README says so.
+
+**Changed before any rival was built or run (2 Jan, 05:30).** Seeds are 14 to 23, not 11 to 20: 11 to 13 have been scored on attraction already, so they aren't fresh. Every bar stays the same. Two details the text above left open: (a) rivals with a knob may keep two settings, the best at measuring attraction and the best at imagining it, each used for its own question, which favours them further; (b) all 8 or more settings run on practice seed 0, and the best 3 per question run again on seeds 1 and 2 to choose.
