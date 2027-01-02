@@ -1,0 +1,27 @@
+# Tougher rivals. Written before any rival was built (2 Jan 2027, 04:54)
+**Why.** So far one ordinary network was compared, on three seeds. That is easy to dismiss.
+
+**Everyone gets the same thing:** the same 40,000 clips, the same eye and the same followed places. Only the physics part differs. Trained without noise, as before.
+
+**Rivals**
+1. *ordinary*: the concat network from before, now tuned (width, depth, activation, learning rate, code size, longer training).
+2. *switchboard*: an ordinary network whose layers are scaled and shifted by the code (FiLM). Learns its own code.
+3. *memory*: a recurrent network (GRU) that watches the clip and carries on by itself, with no separate code.
+4. *told the answers*: a network trained directly to read the three forces from the followed places, with the TRUE forces as labels. Ours never gets labels, so this rival has a large advantage.
+5. *classical*: least squares with the TRUE equations of motion, started from the followed places, not from the truth. This is the strongest possible rival, and it is told the physics.
+
+**Tuning favours the rivals.** Each of 1 to 4 gets at least 8 settings on practice seeds, and the one kept is the one that does best on ATTRACTION there, the very thing it is tested on. Ours is not retuned: grow as it stands, 6,000 steps.
+
+**Test.** 10 fresh seeds, 11 to 20. Two questions, no noise, 1,000 clips:
+- *measure*: shown balls that attract (charge -0.001), what charge is read? Same straight-line readout for 1 to 3 as for ours. The GRU is read from its memory after the last frame.
+- *imagine*: turn the knob to charge -0.001 and imagine 20 frames. Only for models with a knob (ours, 1, 2).
+
+| id | Guess | Failure |
+|---|---|---|
+| R1 | ours reads attraction with a smaller error than rivals 1 to 3 on all 10 seeds | any seed lost |
+| R2 | ours also beats rival 4 on attraction on all 10 seeds, though rival 4 has labels | any seed lost |
+| R3 | INSIDE the training range rival 4 reads charge better than ours | ours is as good or better |
+| R4 | classical beats ours on everything | ours matches it anywhere |
+| R5 | ours imagines attraction with less than half the error of rivals 1 and 2, on average over seeds | half or more |
+| R6 | ours holds up on every seed: attraction's right sign in over 95% of clips, all 10 | any seed below |
+All seeds are reported, including any that go wrong. If a rival wins, the README says so.
